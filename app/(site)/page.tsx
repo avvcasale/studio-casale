@@ -1,0 +1,41 @@
+import { CollaboratorsAndNews } from "../components/CollaboratorsAndNews";
+import HeroIdea from "../components/HeroIdea";
+import { ModernizedImageText } from "../components/ModernizedImageText";
+import PhilosophyAndServices from "../components/PhilosophyAndServices";
+import { createPageMetadata } from "@/lib/seo";
+
+const homeTitle = "Studio Legale a Salerno | Studio legale Casale";
+
+export const metadata = {
+  ...createPageMetadata({
+    title: homeTitle,
+    description:
+      "Consulenza e assistenza legale per privati e imprese a Salerno. Diritto penale, civile, del lavoro, tributario e previdenziale.",
+    path: "/",
+  }),
+  title: { absolute: homeTitle },
+  keywords: [
+    "studio legale a Salerno",
+    "avvocato a Salerno",
+    "Studio legale Casale",
+    "avvocato penalista a Salerno",
+    "consulenza legale a Salerno",
+    "assistenza legale per privati e imprese",
+    "diritto penale",
+    "diritto civile",
+    "diritto del lavoro",
+    "diritto tributario",
+    "diritto previdenziale",
+  ],
+};
+
+export default function Home() {
+  return (
+    <>
+      <HeroIdea />
+      <PhilosophyAndServices />
+      <ModernizedImageText />
+      <CollaboratorsAndNews />
+    </>
+  );
+}
