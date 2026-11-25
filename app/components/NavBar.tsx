@@ -5,6 +5,7 @@ import Menu from "./Menu";
 import MenuSvg from "./MenuSvg";
 import Link from "next/link";
 import Image from "next/image";
+import Logo from "./Logo";
 
 const NavBar = () => {
   const [openMenu, setOpenMenu] = useState(false);
@@ -23,7 +24,7 @@ const NavBar = () => {
         >
           <div className="relative overflow-hidden p-1 transition-transform duration-300 group-hover:scale-105">
             <Image
-              src={"/try.svg"}
+              src={"/logo.jpeg"}
               width={793}
               height={644}
               alt="Studio Legale Attardi logo"
@@ -31,6 +32,7 @@ const NavBar = () => {
               style={{ width: "48px", height: "auto" }}
               className="w-12 h-auto object-contain brightness-95 group-hover:brightness-100 transition-all"
             />
+            {/*  <Logo /> */}
           </div>
 
           <div className="flex flex-col justify-center border-l border-white/15 pl-4 py-0.5">

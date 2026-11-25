@@ -6,7 +6,7 @@ import { createPageMetadata } from "@/lib/seo";
 export const metadata = createPageMetadata({
   title: "Studio legale Casale: profilo professionale",
   description:
-    "Scopri il profilo e il metodo di lavoro dell'Studio legale Casale, iscritto all'Ordine degli Avvocati di Salerno.",
+    "Scopri il profilo dell'Avvocata Alessandra Casale, la sua formazione e il suo approccio alla professione forense nel Foro di Salerno.",
   path: "/il-professionista",
 });
 

@@ -21,10 +21,10 @@ export const ModernizedImageText = () => {
           <div className="lg:col-span-5 relative">
             <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80 shadow-sm">
               <Image
-                src="/tribunale.jpg"
+                src="/studio-foto.jpeg"
                 fill
                 alt="Studio legale Casale"
-                className="object-cover object-center"
+                className="object-cover object-upper"
                 sizes="(max-width: 1024px) 100vw, 450px"
               />
             </div>
@@ -33,30 +33,25 @@ export const ModernizedImageText = () => {
           {/* Testo Descrittivo a destra */}
           <div className="lg:col-span-7 space-y-6 text-slate-700 text-base md:text-lg leading-relaxed font-light">
             <p>
-              Lo studio legale Attardi è uno studio interdisciplinare che
-              garantisce ai suoi clienti un&apos;assistenza specializzata.
+              Sono l&apos;Avvocata Alessandra Casale e esercito la professione
+              forense nell&apos;ambito del Foro di Salerno.
             </p>
 
             <p>
-              Quando il lavoro, la famiglia e l&apos;impresa si intrecciano
-              serve uno studio che faccia lo stesso. Lo studio legale Attardi si
-              avvale della collaborazione di commercialisti, consulenti medici,
-              mediatori per garantire agli assistiti una tutela piena, efficace
-              e rapida. Accompagniamo il cliente dal contratto, al contenzioso,
-              dalla separazione alla successione, nonché negli accertamenti
-              tributari.
+              Ho scelto di interpretare l&apos;avvocatura come un impegno che va
+              oltre la dimensione strettamente giuridica: dietro ogni pratica ci
+              sono una persona, una storia e esigenze da comprendere con
+              attenzione.
             </p>
 
             <blockquote className="my-6 pl-4 border-l-4 border-slate-400 text-xl md:text-2xl font-normal italic text-slate-800">
-              “Parliamo di problemi, troviamo risposte.”
+              “Il mio lavoro parte dall&apos;ascolto.”
             </blockquote>
             <p className="pt-2">
-              I clienti vengono difesi nei vari gradi di giudizio con scrupolo,
-              professionalità ed aggiornati sullo stato del procedimento.
-            </p>
-            <p className="pt-2">
-              Si offrono, inoltre, a tutti coloro che ne fanno richiesta tramite
-              email, consulenze online.
+              Mi occupo di assistenza e consulenza legale, con particolare
+              attenzione al diritto penale, alla tutela della persona e al
+              diritto di famiglia, coniugando preparazione giuridica,
+              determinazione e sensibilità umana.
             </p>
 
             <div className="mt-16 flex justify-start">
