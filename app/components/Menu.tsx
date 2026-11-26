@@ -72,7 +72,7 @@ const Menu: React.FC<MenuProps> = ({ onNavigate, onClose }) => {
           </p>
         </div>
 
-        <div className="grid flex-1 content-center md:gap-10 py-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
+        <div className="grid flex-1 content-center gap-10 py-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
           <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
             {nav.map((item, index) => (
               <motion.div
@@ -112,21 +112,23 @@ const Menu: React.FC<MenuProps> = ({ onNavigate, onClose }) => {
 
           <motion.aside
             variants={itemSlide}
-            className="flex flex-col items-start justify-center border-t border-neutral-200 pt-8 sm:border-white/15 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"
+            className="flex flex-row items-center justify-between gap-4 border-t-0 border-l-0 border-neutral-200 py-5 sm:border-white/15 lg:flex-col lg:items-start lg:justify-center lg:border-l lg:py-0 lg:pl-10"
           >
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#A62436]">
-              Studio Legale
-            </p>
-            <h2 className="mt-3 font-serif text-4xl font-light tracking-tight sm:text-5xl">
-              Casale
-            </h2>
-            <p className="mt-2 text-sm text-neutral-600 sm:text-white/60">
-              Avvocato Penalista
-            </p>
+            <div className="min-w-0">
+              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#A62436]">
+                Studio Legale
+              </p>
+              <h2 className="mt-1 font-serif text-2xl font-light tracking-tight sm:text-3xl lg:mt-3 lg:text-5xl">
+                Casale
+              </h2>
+              <p className="mt-1 text-xs text-neutral-600 sm:text-sm sm:text-white/60">
+                Avvocato Penalista
+              </p>
+            </div>
             <a
-              href="tel:+393493648906"
+              href="tel:+393492574658"
               onClick={onClose}
-              className="mt-8 inline-flex items-center gap-3 border-b border-neutral-400 pb-2 text-xs font-medium uppercase tracking-[0.16em] text-neutral-950 transition-colors hover:border-[#A62436] hover:text-[#A62436] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A62436] sm:border-white/25 sm:text-white sm:hover:text-[#e3b2b8]"
+              className="mt-0 inline-flex shrink-0 items-center gap-2 border-b border-neutral-400 pb-2 text-[10px] font-medium uppercase tracking-[0.12em] text-neutral-950 transition-colors hover:border-[#A62436] hover:text-[#A62436] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A62436] sm:border-white/25 sm:text-xs sm:tracking-[0.16em] sm:text-white sm:hover:text-[#e3b2b8] lg:mt-8 lg:gap-3"
             >
               Contatta lo studio
               <span aria-hidden="true">→</span>
