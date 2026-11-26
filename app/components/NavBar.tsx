@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { useRouter } from "next/navigation";
 import Menu from "./Menu";
@@ -11,23 +11,27 @@ import Logo from "./Logo";
 const NavBar = () => {
   const router = useRouter();
   const [openMenu, setOpenMenu] = useState(false);
-  const [pendingNavigation, setPendingNavigation] = useState<string | null>(
-    null,
-  );
+  const [isNavigating, setIsNavigating] = useState(false);
+  const pendingNavigation = useRef<string | null>(null);
 
   const handleClick = () => {
-    setOpenMenu(!openMenu);
+    if (isNavigating) return;
+    setOpenMenu((isOpen) => !isOpen);
   };
 
   const handleNavigate = (href: string) => {
-    setPendingNavigation(href);
+    if (pendingNavigation.current) return;
+    pendingNavigation.current = href;
+    setIsNavigating(true);
     setOpenMenu(false);
   };
 
   const handleMenuExitComplete = () => {
-    if (!pendingNavigation) return;
-    router.push(pendingNavigation);
-    setPendingNavigation(null);
+    const href = pendingNavigation.current;
+    if (!href) return;
+    pendingNavigation.current = null;
+    router.push(href);
+    setIsNavigating(false);
   };
 
   return (
@@ -45,9 +49,12 @@ const NavBar = () => {
 
         {/* Menu Trigger Button */}
         <button
-          className="cursor-pointer z-[1000] relative p-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-300 focus:outline-none"
+          type="button"
+          disabled={isNavigating}
+          className="cursor-pointer z-[1000] relative p-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-300 focus:outline-none disabled:cursor-wait disabled:opacity-50"
           onClick={handleClick}
-          aria-label="Toggle Menu"
+          aria-label={openMenu ? "Chiudi menu" : "Apri menu"}
+          aria-expanded={openMenu}
         >
           <MenuSvg openNavigation={openMenu} />
         </button>

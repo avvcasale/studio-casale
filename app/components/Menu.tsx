@@ -18,12 +18,10 @@ export const menuSlide: Variants = {
   },
   exit: {
     opacity: 0,
-    y: 12,
+    y: 8,
     transition: {
-      duration: 0.3,
+      duration: 0.25,
       ease: [0.22, 1, 0.36, 1],
-      staggerChildren: 0.04,
-      staggerDirection: -1,
     },
   },
 };
@@ -36,9 +34,9 @@ export const itemSlide: Variants = {
     transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
   },
   exit: {
-    y: 8,
+    y: 4,
     opacity: 0,
-    transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.15, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
