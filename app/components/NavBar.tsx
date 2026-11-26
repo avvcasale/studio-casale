@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
+import { useRouter } from "next/navigation";
 import Menu from "./Menu";
 import MenuSvg from "./MenuSvg";
 import Link from "next/link";
@@ -8,10 +9,25 @@ import Image from "next/image";
 import Logo from "./Logo";
 
 const NavBar = () => {
+  const router = useRouter();
   const [openMenu, setOpenMenu] = useState(false);
+  const [pendingNavigation, setPendingNavigation] = useState<string | null>(
+    null,
+  );
 
   const handleClick = () => {
     setOpenMenu(!openMenu);
+  };
+
+  const handleNavigate = (href: string) => {
+    setPendingNavigation(href);
+    setOpenMenu(false);
+  };
+
+  const handleMenuExitComplete = () => {
+    if (!pendingNavigation) return;
+    router.push(pendingNavigation);
+    setPendingNavigation(null);
   };
 
   return (
@@ -37,7 +53,14 @@ const NavBar = () => {
         </button>
 
         {/* Animated Menu */}
-        <AnimatePresence mode="wait">{openMenu && <Menu />}</AnimatePresence>
+        <AnimatePresence mode="wait" onExitComplete={handleMenuExitComplete}>
+          {openMenu && (
+            <Menu
+              onNavigate={handleNavigate}
+              onClose={() => setOpenMenu(false)}
+            />
+          )}
+        </AnimatePresence>
       </div>
     </nav>
   );

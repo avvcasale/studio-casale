@@ -83,11 +83,16 @@ export interface NavItem {
 
 export const nav: NavItem[] = [
   { title: "Home", href: "/", id: 1 },
-  { title: "Il Professionista", href: "/il-professionista", id: 2 },
-  { title: "Servizi per i clienti", href: "/servizi-per-i-clienti", id: 3 },
-  { title: "Servizi per le aziende", href: "/servizi-per-le-aziende", id: 4 },
-  { title: "Approfondimenti", href: "/approfondimenti", id: 5 },
-  { title: "Contatti", href: "/contatti", id: 6 },
+  { title: "lo studio", href: "/lo-studio", id: 2 },
+  { title: "Chi sono", href: "/chi-sono", id: 3 },
+  { title: "Aree di attività", href: "/aree-di-attività", id: 4 },
+  {
+    title: "Tutela dei diritti delle donne",
+    href: "/tutela-dei-diritti-delle-donne",
+    id: 5,
+  },
+  { title: "Approfondimenti", href: "/approfondimenti", id: 6 },
+  { title: "Contatti", href: "/contatti", id: 7 },
 ];
 
 export interface Sentenza {

@@ -2,6 +2,7 @@
 import React, { useEffect } from "react";
 import { motion, Variants } from "framer-motion";
 import { nav } from "@/lib/data";
+import Link from "next/link";
 
 export const menuSlide: Variants = {
   initial: { opacity: 0, y: 12 },
@@ -41,7 +42,12 @@ export const itemSlide: Variants = {
   },
 };
 
-const Menu: React.FC = () => {
+type MenuProps = {
+  onNavigate: (href: string) => void;
+  onClose: () => void;
+};
+
+const Menu: React.FC<MenuProps> = ({ onNavigate, onClose }) => {
   useEffect(() => {
     const originalStyle = window.getComputedStyle(document.body).overflow;
     document.body.style.overflow = "hidden";
@@ -61,11 +67,8 @@ const Menu: React.FC = () => {
     >
       <div className="mx-auto flex min-h-full w-full max-w-7xl flex-col px-6 pb-8 pt-28 sm:px-10 sm:pb-10 md:px-12 md:pt-32">
         <div className="flex items-center justify-between border-b border-white/15 pb-5">
-          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.25em] text-white/65">
+          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.25em] text-white">
             Navigazione
-          </p>
-          <p className="hidden font-serif text-sm tracking-wide text-white/80 sm:block">
-            Studio Legale Casale
           </p>
         </div>
 
@@ -77,13 +80,14 @@ const Menu: React.FC = () => {
                 variants={itemSlide}
                 className="group border-b border-white/15"
               >
-                <a
+                <Link
                   href={item.href}
-                  className="flex min-h-[76px] items-center gap-4 text-white/85 transition-colors duration-300 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c47a84] sm:min-h-[88px]"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    onNavigate(item.href);
+                  }}
+                  className="flex min-h-[76px] items-center gap-4 text-white transition-colors duration-300 hover:text-[#A62436] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A62436] sm:min-h-[88px]"
                 >
-                  <span className="w-7 shrink-0 font-mono text-[10px] tracking-[0.12em] text-[#c47a84]">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                   <span className="min-w-0 flex-1 font-serif text-[1.35rem] font-extralight leading-tight tracking-tight transition-transform duration-300 group-hover:translate-x-1 sm:text-2xl lg:text-[1.65rem]">
                     {item.title}
                   </span>
@@ -91,7 +95,7 @@ const Menu: React.FC = () => {
                     aria-hidden="true"
                     viewBox="0 0 20 20"
                     fill="none"
-                    className="h-4 w-4 shrink-0 text-white/35 transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#c47a84]"
+                    className="h-4 w-4 shrink-0 text-white/35 transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#A62436]"
                   >
                     <path
                       d="M3.5 10h12m-5-5 5 5-5 5"
@@ -101,7 +105,7 @@ const Menu: React.FC = () => {
                       strokeLinejoin="round"
                     />
                   </svg>
-                </a>
+                </Link>
               </motion.div>
             ))}
           </div>
@@ -110,7 +114,7 @@ const Menu: React.FC = () => {
             variants={itemSlide}
             className="flex flex-col items-start justify-center border-t border-white/15 pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"
           >
-            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#c47a84]">
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#A62436]">
               Studio Legale
             </p>
             <h2 className="mt-3 font-serif text-4xl font-light tracking-tight sm:text-5xl">
@@ -119,7 +123,8 @@ const Menu: React.FC = () => {
             <p className="mt-2 text-sm text-white/60">Avvocato Penalista</p>
             <a
               href="tel:+393493648906"
-              className="mt-8 inline-flex items-center gap-3 border-b border-white/25 pb-2 text-xs font-medium uppercase tracking-[0.16em] text-white transition-colors hover:border-[#c47a84] hover:text-[#e3b2b8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c47a84]"
+              onClick={onClose}
+              className="mt-8 inline-flex items-center gap-3 border-b border-white/25 pb-2 text-xs font-medium uppercase tracking-[0.16em] text-white transition-colors hover:border-[#A62436] hover:text-[#e3b2b8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A62436]"
             >
               Contatta lo studio
               <span aria-hidden="true">→</span>
