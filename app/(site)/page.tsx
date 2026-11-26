@@ -34,8 +34,7 @@ export default function Home() {
     <>
       <Hero />
       <PhilosophyAndServices />
-      <ModernizedImageText />
-      <CollaboratorsAndNews />
+      {/* <ModernizedImageText /> */}
     </>
   );
 }

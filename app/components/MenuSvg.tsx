@@ -1,19 +1,18 @@
 const MenuSvg = ({ openNavigation }: { openNavigation: boolean }) => {
   return (
-    <div className="relative w-8 h-8 flex flex-col justify-center items-center">
+    <div aria-hidden="true" className="relative h-6 w-6 text-white">
       <span
-        className={`block w-8 h-0.5 bg-white transition-all duration-300 ${
-          openNavigation ? "rotate-45 translate-y-0.5" : "-translate-y-1.5"
+        className={`absolute left-1/2 h-px -translate-x-1/2 bg-current transition-all duration-300 ease-out ${
+          openNavigation
+            ? "top-1/2 w-5 -translate-y-1/2 rotate-45"
+            : "top-[7px] w-5"
         }`}
       />
       <span
-        className={`block w-8 h-0.5 bg-white transition-all duration-300 ${
-          openNavigation ? "opacity-0" : "opacity-100"
-        }`}
-      />
-      <span
-        className={`block w-8 h-0.5 bg-white transition-all duration-300 ${
-          openNavigation ? "-rotate-45 -translate-y-0.5" : "translate-y-1.5"
+        className={`absolute left-1/2 h-px -translate-x-1/2 bg-current transition-all duration-300 ease-out ${
+          openNavigation
+            ? "top-1/2 w-5 -translate-y-1/2 -rotate-45"
+            : "top-[15px] w-3"
         }`}
       />
     </div>

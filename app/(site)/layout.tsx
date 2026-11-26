@@ -46,7 +46,7 @@ export default function SiteLayout({
       />
       <NavBar />
       <main className="min-h-screen shadow-2xl">{children}</main>
-      <Footer />
+      {/*  <Footer /> */}
     </>
   );
 }

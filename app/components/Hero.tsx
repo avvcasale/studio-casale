@@ -57,10 +57,10 @@ export default function Hero() {
               variants={fadeIn}
               className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[4.85rem] font-normal tracking-[-0.015em] leading-[1.04] text-white drop-shadow-[0_3px_18px_rgba(0,0,0,0.95)]"
             >
-              <span className="italic font-normal text-[0.66em] mr-2 sm:mr-3 text-[#F7F2EA]">
-                Studio Legale
+              <span className="italic font-medium text-[0.66em] mr-2 sm:mr-3 text-[#F7F2EA]">
+                Studio Legale Casale
               </span>
-              <span className="font-medium">Casale</span>
+              {/*  <span className="font-medium">Casale</span> */}
             </m.h1>
 
             <m.p

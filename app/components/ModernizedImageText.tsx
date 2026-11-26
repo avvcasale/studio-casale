@@ -7,7 +7,7 @@ export const ModernizedImageText = () => {
       <div className="max-w-7xl mx-auto">
         {/* Header Sezione */}
         <div className="mb-16 md:mb-24">
-          <span className="text-xs uppercase tracking-[0.3em] text-slate-700 font-semibold font-mono block mb-3">
+          <span className="text-xs uppercase tracking-[0.3em] text-[#781826] font-semibold font-mono block mb-3">
             Chi sono
           </span>
           <h2 className="text-3xl md:text-5xl font-serif mt-3 tracking-tight text-black">
@@ -34,14 +34,10 @@ export const ModernizedImageText = () => {
           <div className="lg:col-span-7 space-y-6 text-slate-700 text-base md:text-lg leading-relaxed font-light">
             <p>
               Sono l&apos;Avvocata Alessandra Casale e esercito la professione
-              forense nell&apos;ambito del Foro di Salerno.
-            </p>
-
-            <p>
-              Ho scelto di interpretare l&apos;avvocatura come un impegno che va
-              oltre la dimensione strettamente giuridica: dietro ogni pratica ci
-              sono una persona, una storia e esigenze da comprendere con
-              attenzione.
+              forense nell&apos;ambito del Foro di Salerno. Ho scelto di
+              interpretare l&apos;avvocatura come un impegno che va oltre la
+              dimensione strettamente giuridica: dietro ogni pratica ci sono una
+              persona, una storia e esigenze da comprendere con attenzione.
             </p>
 
             <blockquote className="my-6 pl-4 border-l-4 border-slate-400 text-xl md:text-2xl font-normal italic text-slate-800">

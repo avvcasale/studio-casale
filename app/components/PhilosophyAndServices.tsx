@@ -1,80 +1,88 @@
-import Link from "next/link";
-import { expertises } from "@/lib/data";
+const valoriStudio = [
+  {
+    numero: "01",
+    parola: "Ascolto",
+    descrizione:
+      "Ogni assistito ha una storia diversa. Dedico attenzione alla comprensione delle sue esigenze, delle sue preoccupazioni e delle sue aspettative.",
+  },
+  {
+    numero: "02",
+    parola: "Competenza",
+    descrizione:
+      "Affronto ogni questione con serietà, preparazione e attenzione, individuando le strategie giuridiche più adeguate al caso concreto.",
+  },
+  {
+    numero: "03",
+    parola: "Fiducia",
+    descrizione:
+      "Credo nella trasparenza, nella chiarezza delle informazioni e nella condivisione delle scelte. Il cliente deve sentirsi coinvolto e consapevole in ogni fase.",
+  },
+  {
+    numero: "04",
+    parola: "Presenza",
+    descrizione:
+      "Al centro del lavoro vi è la persona, con la sua storia, le sue esigenze e il diritto di ricevere un'assistenza attenta, competente e consapevole.",
+  },
+];
 
 export default function PhilosophyAndServices() {
   return (
-      <section className="relative z-20 min-h-screen bg-white text-slate-900 px-6 md:px-16  py-16 md:py-20 shadow-[0_-20px_50px_rgba(0,0,0,0.15)] border-t border-slate-200 rounded-t-[2.5rem]">
-        <div className="max-w-7xl mx-auto">
-          {/* Header Sezione */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
-            <div>
-              <span className="text-xs uppercase tracking-[0.3em] text-slate-700 font-semibold font-mono">
-                La Nostra Missione
-              </span>
-              <h1 className="text-3xl md:text-5xl font-serif mt-3 tracking-tight text-black">
-                Competenza, rigore e tempestività
-              </h1>
+    <section
+      id="lo-studio"
+      className="relative z-20 bg-white px-6 py-20 text-neutral-950 md:px-16 md:py-28"
+    >
+      <div className="mx-auto max-w-7xl">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <span className="text-xs uppercase tracking-[0.3em] text-[#781826] font-semibold font-mono block mb-3">
+              Lo studio
+            </span>
+            <h2 className="max-w-md font-serif text-3xl leading-[1.12] tracking-tight sm:text-4xl md:text-[3.25rem]">
+              Assistenza legale fondata sull&apos;ascolto
+            </h2>
+
+            <div className="mt-9 space-y-5 text-[15px] leading-[1.85] text-neutral-700 sm:text-base">
+              <p>
+                Lo Studio Legale Casale svolge la propria attività
+                principalmente nell&apos;ambito del diritto penale, offrendo
+                assistenza e difesa in tutte le fasi del percorso giudiziario.
+              </p>
+              <p>
+                Accanto all&apos;attività penalistica, offre consulenza e
+                assistenza in ulteriori settori del diritto, grazie a una rete
+                di professionisti con competenze specifiche.
+              </p>
+              <p>
+                Al centro del lavoro vi è la persona, con la sua storia e il
+                diritto di ricevere un&apos;assistenza attenta, competente e
+                consapevole.
+              </p>
             </div>
-            <p className="text-slate-600 max-w-md font-light text-base leading-relaxed">
-              Lo Studio Legale Attardi fornisce un’assistenza legale attenta e
-              specifica, traducendo la complessità delle norme in soluzioni
-              trasparenti ed efficaci.
-            </p>
           </div>
 
-          {/* Citazione Piero Calamandrei */}
-          <div className="mb-20 p-8 md:p-12 rounded-2xl bg-white border border-[#566b8f]/20 relative overflow-hidden shadow-sm">
-            <div className="absolute top-0 right-0 p-8 text-9xl font-serif text-[#566b8f]/10 pointer-events-none select-none">
-              “
-            </div>
-            <blockquote className="relative z-10 text-xl md:text-2xl font-serif italic text-black leading-relaxed max-w-4xl">
-              «Che vuol dire grande avvocato? Vuol dire avvocato utile ai
-              giudici per aiutarli a decidere secondo giustizia, utile al
-              cliente per aiutarlo a far valere le proprie ragioni.»
-            </blockquote>
-            <p className="mt-6 text-sm uppercase tracking-widest font-mono font-semibold text-[#566b8f]">
-              — Piero Calamandrei
-            </p>
-          </div>
+          <div className="lg:col-span-7">
+            <span className="text-xs uppercase tracking-[0.3em] text-[#781826] font-semibold font-mono block mb-3">
+              I valori che guidano il mio lavoro
+            </span>
 
-          {/* Grid Aree di Attività (3 colonne per 6 elementi) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {expertises.map((area, idx) => (
-              <div key={idx}>
-                <Link
-                  href={area.url}
-                  className="group flex flex-col justify-between h-full p-8 rounded-xl bg-white border border-black/10 hover:border-[#566b8f] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#566b8f]/5"
+            <div className="border-neutral-900/15">
+              {valoriStudio.map((valore) => (
+                <div
+                  key={valore.numero}
+                  className="group grid grid-cols-1 gap-2 border-b border-neutral-900/15 py-5 sm:grid-cols-[150px_1fr] sm:gap-5 sm:py-8"
                 >
-                  <div>
-                    <h3 className="text-xl font-medium mb-3 text-black group-hover:text-[#566b8f] transition-colors">
-                      {area.title}
-                    </h3>
-                    <p className="text-black/70 text-sm leading-relaxed mb-6">
-                      {area.textSection}
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest font-semibold text-[#566b8f] group-hover:text-black transition-colors">
-                    <span>{area.buttonName || "Overview"}</span>
-                    <svg
-                      className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M17 8l4 4m0 0l-4 4m4-4H3"
-                      />
-                    </svg>
-                  </div>
-                </Link>
-              </div>
-            ))}
+                  <h3 className="font-serif text-xl leading-tight text-neutral-950 sm:text-[1.35rem]">
+                    {valore.parola}
+                  </h3>
+                  <p className="text-sm leading-[1.75] text-neutral-600 sm:col-start-2 sm:text-[15px]">
+                    {valore.descrizione}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
   );
 }

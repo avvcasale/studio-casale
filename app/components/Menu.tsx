@@ -54,13 +54,13 @@ const Menu: React.FC = () => {
       initial="initial"
       animate="enter"
       exit="exit"
-      className="fixed right-0 top-0 bg-[#0a0a0a] backdrop-blur-2xl border-l border-white/5 w-full md:w-[500px] h-screen z-[999] shadow-2xl flex flex-col justify-between"
+      className="fixed right-0 top-0 z-[999] flex h-screen w-full flex-col justify-between border-l border-white/10 bg-[#0a0a0a]/60 shadow-2xl backdrop-blur-2xl md:w-[500px]"
     >
       <div className="h-full flex flex-col justify-between px-8 md:px-14 pt-32 pb-12">
         {/* Navigation Section */}
         <div className="flex flex-col space-y-10">
           <div className="flex items-center gap-3 border-b border-white/10 pb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#566b8f] animate-pulse" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#781826] animate-pulse" />
             <p className="text-stone-400 uppercase text-[9px] tracking-[0.35em] font-medium">
               Menu Navigation
             </p>
@@ -78,7 +78,7 @@ const Menu: React.FC = () => {
                   className="flex items-baseline gap-4 text-stone-200 hover:text-white transition-colors duration-300"
                 >
                   {/* Numera in formato 01, 02... */}
-                  <span className="text-xs font-mono text-stone-500 group-hover:text-[#566b8f] transition-colors">
+                  <span className="text-xs font-mono text-stone-500 group-hover:text-[#781826] transition-colors">
                     0{index + 1}
                   </span>
 
@@ -99,7 +99,7 @@ const Menu: React.FC = () => {
           <div className="flex justify-between items-end">
             <div>
               <p className="text-white font-serif text-sm tracking-wide">
-                Studio Legale Attardi
+                Studio Legale Casale
               </p>
               <p className="text-stone-400 text-[10px] uppercase tracking-[0.2em] mt-0.5">
                 Avvocato Penalista
@@ -108,7 +108,7 @@ const Menu: React.FC = () => {
 
             <a
               href="tel:+393493648906"
-              className="text-xs text-stone-300 hover:text-[#566b8f] transition-colors border-b border-stone-700 hover:border-[#566b8f] pb-0.5 font-light"
+              className="text-xs text-stone-300 hover:text-[#781826] transition-colors border-b border-stone-700 hover:border-[#781826] pb-0.5 font-light"
             >
               Contatta Lo Studio
             </a>

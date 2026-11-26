@@ -85,7 +85,7 @@ export default function Footer() {
                       href={loc.mapUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-light text-white hover:text-white transition-colors underline underline-offset-4 decoration-slate-700 cursor-pointer"
+                      className="font-light text-white hover:text-white transition-colors underline underline-offset-4 decoration-[#781826] cursor-pointer"
                     >
                       {loc.address} —{" "}
                       <span className="italic">Google Maps</span>
@@ -107,7 +107,7 @@ export default function Footer() {
               >
                 avvalfonsoattardi@gmail.com
               </a>
-              <span className="text-slate-700">|</span>
+              <span className="text-[#781826]">|</span>
               <a
                 href="mailto:avv.alfonsoattardi@pec.it"
                 className="hover:text-white transition-colors"

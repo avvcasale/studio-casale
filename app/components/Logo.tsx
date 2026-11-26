@@ -57,7 +57,7 @@ const Logo: React.FC<LogoProps> = ({ className = "", height = "40" }) => {
         <text
           x="145"
           y="46"
-          fill="#404040"
+          fill="#fafafa"
           fontFamily="'Cinzel', 'Playfair Display SC', Georgia, serif"
           fontSize="17.5"
           fontWeight="400"
