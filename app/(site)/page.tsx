@@ -1,5 +1,5 @@
 import { CollaboratorsAndNews } from "../components/CollaboratorsAndNews";
-import HeroIdea from "../components/HeroIdea";
+import Hero from "../components/Hero";
 import { ModernizedImageText } from "../components/ModernizedImageText";
 import PhilosophyAndServices from "../components/PhilosophyAndServices";
 import { createPageMetadata } from "@/lib/seo";
@@ -32,7 +32,7 @@ export const metadata = {
 export default function Home() {
   return (
     <>
-      <HeroIdea />
+      <Hero />
       <PhilosophyAndServices />
       <ModernizedImageText />
       <CollaboratorsAndNews />
