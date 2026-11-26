@@ -31,9 +31,9 @@ export default function Hero() {
         {/* Immagine pulita con leggera sfumatura per garantire lettura netta */}
         <div className="absolute inset-0 z-0">
           <Image
-            src="/hero.jpg"
+            src="/hero.webp"
             fill
-            priority
+            preload
             sizes="100vw"
             alt="Studio Legale Casale - Diritto Penale"
             className="object-cover object-bottom"
