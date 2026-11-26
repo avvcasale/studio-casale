@@ -7,10 +7,10 @@ export const SITE_SHORT_TITLE = "Studio Legale Attardi";
 export const DEFAULT_DESCRIPTION =
   "Lo Studio Legale Studio legale Casale offre consulenza e assistenza legale a Salerno in diritto penale, civile, del lavoro, tributario e previdenziale.";
 export const DEFAULT_OG_IMAGE = {
-  url: "/Logo.png",
-  width: 300,
-  height: 200,
-  alt: "Studio Legale Studio legale Casale a Salerno",
+  url: "/logo.jpeg",
+  width: 1422,
+  height: 847,
+  alt: "Logo dello Studio Legale Casale",
 };
 const googleSiteVerification = "EqV6SgGJE-iu42F2C6ZN7BuYnb7QICpMVLaKbrDPt3k";
 
