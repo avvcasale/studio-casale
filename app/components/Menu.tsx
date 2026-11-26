@@ -72,7 +72,7 @@ const Menu: React.FC<MenuProps> = ({ onNavigate, onClose }) => {
           </p>
         </div>
 
-        <div className="grid flex-1 content-center gap-10 py-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
+        <div className="grid flex-1 content-center md:gap-10 py-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
           <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
             {nav.map((item, index) => (
               <motion.div
