@@ -51,7 +51,11 @@ const NavBar = () => {
         <button
           type="button"
           disabled={isNavigating}
-          className="cursor-pointer z-[1000] relative p-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-all duration-300 focus:outline-none disabled:cursor-wait disabled:opacity-50"
+          className={`cursor-pointer z-[1000] relative p-2.5 rounded-full border transition-all duration-300 focus:outline-none disabled:cursor-wait disabled:opacity-50 ${
+            openMenu
+              ? "border-neutral-300 bg-neutral-900/5 hover:bg-neutral-900/10 sm:border-white/10 sm:bg-white/5 sm:hover:bg-white/10"
+              : "border-white/10 bg-white/5 hover:bg-white/10"
+          }`}
           onClick={handleClick}
           aria-label={openMenu ? "Chiudi menu" : "Apri menu"}
           aria-expanded={openMenu}
