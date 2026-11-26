@@ -66,7 +66,7 @@ const Menu: React.FC<MenuProps> = ({ onNavigate, onClose }) => {
       className="fixed inset-0 z-[999] flex h-dvh w-full flex-col overflow-y-auto bg-white text-neutral-950 shadow-2xl backdrop-blur-2xl sm:bg-[#0a0a0a] sm:text-white"
     >
       <div className="mx-auto flex min-h-full w-full max-w-7xl flex-col px-6 pb-8 pt-10 sm:px-10 sm:pb-10 sm:pt-24 md:px-12 md:pt-32">
-        <div className="flex items-center justify-between border-b border-neutral-200 pb-5 sm:border-white/15">
+        <div className="flex items-center justify-between border-b pb-5 border-[#A62436]">
           <p className="font-mono text-[10px] font-medium uppercase tracking-[0.25em] text-neutral-700 sm:text-white">
             Navigazione
           </p>
