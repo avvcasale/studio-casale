@@ -18,10 +18,12 @@ export const menuSlide: Variants = {
   },
   exit: {
     opacity: 0,
-    y: 8,
+    y: 12,
     transition: {
-      duration: 0.25,
+      duration: 0.3,
       ease: [0.22, 1, 0.36, 1],
+      staggerChildren: 0.04,
+      staggerDirection: -1,
     },
   },
 };
@@ -34,9 +36,9 @@ export const itemSlide: Variants = {
     transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
   },
   exit: {
-    y: 4,
+    y: 8,
     opacity: 0,
-    transition: { duration: 0.15, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -63,7 +65,7 @@ const Menu: React.FC<MenuProps> = ({ onNavigate, onClose }) => {
       exit="exit"
       className="fixed inset-0 z-[999] flex h-dvh w-full flex-col overflow-y-auto bg-[#0a0a0a] text-white shadow-2xl backdrop-blur-2xl"
     >
-      <div className="mx-auto flex min-h-full w-full max-w-7xl flex-col px-6 pb-8 pt-28 sm:px-10 sm:pb-10 md:px-12 md:pt-32">
+      <div className="mx-auto flex min-h-full w-full max-w-7xl flex-col px-6 pb-8 pt-10 sm:px-10 sm:pb-10 sm:pt-24 md:px-12 md:pt-32">
         <div className="flex items-center justify-between border-b border-white/15 pb-5">
           <p className="font-mono text-[10px] font-medium uppercase tracking-[0.25em] text-white">
             Navigazione
