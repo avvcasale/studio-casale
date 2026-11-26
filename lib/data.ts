@@ -85,10 +85,9 @@ export const nav: NavItem[] = [
   { title: "Home", href: "/", id: 1 },
   { title: "Lo studio", href: "/lo-studio", id: 2 },
   { title: "Chi sono", href: "/il-professionista", id: 3 },
-  { title: "Aree di attività", href: "/servizi-per-i-clienti", id: 4 },
-  { title: "Servizi per le aziende", href: "/servizi-per-le-aziende", id: 5 },
-  { title: "Approfondimenti", href: "/approfondimenti", id: 6 },
-  { title: "Contatti", href: "/contatti", id: 7 },
+  { title: "Aree di attività", href: "/aree-di-attivita", id: 4 },
+  { title: "Approfondimenti", href: "/approfondimenti", id: 5 },
+  { title: "Contatti", href: "/contatti", id: 6 },
 ];
 
 export interface Sentenza {
