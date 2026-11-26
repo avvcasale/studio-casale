@@ -4,38 +4,40 @@ import { motion, Variants } from "framer-motion";
 import { nav } from "@/lib/data";
 
 export const menuSlide: Variants = {
-  initial: { x: "100%" },
+  initial: { opacity: 0, y: 12 },
   enter: {
-    x: "0",
+    opacity: 1,
+    y: 0,
     transition: {
-      duration: 0.8,
-      ease: [0.76, 0, 0.24, 1],
+      duration: 0.45,
+      ease: [0.22, 1, 0.36, 1],
       when: "beforeChildren",
-      staggerChildren: 0.05,
+      staggerChildren: 0.06,
     },
   },
   exit: {
-    x: "100%",
+    opacity: 0,
+    y: 12,
     transition: {
-      duration: 0.8,
-      ease: [0.76, 0, 0.24, 1],
-      staggerChildren: 0.05,
+      duration: 0.3,
+      ease: [0.22, 1, 0.36, 1],
+      staggerChildren: 0.04,
       staggerDirection: -1,
     },
   },
 };
 
 export const itemSlide: Variants = {
-  initial: { x: 60, opacity: 0 },
+  initial: { y: 14, opacity: 0 },
   enter: {
-    x: 0,
+    y: 0,
     opacity: 1,
-    transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] },
+    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
   },
   exit: {
-    x: 60,
+    y: 8,
     opacity: 0,
-    transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] },
+    transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -50,70 +52,80 @@ const Menu: React.FC = () => {
 
   return (
     <motion.nav
+      aria-label="Navigazione principale"
       variants={menuSlide}
       initial="initial"
       animate="enter"
       exit="exit"
-      className="fixed right-0 top-0 z-[999] flex h-screen w-full flex-col justify-between border-l border-white/10 bg-[#0a0a0a]/60 shadow-2xl backdrop-blur-2xl md:w-[500px]"
+      className="fixed inset-0 z-[999] flex h-dvh w-full flex-col overflow-y-auto bg-[#0a0a0a] text-white shadow-2xl backdrop-blur-2xl"
     >
-      <div className="h-full flex flex-col justify-between px-8 md:px-14 pt-32 pb-12">
-        {/* Navigation Section */}
-        <div className="flex flex-col space-y-10">
-          <div className="flex items-center gap-3 border-b border-white/10 pb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#781826] animate-pulse" />
-            <p className="text-stone-400 uppercase text-[9px] tracking-[0.35em] font-medium">
-              Menu Navigation
-            </p>
-          </div>
+      <div className="mx-auto flex min-h-full w-full max-w-7xl flex-col px-6 pb-8 pt-28 sm:px-10 sm:pb-10 md:px-12 md:pt-32">
+        <div className="flex items-center justify-between border-b border-white/15 pb-5">
+          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.25em] text-white/65">
+            Navigazione
+          </p>
+          <p className="hidden font-serif text-sm tracking-wide text-white/80 sm:block">
+            Studio Legale Casale
+          </p>
+        </div>
 
-          <div className="flex flex-col gap-6">
+        <div className="grid flex-1 content-center gap-10 py-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
+          <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
             {nav.map((item, index) => (
               <motion.div
                 key={item.id}
                 variants={itemSlide}
-                className="overflow-hidden group"
+                className="group border-b border-white/15"
               >
                 <a
                   href={item.href}
-                  className="flex items-baseline gap-4 text-stone-200 hover:text-white transition-colors duration-300"
+                  className="flex min-h-[76px] items-center gap-4 text-white/85 transition-colors duration-300 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c47a84] sm:min-h-[88px]"
                 >
-                  {/* Numera in formato 01, 02... */}
-                  <span className="text-xs font-mono text-stone-500 group-hover:text-[#781826] transition-colors">
-                    0{index + 1}
+                  <span className="w-7 shrink-0 font-mono text-[10px] tracking-[0.12em] text-[#c47a84]">
+                    {String(index + 1).padStart(2, "0")}
                   </span>
-
-                  <span className="text-3xl md:text-4xl font-serif font-extralight tracking-tight group-hover:translate-x-3 transition-transform duration-300">
+                  <span className="min-w-0 flex-1 font-serif text-[1.35rem] font-extralight leading-tight tracking-tight transition-transform duration-300 group-hover:translate-x-1 sm:text-2xl lg:text-[1.65rem]">
                     {item.title}
                   </span>
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 20 20"
+                    fill="none"
+                    className="h-4 w-4 shrink-0 text-white/35 transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#c47a84]"
+                  >
+                    <path
+                      d="M3.5 10h12m-5-5 5 5-5 5"
+                      stroke="currentColor"
+                      strokeWidth="1.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </a>
               </motion.div>
             ))}
           </div>
-        </div>
 
-        {/* Footer / Brand Details */}
-        <motion.div
-          variants={itemSlide}
-          className="border-t border-white/10 pt-8 mt-auto flex flex-col gap-6"
-        >
-          <div className="flex justify-between items-end">
-            <div>
-              <p className="text-white font-serif text-sm tracking-wide">
-                Studio Legale Casale
-              </p>
-              <p className="text-stone-400 text-[10px] uppercase tracking-[0.2em] mt-0.5">
-                Avvocato Penalista
-              </p>
-            </div>
-
+          <motion.aside
+            variants={itemSlide}
+            className="flex flex-col items-start justify-center border-t border-white/15 pt-8 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"
+          >
+            <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#c47a84]">
+              Studio Legale
+            </p>
+            <h2 className="mt-3 font-serif text-4xl font-light tracking-tight sm:text-5xl">
+              Casale
+            </h2>
+            <p className="mt-2 text-sm text-white/60">Avvocato Penalista</p>
             <a
               href="tel:+393493648906"
-              className="text-xs text-stone-300 hover:text-[#781826] transition-colors border-b border-stone-700 hover:border-[#781826] pb-0.5 font-light"
+              className="mt-8 inline-flex items-center gap-3 border-b border-white/25 pb-2 text-xs font-medium uppercase tracking-[0.16em] text-white transition-colors hover:border-[#c47a84] hover:text-[#e3b2b8] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c47a84]"
             >
-              Contatta Lo Studio
+              Contatta lo studio
+              <span aria-hidden="true">→</span>
             </a>
-          </div>
-        </motion.div>
+          </motion.aside>
+        </div>
       </div>
     </motion.nav>
   );
