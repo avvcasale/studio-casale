@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://avvocatoattardi.com";
+export const SITE_URL = "https://studio-casale.vercel.app";
 export const DEFAULT_TITLE = "Studio Legale a Salerno";
-export const SITE_NAME = "Studio Legale Studio legale Casale";
-export const SITE_SHORT_TITLE = "Studio Legale Attardi";
+export const SITE_NAME = "Studio Legale Casale";
+export const SITE_SHORT_TITLE = "Studio Legale Casale";
 export const DEFAULT_DESCRIPTION =
-  "Lo Studio Legale Studio legale Casale offre consulenza e assistenza legale a Salerno in diritto penale, civile, del lavoro, tributario e previdenziale.";
+  "Lo Studio Legale Casale offre consulenza e assistenza legale a Salerno in diritto penale, civile, del lavoro, tributario e previdenziale.";
 export const DEFAULT_OG_IMAGE = {
   url: "/logo.jpeg",
   width: 1422,
@@ -65,7 +65,7 @@ export const rootMetadata: Metadata = {
     images: [normalizeImage()],
   },
   appleWebApp: {
-    title: "Studio Attardi",
+    title: "Studio Legale Casale",
     statusBarStyle: "default",
   },
   icons: {

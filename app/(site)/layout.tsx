@@ -6,9 +6,9 @@ const legalServiceStructuredData = {
   "@context": "https://schema.org",
   "@type": "LegalService",
   "@id": `${SITE_URL}/#studio-legale`,
-  name: "Studio Legale Studio legale Casale",
+  name: "Studio Legale Casale",
   url: SITE_URL,
-  image: `${SITE_URL}/Logo.png`,
+  image: `${SITE_URL}/logo.jpeg`,
   address: {
     "@type": "PostalAddress",
     streetAddress: "Corso Vittorio Emanuele, 74",

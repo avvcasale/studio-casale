@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Studio Legale Studio legale Casale",
-    short_name: "Studio Attardi",
+    short_name: "Studio Alessandra Casale",
     description:
       "Studio Legale Studio legale Casale, avvocato a Salerno. Informazioni, aree di competenza e approfondimenti giuridici.",
     start_url: "/",
@@ -13,8 +13,8 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "it",
     icons: [
       {
-        src: "/Logo.png",
-        type: "image/png",
+        src: "/logo.jpeg",
+        type: "image/jpeg",
         purpose: "any",
       },
     ],
