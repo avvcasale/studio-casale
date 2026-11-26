@@ -93,7 +93,7 @@ export default function Hero() {
 
               <m.p
                 variants={fadeIn}
-                className="mt-3 sm:mt-4 font-sans text-sm sm:text-base md:text-[17px] font-medium text-[#FAF7F2] drop-shadow-[0_2px_14px_rgba(0,0,0,0.98)] leading-relaxed max-w-lg mx-auto md:mx-0"
+                className="mt-3 w-full text-justify font-sans text-sm leading-relaxed font-medium text-[#FAF7F2] drop-shadow-[0_2px_14px_rgba(0,0,0,0.98)] sm:mt-4 sm:text-base md:text-[17px]"
               >
                 Il diritto penale è il centro del nostro lavoro. Ascoltiamo con
                 attenzione, spieghiamo con chiarezza ogni passaggio e ti

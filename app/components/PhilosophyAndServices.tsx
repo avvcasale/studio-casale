@@ -38,7 +38,7 @@ export default function PhilosophyAndServices() {
               Assistenza legale fondata sull&apos;ascolto
             </h2>
 
-            <div className="mt-9 space-y-5 text-[15px] leading-[1.85] text-neutral-700 sm:text-base">
+            <div className="mt-9 space-y-5 text-justify text-[15px] leading-[1.85] text-neutral-700 sm:text-base">
               <p>
                 Lo Studio Legale Casale svolge la propria attività
                 principalmente nell&apos;ambito del diritto penale, offrendo
@@ -71,7 +71,7 @@ export default function PhilosophyAndServices() {
                   <h3 className="font-serif text-xl leading-tight text-neutral-950 sm:text-[1.35rem]">
                     {valore.parola}
                   </h3>
-                  <p className="text-sm leading-[1.75] text-neutral-600 sm:col-start-2 sm:text-[15px]">
+                  <p className="text-justify text-sm leading-[1.75] text-neutral-600 sm:col-start-2 sm:text-[15px]">
                     {valore.descrizione}
                   </p>
                 </div>
