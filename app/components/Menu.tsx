@@ -1,8 +1,12 @@
 "use client";
-import React, { useEffect } from "react";
+import React, { useEffect, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { motion, Variants } from "framer-motion";
 import { nav } from "@/lib/data";
 import Link from "next/link";
+import MenuSvg from "./MenuSvg";
+
+const emptySubscribe = () => () => {};
 
 export const menuSlide: Variants = {
   initial: { opacity: 0, y: 12 },
@@ -10,35 +14,35 @@ export const menuSlide: Variants = {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.45,
+      duration: 0.42,
       ease: [0.22, 1, 0.36, 1],
       when: "beforeChildren",
-      staggerChildren: 0.06,
+      staggerChildren: 0.05,
     },
   },
   exit: {
     opacity: 0,
-    y: 12,
+    y: 10,
     transition: {
-      duration: 0.3,
+      duration: 0.25,
       ease: [0.22, 1, 0.36, 1],
-      staggerChildren: 0.04,
+      staggerChildren: 0.03,
       staggerDirection: -1,
     },
   },
 };
 
 export const itemSlide: Variants = {
-  initial: { y: 14, opacity: 0 },
+  initial: { y: 12, opacity: 0 },
   enter: {
     y: 0,
     opacity: 1,
-    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] },
   },
   exit: {
-    y: 8,
+    y: 6,
     opacity: 0,
-    transition: { duration: 0.25, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -48,6 +52,12 @@ type MenuProps = {
 };
 
 const Menu: React.FC<MenuProps> = ({ onNavigate, onClose }) => {
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+
   useEffect(() => {
     const originalStyle = window.getComputedStyle(document.body).overflow;
     document.body.style.overflow = "hidden";
@@ -56,87 +66,140 @@ const Menu: React.FC<MenuProps> = ({ onNavigate, onClose }) => {
     };
   }, []);
 
-  return (
-    <motion.nav
-      aria-label="Navigazione principale"
-      variants={menuSlide}
-      initial="initial"
-      animate="enter"
-      exit="exit"
-      className="fixed inset-0 z-[999] flex h-dvh w-full flex-col overflow-y-auto bg-white text-neutral-950 shadow-2xl backdrop-blur-2xl sm:bg-[#0a0a0a] sm:text-white"
-    >
-      <div className="mx-auto flex min-h-full w-full max-w-7xl flex-col px-6 pb-8 pt-10 sm:px-10 sm:pb-10 sm:pt-24 md:px-12 md:pt-32">
-        <div className="flex items-center justify-between border-b pb-5 border-[#A62436]">
-          <p className="font-mono text-[10px] font-medium uppercase tracking-[0.25em] text-neutral-700 sm:text-white">
-            Navigazione
-          </p>
-        </div>
+  if (!isClient) return null;
 
-        <div className="grid flex-1 content-center gap-10 md:py-8 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
-          <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
-            {nav.map((item, index) => (
-              <motion.div
-                key={item.id}
-                variants={itemSlide}
-                className="group border-b border-neutral-200 sm:border-white/15"
-              >
-                <Link
-                  href={item.href}
-                  onClick={(event) => {
-                    event.preventDefault();
-                    onNavigate(item.href);
-                  }}
-                  className="flex min-h-[76px] items-center gap-4 text-neutral-950 transition-colors duration-300 hover:text-[#A62436] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A62436] sm:min-h-[88px] sm:text-white"
+  return createPortal(
+    <div className="fixed inset-0 z-[1000] block sm:grid sm:place-items-center sm:p-8 lg:p-12">
+      {/* Backdrop su desktop (cliccabile per chiudere) */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        onClick={onClose}
+        aria-hidden="true"
+        className="fixed inset-0 z-0 hidden bg-[#121010]/60 backdrop-blur-sm sm:block"
+      />
+
+      <motion.nav
+        aria-label="Navigazione principale"
+        variants={menuSlide}
+        initial="initial"
+        animate="enter"
+        exit="exit"
+        className="relative z-10 flex h-dvh w-full flex-col bg-[#F7F4EE] text-[#121010] sm:h-auto sm:max-h-[88vh] sm:min-h-[560px] sm:w-full sm:max-w-6xl sm:overflow-hidden sm:rounded-3xl sm:border sm:border-[#121010]/15 sm:bg-[#F7F4EE]/[0.97] sm:shadow-[0_35px_90px_-20px_rgba(18,16,16,0.5)] lg:min-h-[620px]"
+      >
+        {/* Grana carta cotone */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 opacity-[0.055]"
+          style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)'/%3E%3C/svg%3E")`,
+          }}
+        />
+
+        {/* Contenitore interno */}
+        <div className="relative z-10 flex h-full w-full flex-1 flex-col justify-between overflow-y-auto sm:grid sm:grid-cols-[minmax(0,1fr)_320px] lg:grid-cols-[minmax(0,1fr)_360px]">
+          {/* Colonna sinistra (Link di navigazione) */}
+          <div className="flex flex-1 flex-col justify-between px-6 pt-6 pb-6 sm:px-12 sm:py-12 lg:px-14 lg:py-14">
+            <div className="flex items-center justify-between border-b border-[#121010]/15 pb-4 sm:pb-5">
+              <div className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#A62436]" />
+                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.26em] text-[#121010]/70 sm:text-[11px]">
+                  Menu
+                </p>
+              </div>
+
+              <div className="flex items-center gap-3 sm:gap-4">
+                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#121010]/45 sm:text-[11px]">
+                  Salerno
+                </span>
+
+                {/* Pulsante di chiusura con MenuSvg su mobile e desktop */}
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Chiudi menu"
+                  className="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#121010]/15 bg-[#121010]/5 p-2 text-[#121010] transition-colors duration-300 hover:border-[#A62436] hover:bg-[#A62436]/10 hover:text-[#A62436] focus:outline-none"
                 >
-                  <span className="min-w-0 flex-1 font-serif text-[1.35rem] font-extralight leading-tight tracking-tight transition-transform duration-300 group-hover:translate-x-1 sm:text-2xl lg:text-[1.65rem]">
-                    {item.title}
-                  </span>
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 20 20"
-                    fill="none"
-                    className="h-4 w-4 shrink-0 text-neutral-400 transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#A62436] sm:text-white/35"
+                  <MenuSvg openNavigation={true} />
+                </button>
+              </div>
+            </div>
+
+            <div className="my-auto grid grid-cols-1 py-4 sm:grid-cols-2 sm:gap-x-12 sm:py-8">
+              {nav.map((item, index) => (
+                <motion.div
+                  key={item.id}
+                  variants={itemSlide}
+                  className="group border-b border-[#121010]/10 transition-colors duration-300 hover:border-[#A62436]"
+                >
+                  <Link
+                    href={item.href}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      onNavigate(item.href);
+                    }}
+                    className="flex min-h-[64px] items-center justify-between gap-4 py-2 text-[#121010] transition-colors duration-300 hover:text-[#A62436] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A62436] sm:min-h-[82px] lg:min-h-[88px]"
                   >
-                    <path
-                      d="M3.5 10h12m-5-5 5 5-5 5"
-                      stroke="currentColor"
-                      strokeWidth="1.4"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </Link>
-              </motion.div>
-            ))}
+                    <div className="flex items-baseline gap-4">
+                      <span className="font-mono text-[10px] tracking-wider text-[#A62436]/75 transition-colors group-hover:text-[#A62436] sm:text-[11px]">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="font-serif text-[1.35rem] font-light leading-tight tracking-tight transition-transform duration-300 group-hover:translate-x-1.5 sm:text-[1.65rem] lg:text-[1.8rem]">
+                        {item.title}
+                      </span>
+                    </div>
+
+                    <span
+                      aria-hidden="true"
+                      className="font-mono text-xs text-[#121010]/30 transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#A62436] sm:text-sm"
+                    >
+                      →
+                    </span>
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+
+            <div className="hidden items-center justify-between pt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#121010]/45 sm:flex">
+              <span>Diritto Penale e Processuale</span>
+              <span>Ricevimento su appuntamento</span>
+            </div>
           </div>
 
+          {/* Quinta bordeaux piena */}
           <motion.aside
             variants={itemSlide}
-            className="flex flex-row items-center justify-between gap-4 border-t-0 border-l-0 border-neutral-200 py-5 sm:border-white/15 lg:flex-col lg:items-start lg:justify-center lg:border-l lg:py-0 lg:pl-10"
+            className="relative flex flex-row items-center justify-between gap-4 bg-[#A62436] px-6 py-7 text-[#F7F4EE] sm:h-full sm:flex-col sm:items-start sm:justify-between sm:border-l sm:border-[#121010]/10 sm:px-10 sm:py-12 lg:px-12 lg:py-14"
           >
             <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#A62436]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#F7F4EE]/75 sm:text-[11px]">
                 Studio Legale
               </p>
-              <h2 className="mt-1 font-serif text-2xl font-light tracking-tight sm:text-3xl lg:mt-3 lg:text-5xl">
+              <h2 className="mt-1 font-serif text-2xl font-light tracking-tight text-[#F7F4EE] sm:mt-4 sm:text-4xl lg:text-5xl">
                 Casale
               </h2>
-              <p className="mt-1 text-xs text-neutral-600 sm:text-sm sm:text-white/60">
+              <div className="mt-3 hidden h-px w-12 bg-[#F7F4EE]/30 sm:block" />
+              <p className="mt-1 text-xs text-[#F7F4EE]/80 sm:mt-4 sm:text-base">
                 Avvocato Penalista
               </p>
             </div>
-            <a
-              href="tel:+393492574658"
-              onClick={onClose}
-              className="mt-0 inline-flex shrink-0 items-center gap-2 border-b border-neutral-400 pb-2 text-[10px] font-medium uppercase tracking-[0.12em] text-neutral-950 transition-colors hover:border-[#A62436] hover:text-[#A62436] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A62436] sm:border-white/25 sm:text-xs sm:tracking-[0.16em] sm:text-white sm:hover:text-[#e3b2b8] lg:mt-8 lg:gap-3"
-            >
-              Contatta lo studio
-              <span aria-hidden="true">→</span>
-            </a>
+
+            <div className="flex shrink-0 flex-col items-end gap-3 sm:w-full sm:items-start">
+              <a
+                href="tel:+393492574658"
+                onClick={onClose}
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#F7F4EE] px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#A62436] shadow-sm transition-all duration-300 hover:bg-white hover:shadow-md sm:w-full sm:justify-between sm:px-6 sm:py-4 sm:text-xs"
+              >
+                <span>Contatta lo studio</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </motion.aside>
         </div>
-      </div>
-    </motion.nav>
+      </motion.nav>
+    </div>,
+    document.body,
   );
 };
 
