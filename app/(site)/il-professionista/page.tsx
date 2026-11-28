@@ -14,9 +14,9 @@ function page() {
   return (
     <main className="bg-[#fcfcfc] min-h-screen">
       <SimplePageHeader title="Il Professionista" />
-      <section className="max-w-7xl mx-auto px-6 md:px-10 py-16">
-        <div className="mb-10 max-w-5xl">
-          <div className="flex items-center gap-4 mb-6">
+      <section className="mx-auto max-w-6xl px-6 py-16 md:px-0">
+        <div className="mb-3 max-w-5xl">
+          <div className="flex items-center gap-4">
             <SmallTitleSection smallTitleSection="Profilo Professionale" />
           </div>
         </div>
