@@ -1,5 +1,6 @@
 import Footer from "../components/Footer";
 import NavBar from "../components/NavBar";
+import PageTransition from "../components/PageTransition";
 import { SITE_URL } from "@/lib/seo";
 
 const legalServiceStructuredData = {
@@ -45,7 +46,9 @@ export default function SiteLayout({
         }}
       />
       <NavBar />
-      <main className="min-h-screen shadow-2xl">{children}</main>
+      <main className="min-h-screen shadow-2xl">
+        <PageTransition>{children}</PageTransition>
+      </main>
       {/*  <Footer /> */}
     </>
   );
