@@ -1,6 +1,7 @@
 "use client";
-import React, { useEffect, useSyncExternalStore } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
+import { usePathname } from "next/navigation";
 import { nav } from "@/lib/data";
 import Link from "next/link";
 import MenuSvg from "./MenuSvg";
@@ -13,6 +14,19 @@ type MenuProps = {
 };
 
 const Menu: React.FC<MenuProps> = ({ open, onClose }) => {
+  const pathname = usePathname();
+  const [navigatingHref, setNavigatingHref] = useState<string | null>(null);
+  const [prevOpen, setPrevOpen] = useState(open);
+  const [prevPathname, setPrevPathname] = useState(pathname);
+
+  if (prevOpen !== open || prevPathname !== pathname) {
+    setPrevOpen(open);
+    setPrevPathname(pathname);
+    if (!open || prevPathname !== pathname) {
+      setNavigatingHref(null);
+    }
+  }
+
   const isClient = useSyncExternalStore(
     emptySubscribe,
     () => true,
@@ -22,38 +36,44 @@ const Menu: React.FC<MenuProps> = ({ open, onClose }) => {
   useEffect(() => {
     if (!open) return;
 
-    const originalStyle = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = originalStyle;
-    };
-  }, [open]);
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
 
-  if (!isClient) return null;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open, onClose]);
+
+  if (!isClient || !open) return null;
 
   return createPortal(
     <div
-      aria-hidden={!open}
-      inert={!open}
-      className={`fixed inset-0 z-[1000] block sm:grid sm:place-items-center sm:p-8 lg:p-12 ${
-        open ? "pointer-events-auto" : "pointer-events-none"
-      }`}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menu di navigazione"
+      className="fixed inset-0 z-[1000] block sm:grid sm:place-items-center sm:p-8 lg:p-12"
     >
       {/* Backdrop su desktop (cliccabile per chiudere) */}
       <div
         onClick={onClose}
         aria-hidden="true"
-        className={`fixed inset-0 z-0 hidden bg-[#121010]/65 transition-opacity duration-200 ease-out motion-reduce:transition-none sm:block ${
-          open ? "opacity-100" : "opacity-0"
-        }`}
+        className="fixed inset-0 z-0 hidden bg-[#121010]/65 transition-opacity duration-200 ease-out motion-reduce:transition-none sm:block"
       />
 
-      <nav
-        aria-label="Navigazione principale"
-        className={`relative z-10 flex h-dvh w-full flex-col bg-white text-[#121010] transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none sm:h-auto sm:max-h-[88vh] sm:min-h-[560px] sm:w-full sm:max-w-6xl sm:overflow-hidden sm:rounded-3xl sm:border sm:border-[#121010]/15 sm:bg-white sm:shadow-[0_35px_90px_-20px_rgba(18,16,16,0.5)] lg:min-h-[620px] ${
-          open ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
-        }`}
-      >
+      <div className="relative z-10 flex h-dvh w-full flex-col bg-white text-[#121010] transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none sm:h-auto sm:max-h-[88vh] sm:min-h-[560px] sm:w-full sm:max-w-6xl sm:overflow-hidden sm:rounded-3xl sm:border sm:border-[#121010]/15 sm:bg-white sm:shadow-[0_35px_90px_-20px_rgba(18,16,16,0.5)] lg:min-h-[620px]">
         {/* Grana carta cotone */}
         <div
           aria-hidden="true"
@@ -80,7 +100,6 @@ const Menu: React.FC<MenuProps> = ({ open, onClose }) => {
                   Salerno
                 </span>
 
-                {/* Pulsante di chiusura con MenuSvg su mobile e desktop */}
                 <button
                   type="button"
                   onClick={onClose}
@@ -92,36 +111,52 @@ const Menu: React.FC<MenuProps> = ({ open, onClose }) => {
               </div>
             </div>
 
-            <div className="my-auto grid grid-cols-1 py-4 sm:grid-cols-2 sm:gap-x-12 sm:py-8">
-              {nav.map((item, index) => (
-                <div
-                  key={item.id}
-                  className="group border-b border-[#121010]/10 hover:border-[#A62436]"
-                >
-                  <Link
-                    href={item.href}
-                    onClick={onClose}
-                    className="flex min-h-[64px] items-center justify-between gap-4 py-2 text-[#121010] hover:text-[#A62436] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A62436] sm:min-h-[82px] lg:min-h-[88px]"
-                  >
-                    <div className="flex items-baseline gap-4">
-                      <span className="font-mono text-[10px] tracking-wider text-[#A62436]/75 group-hover:text-[#A62436] sm:text-[11px]">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span className="font-serif text-[1.35rem] font-light leading-tight tracking-tight sm:text-[1.65rem] lg:text-[1.8rem]">
-                        {item.title}
-                      </span>
-                    </div>
+            <nav
+              aria-label="Navigazione principale"
+              className="my-auto grid grid-cols-1 py-4 sm:grid-cols-2 sm:gap-x-12 sm:py-8"
+            >
+              {nav.map((item, index) => {
+                const isSelected = navigatingHref === item.href;
+                const isDimmed = navigatingHref !== null && !isSelected;
 
-                    <span
-                      aria-hidden="true"
-                      className="font-mono text-xs text-[#121010]/30 group-hover:text-[#A62436] sm:text-sm"
+                return (
+                  <div
+                    key={item.id}
+                    className="group border-b border-[#121010]/10 hover:border-[#A62436]"
+                  >
+                    <Link
+                      href={item.href}
+                      onClick={() => {
+                        if (item.href === pathname) {
+                          onClose();
+                        } else {
+                          setNavigatingHref(item.href);
+                        }
+                      }}
+                      className={`flex min-h-[64px] items-center justify-between gap-4 py-2 text-[#121010] transition-opacity hover:text-[#A62436] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A62436] sm:min-h-[82px] lg:min-h-[88px] ${
+                        isDimmed ? "opacity-40" : "opacity-100"
+                      }`}
                     >
-                      →
-                    </span>
-                  </Link>
-                </div>
-              ))}
-            </div>
+                      <div className="flex items-baseline gap-4">
+                        <span className="font-mono text-[10px] tracking-wider text-[#A62436]/75 group-hover:text-[#A62436] sm:text-[11px]">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <span className="font-serif text-[1.35rem] font-light leading-tight tracking-tight sm:text-[1.65rem] lg:text-[1.8rem]">
+                          {item.title}
+                        </span>
+                      </div>
+
+                      <span
+                        aria-hidden="true"
+                        className="font-mono text-xs text-[#121010]/30 group-hover:text-[#A62436] sm:text-sm"
+                      >
+                        {isSelected ? "..." : "→"}
+                      </span>
+                    </Link>
+                  </div>
+                );
+              })}
+            </nav>
 
             <div className="hidden items-center justify-between pt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#121010] sm:flex">
               <span>Diritto Penale e Processuale</span>
@@ -170,7 +205,7 @@ const Menu: React.FC<MenuProps> = ({ open, onClose }) => {
             </div>
           </aside>
         </div>
-      </nav>
+      </div>
     </div>,
     document.body,
   );

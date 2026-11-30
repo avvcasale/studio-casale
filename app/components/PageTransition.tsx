@@ -1,23 +1,35 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { motion, MotionConfig } from "framer-motion";
 
 export default function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   return (
-    <AnimatePresence initial={false} mode="wait">
+    <MotionConfig reducedMotion="user">
       <motion.div
         key={pathname}
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -4 }}
-        transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{
+          duration: isMobile ? 0.14 : 0.25,
+          ease: "easeOut",
+        }}
+        className="will-change-[opacity]"
       >
         {children}
       </motion.div>
-    </AnimatePresence>
+    </MotionConfig>
   );
 }
