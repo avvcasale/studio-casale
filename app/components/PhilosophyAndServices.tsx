@@ -27,7 +27,7 @@ const valoriStudio = [
 
 export default function PhilosophyAndServices() {
   return (
-    <section className="relative z-20 bg-white px-6 py-20 text-neutral-950 md:px-16 md:py-28">
+    <section className="relative z-20 bg-white px-6 py-12 text-neutral-950 md:px-16 md:py-16">
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">

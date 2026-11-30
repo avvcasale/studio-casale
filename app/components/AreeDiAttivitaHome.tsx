@@ -43,7 +43,7 @@ export default function AreeDiAttivitaHome() {
   return (
     <section
       aria-labelledby="aree-attivita-home-heading"
-      className="relative z-20 border-t border-neutral-900/15 bg-white px-6 py-20 text-neutral-950 md:px-16 md:py-28"
+      className="relative z-20 border-t border-neutral-900/15 bg-white px-6 py-12 text-neutral-950 md:px-16 md:py-16"
     >
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col justify-between gap-6 pb-12 lg:flex-row lg:items-end lg:pb-16">

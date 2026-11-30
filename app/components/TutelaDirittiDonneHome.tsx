@@ -25,7 +25,7 @@ export default function TutelaDirittiDonneHome() {
   return (
     <section
       aria-labelledby="tutela-donne-home-heading"
-      className="relative z-20 border-t border-neutral-900/15 bg-white px-6 py-20 text-neutral-950 md:px-16 md:py-28"
+      className="relative z-20 border-t border-neutral-900/15 bg-white px-6 py-12 text-neutral-950 md:px-16 md:py-16"
     >
       <div className="mx-auto max-w-7xl">
         {/* Intestazione superiore */}
