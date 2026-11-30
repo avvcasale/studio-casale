@@ -28,7 +28,7 @@ export default function Hero() {
         id="home"
         className="relative w-full min-h-svh bg-[#121010] text-[#F7F4EE] overflow-hidden flex flex-col justify-between"
       >
-        {/* Immagine pulita con leggera sfumatura per garantire lettura netta */}
+        {/* Immagine più luminosa con sfumatura leggera per preservare la lettura */}
         <div className="absolute inset-0 z-0">
           <Image
             src="/hero.webp"
@@ -36,11 +36,11 @@ export default function Hero() {
             preload
             sizes="100vw"
             alt="Studio Legale Casale - Diritto Penale"
-            className="object-cover object-bottom"
+            className="object-cover object-bottom brightness-105 contrast-[1.03]"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/48 to-black/70"
+            className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/55"
           />
         </div>
 
