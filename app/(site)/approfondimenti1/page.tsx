@@ -18,10 +18,7 @@ export default async function ApprofondimentiPage() {
 
   return (
     <main className="min-h-screen bg-white text-neutral-900 overflow-x-hidden">
-      <SimplePageHeader
-        title="Approfondimenti"
-        subtitle="Analisi giurisprudenziali, sentenze rilevanti e novità normative."
-      />
+      <SimplePageHeader title="Approfondimenti" />
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 md:px-12">
         {/* Intro Section */}

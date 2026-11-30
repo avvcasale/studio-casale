@@ -1,3 +1,4 @@
+import AreeDiAttivitaHome from "../components/AreeDiAttivitaHome";
 import { CollaboratorsAndNews } from "../components/CollaboratorsAndNews";
 import Hero from "../components/Hero";
 import { ModernizedImageText } from "../components/ModernizedImageText";
@@ -34,6 +35,7 @@ export default function Home() {
     <>
       <Hero />
       <PhilosophyAndServices />
+      <AreeDiAttivitaHome />
       {/* <ModernizedImageText /> */}
     </>
   );
