@@ -191,7 +191,7 @@ const Menu: React.FC<MenuProps> = ({ open, onClose }) => {
               <a
                 href="tel:+393492574658"
                 onClick={onClose}
-                className="group inline-flex items-center gap-3 rounded-full border border-neutral-200 bg-white py-2 pl-4 pr-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#781826] shadow-sm hover:border-[#A62436]/40 hover:bg-[#FAF8F7] hover:shadow-md sm:w-full sm:justify-between sm:py-2.5 sm:pl-6 sm:pr-2.5 sm:text-xs"
+                className="group inline-flex items-center gap-3 rounded-full border border-neutral-200 bg-white py-2 pl-4 pr-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A62436] shadow-sm hover:border-[#A62436]/40 hover:bg-[#FAF8F7] hover:shadow-md sm:w-full sm:justify-between sm:py-2.5 sm:pl-6 sm:pr-2.5 sm:text-xs"
               >
                 <span>Contatta lo studio</span>
 

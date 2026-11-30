@@ -142,7 +142,7 @@ export default function Hero() {
           >
             <Link
               href="#contatti"
-              className="group w-full sm:w-auto justify-center inline-flex items-center gap-3.5 border border-[#A62436] bg-[#781826] px-6 sm:px-9 py-4 font-sans text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-white shadow-lg transition-all duration-300 hover:bg-white hover:border-white hover:text-[#781826]"
+              className="group w-full sm:w-auto justify-center inline-flex items-center gap-3.5 border border-[#A62436] bg-[#A62436] px-6 sm:px-9 py-4 font-sans text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-white shadow-lg transition-all duration-300 hover:bg-white hover:border-white hover:text-[#A62436]"
             >
               <span>RICHIEDI UNA CONSULENZA</span>
               <span

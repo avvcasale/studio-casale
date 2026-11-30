@@ -120,7 +120,7 @@ function page() {
             <div className="mt-8 border-t border-neutral-900/10 pt-6">
               <a
                 href="tel:+393492574658"
-                className="inline-flex w-full items-center justify-between rounded-full bg-[#A62436] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#F7F4EE] transition-colors hover:bg-[#781826]"
+                className="inline-flex w-full items-center justify-between rounded-full bg-[#A62436] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#F7F4EE] transition-colors hover:bg-[#A62436]"
               >
                 <span>Chiama lo studio</span>
                 <span aria-hidden="true">→</span>

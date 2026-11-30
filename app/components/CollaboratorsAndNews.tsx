@@ -69,7 +69,7 @@ export const CollaboratorsAndNews = () => {
         <div className="max-w-7xl mx-auto">
           {/* Intestazione e Rete di Collaboratori */}
           <div className="pb-16 border-b border-slate-200">
-            <span className="text-xs uppercase tracking-[0.3em] text-[#781826] font-semibold font-mono block mb-3">
+            <span className="text-xs uppercase tracking-[0.3em] text-[#A62436] font-semibold font-mono block mb-3">
               Network e Sinergie
             </span>
             <h2 className="text-3xl md:text-5xl font-serif text-black leading-tight max-w-5xl">
@@ -78,13 +78,13 @@ export const CollaboratorsAndNews = () => {
 
             {/* Badges Aree d'Assistenza */}
             <div className="mt-8 flex flex-wrap items-center gap-2">
-              <span className="text-xs uppercase font-mono tracking-wider text-[#781826] font-semibold mr-2">
+              <span className="text-xs uppercase font-mono tracking-wider text-[#A62436] font-semibold mr-2">
                 Materia di consulenza:
               </span>
               {practiceAreas.map((area, idx) => (
                 <span
                   key={idx}
-                  className="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs text-[#781826] font-medium shadow-2xs"
+                  className="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs text-[#A62436] font-medium shadow-2xs"
                 >
                   {area}
                 </span>
@@ -95,7 +95,7 @@ export const CollaboratorsAndNews = () => {
           {/* Header Sezione News / Articoli */}
           <div className="mt-20 mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div>
-              <span className="text-xs uppercase tracking-[0.3em] text-[#781826] font-semibold font-mono block mb-3">
+              <span className="text-xs uppercase tracking-[0.3em] text-[#A62436] font-semibold font-mono block mb-3">
                 Focus & Approfondimenti
               </span>
               <h3 className="text-2xl md:text-4xl font-serif text-black">
@@ -140,7 +140,7 @@ export const CollaboratorsAndNews = () => {
                   </div>
 
                   {/* Link Dettaglio */}
-                  <div className="pt-5 mt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-[#781826] font-medium group-hover:text-black transition-colors">
+                  <div className="pt-5 mt-4 border-t border-slate-100 flex items-center justify-between text-xs font-mono text-[#A62436] font-medium group-hover:text-black transition-colors">
                     <span>Leggi articolo</span>
                     <span className="transform group-hover:translate-x-1 transition-transform">
                       →

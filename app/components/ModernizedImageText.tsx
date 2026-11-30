@@ -7,7 +7,7 @@ export const ModernizedImageText = () => {
       <div className="max-w-7xl mx-auto">
         {/* Header Sezione */}
         <div className="mb-16 md:mb-24">
-          <span className="text-xs uppercase tracking-[0.3em] text-[#781826] font-semibold font-mono block mb-3">
+          <span className="text-xs uppercase tracking-[0.3em] text-[#A62436] font-semibold font-mono block mb-3">
             Chi sono
           </span>
           <h2 className="text-3xl md:text-5xl font-serif mt-3 tracking-tight text-black">

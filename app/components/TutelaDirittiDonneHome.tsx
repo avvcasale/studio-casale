@@ -30,7 +30,7 @@ export default function TutelaDirittiDonneHome() {
       <div className="mx-auto max-w-7xl">
         {/* Intestazione superiore */}
         <div className="mb-12 border-b border-neutral-900/15 pb-8 lg:mb-14">
-          <span className="mb-3 block font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[#781826]">
+          <span className="mb-3 block font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[#A62436]">
             Tutela dei diritti delle donne
           </span>
           <h2
@@ -57,7 +57,7 @@ export default function TutelaDirittiDonneHome() {
               dell&apos;anno, tramite telefono o chat sul sito ufficiale.
             </p>
 
-            <div className="mt-5 rounded-sm border border-white/25 bg-[#781826] p-4">
+            <div className="mt-5 rounded-sm border border-white/25 bg-[#A62436] p-4">
               <p className="text-sm font-medium leading-relaxed text-[#fcfcfc]">
                 In caso di pericolo immediato, chiama il{" "}
                 <span className="font-semibold underline decoration-white/60 underline-offset-4">

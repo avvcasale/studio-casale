@@ -8,7 +8,7 @@ export default function Footer() {
   const annoCorrente = new Date().getFullYear();
 
   return (
-    <footer className="relative z-20 border-t border-white/10 bg-[#781826] px-6 pt-16 pb-10 text-[#F7F4EE] md:px-16 md:pt-20 md:pb-12">
+    <footer className="relative z-20 border-t border-white/10 bg-[#A62436] px-6 pt-16 pb-10 text-[#F7F4EE] md:px-16 md:pt-20 md:pb-12">
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 gap-10 border-b border-white/15 pb-12 md:grid-cols-12 md:gap-8 md:pb-14">
           {/* Colonna 1: Identità dello studio */}

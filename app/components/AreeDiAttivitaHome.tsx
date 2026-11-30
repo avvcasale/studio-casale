@@ -48,7 +48,7 @@ export default function AreeDiAttivitaHome() {
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col justify-between gap-6 pb-12 lg:flex-row lg:items-end lg:pb-16">
           <div className="max-w-2xl">
-            <span className="mb-3 block font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[#781826]">
+            <span className="mb-3 block font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[#A62436]">
               Aree di attività
             </span>
             <h2

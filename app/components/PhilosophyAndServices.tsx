@@ -31,7 +31,7 @@ export default function PhilosophyAndServices() {
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
-            <span className="text-xs uppercase tracking-[0.3em] text-[#781826] font-semibold font-mono block mb-3">
+            <span className="text-xs uppercase tracking-[0.3em] text-[#A62436] font-semibold font-mono block mb-3">
               Lo studio
             </span>
             <h2 className="max-w-md font-serif text-3xl leading-[1.12] tracking-tight sm:text-4xl md:text-[3.25rem]">
@@ -58,7 +58,7 @@ export default function PhilosophyAndServices() {
           </div>
 
           <div className="lg:col-span-7">
-            <span className="text-xs uppercase tracking-[0.3em] text-[#781826] font-semibold font-mono block mb-3">
+            <span className="text-xs uppercase tracking-[0.3em] text-[#A62436] font-semibold font-mono block mb-3">
               I valori che guidano il mio lavoro
             </span>
 

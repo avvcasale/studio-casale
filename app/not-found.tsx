@@ -5,11 +5,11 @@ export default function NotFound() {
     <main className="flex min-h-screen items-center justify-center bg-white px-6 py-20 text-neutral-950">
       <div className="w-full max-w-xl text-center">
         <p className="font-serif text-lg tracking-wide text-neutral-900">
-          Studio Legale <span className="text-[#781826]">Casale</span>
+          Studio Legale <span className="text-[#A62436]">Casale</span>
         </p>
         <div
           aria-hidden="true"
-          className="mx-auto my-8 h-px w-12 bg-[#781826]"
+          className="mx-auto my-8 h-px w-12 bg-[#A62436]"
         />
         <p className="font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[#A62436]">
           Errore 404
@@ -22,7 +22,7 @@ export default function NotFound() {
         </p>
         <Link
           href="/"
-          className="mt-9 inline-flex items-center rounded-full bg-[#781826] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#5f121d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#781826]"
+          className="mt-9 inline-flex items-center rounded-full bg-[#A62436] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#5f121d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A62436]"
         >
           Torna alla home
         </Link>
