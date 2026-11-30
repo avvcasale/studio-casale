@@ -1,42 +1,25 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import Menu from "./Menu";
 import MenuSvg from "./MenuSvg";
 import Link from "next/link";
 import Logo from "./Logo";
 
 const NavBar = () => {
-  const router = useRouter();
   const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState(false);
-  const isNavigatingRef = useRef(false);
   const previousPathnameRef = useRef(pathname);
 
   useEffect(() => {
     if (previousPathnameRef.current === pathname) return;
     previousPathnameRef.current = pathname;
-    isNavigatingRef.current = false;
     setOpenMenu(false);
   }, [pathname]);
 
   const handleToggleMenu = () => {
-    if (isNavigatingRef.current) return;
     setOpenMenu((prev) => !prev);
-  };
-
-  const handleNavigate = (href: string) => {
-    if (isNavigatingRef.current) return;
-
-    const destination = new URL(href, window.location.href);
-    if (destination.pathname === pathname) {
-      setOpenMenu(false);
-      return;
-    }
-
-    isNavigatingRef.current = true;
-    router.push(href);
   };
 
   return (
@@ -71,10 +54,7 @@ const NavBar = () => {
       <AnimatePresence>
         {openMenu && (
           <Menu
-            onNavigate={handleNavigate}
-            onClose={() => {
-              if (!isNavigatingRef.current) setOpenMenu(false);
-            }}
+            onClose={() => setOpenMenu(false)}
           />
         )}
       </AnimatePresence>

@@ -45,11 +45,10 @@ export const itemSlide: Variants = {
 };
 
 type MenuProps = {
-  onNavigate: (href: string) => void;
   onClose: () => void;
 };
 
-const Menu: React.FC<MenuProps> = ({ onNavigate, onClose }) => {
+const Menu: React.FC<MenuProps> = ({ onClose }) => {
   const isClient = useSyncExternalStore(
     emptySubscribe,
     () => true,
@@ -134,10 +133,7 @@ const Menu: React.FC<MenuProps> = ({ onNavigate, onClose }) => {
                 >
                   <Link
                     href={item.href}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      onNavigate(item.href);
-                    }}
+                    onClick={onClose}
                     className="flex min-h-[64px] items-center justify-between gap-4 py-2 text-[#121010] transition-colors duration-200 hover:text-[#A62436] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A62436] sm:min-h-[82px] lg:min-h-[88px]"
                   >
                     <div className="flex items-baseline gap-4">
