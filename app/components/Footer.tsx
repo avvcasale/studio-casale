@@ -1,147 +1,127 @@
+"use client";
+
 import Link from "next/link";
-import FooterLogo from "./FooterLogo";
-
-const googleMapsLink =
-  "https://www.google.com/maps/dir//Studio+Legale+Alfonso+Attardi,+Corso+Vittorio+Emanuele,+74,+84123+Salerno+SA/@40.6781952,14.761984,14z/data=!3m1!4b1!4m8!4m7!1m0!1m5!1m1!1s0x133bc36ccb493153:0x9266bfe0e910e43e!2m2!1d14.7694048!2d40.6759767?entry=ttu&g_ep=EgoyMDI2MDkyMC4wIKXMDSoASAFQAw%3D%3D";
-
-const footerData = {
-  pages: {
-    title: "Navigazione",
-    links: [
-      { title: "Home", href: "/", id: 1 },
-      { title: "Il professionista", href: "/il-professionista", id: 2 },
-      { title: "Aree di competenza", href: "/servizi-per-i-clienti", id: 3 },
-      {
-        title: "Servizi per le aziende",
-        href: "/servizi-per-le-aziende",
-        id: 4,
-      },
-      { title: "Approfondimenti", href: "/approfondimenti", id: 5 },
-      { title: "Contatti", href: "/contatti", id: 6 },
-    ],
-  },
-  locations: [
-    {
-      city: "Salerno (SA)",
-      address: "Corso Vittorio Emanuele, 74 - 84123",
-      mapUrl: googleMapsLink,
-    },
-  ],
-};
+import { nav } from "@/lib/data";
+import ArrowLink from "./ArrowLink";
 
 export default function Footer() {
-  const { pages, locations } = footerData;
+  const annoCorrente = new Date().getFullYear();
 
   return (
-    <footer className=" bg-black text-slate-100 py-16 md:py-20 pb-5 px-6 md:px-16 ">
-      <div className="max-w-7xl mx-auto">
-        {/* Sezione Superiore Footer */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pb-16 border-b border-slate-800/60">
-          {/* Colonna Brand Logo */}
-          <div className="lg:col-span-4 flex flex-col justify-between">
-            <div className="space-y-4">
-              <FooterLogo />
-              <p className="text-white text-xs font-light leading-relaxed max-w-sm pt-2">
-                Tutela legale attenta e specifica, fondata sulla trasparenza,
-                sul rispetto del codice deontologico e sull&apos;aggiornamento
-                costante.
+    <footer className="relative z-20 border-t border-white/10 bg-[#781826] px-6 pt-16 pb-10 text-[#F7F4EE] md:px-16 md:pt-20 md:pb-12">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid grid-cols-1 gap-10 border-b border-white/15 pb-12 md:grid-cols-12 md:gap-8 md:pb-14">
+          {/* Colonna 1: Identità dello studio */}
+          <div className="space-y-4 md:col-span-5">
+            <div className="flex items-center gap-3">
+              <span aria-hidden="true" className="h-px w-7 bg-[#F7F4EE]/50" />
+              <span className="font-mono text-[10px] font-medium uppercase tracking-[0.26em] text-[#F7F4EE]">
+                Studio Legale
+              </span>
+            </div>
+
+            <div>
+              <h2 className="font-serif text-3xl font-light tracking-tight text-[#F7F4EE] sm:text-4xl">
+                Casale
+              </h2>
+              <p className="mt-1 font-serif italic text-base text-[#F7F4EE]">
+                Avv. Alessandra Casale
               </p>
+            </div>
+
+            <p className="max-w-sm text-sm font-normal leading-relaxed text-[#F7F4EE]">
+              Studio penalistico con rete di collaborazioni dedicate. Ascolto,
+              chiarezza e tutela legale in ogni fase del procedimento.
+            </p>
+
+            <div className="pt-1">
+              <ArrowLink
+                linkName="Richiedi una consulenza"
+                linkUrl="/contatti"
+              />
             </div>
           </div>
 
-          {/* Colonna Navigazione & Sedi */}
-          <div className="lg:col-span-5 grid grid-cols-2 gap-8">
-            {/* Navigazione */}
-            <div>
-              <h3 className="text-[11px] uppercase tracking-[0.25em] font-mono text-white font-semibold mb-6">
-                {pages.title}
-              </h3>
-              <ul className="space-y-3">
-                {pages.links.map((link) => (
-                  <li key={link.id}>
-                    <Link
-                      href={link.href}
-                      className="text-xs font-light text-slate-300 hover:text-white hover:underline underline-offset-4 transition-colors"
-                    >
-                      {link.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {/* Colonna 2: Navigazione */}
+          <div className="space-y-4 md:col-span-3">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-[#F7F4EE]">
+              Navigazione
+            </p>
 
-            {/* Sedi */}
-            <div>
-              <h3 className="text-[11px] uppercase tracking-[0.25em] font-mono text-white font-semibold mb-6">
-                Sede Principale
-              </h3>
-              <ul className="space-y-5">
-                {locations.map((loc, idx) => (
-                  <li key={idx} className="flex flex-col text-xs">
-                    <span className="font-medium text-slate-200 mb-1">
-                      {loc.city}
-                    </span>
-                    <a
-                      href={loc.mapUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-light text-white hover:text-white transition-colors underline underline-offset-4 decoration-[#781826] cursor-pointer"
-                    >
-                      {loc.address} —{" "}
-                      <span className="italic">Google Maps</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+            <ul className="space-y-2.5 text-sm font-normal">
+              {nav.map((item) => (
+                <li key={item.id}>
+                  <Link
+                    href={item.href}
+                    className="inline-block text-[#F7F4EE] transition-colors duration-200 hover:text-white hover:underline hover:underline-offset-4"
+                  >
+                    {item.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Colonna 3: Recapiti e ricevimento */}
+          <div className="space-y-4 md:col-span-4">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-[#F7F4EE]">
+              Recapiti e Studio
+            </p>
+
+            <div className="space-y-3 text-sm font-normal text-[#F7F4EE]">
+              <p>
+                <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#F7F4EE]">
+                  Sede
+                </span>
+                Salerno — Ricevimento su appuntamento
+              </p>
+
+              <p>
+                <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#F7F4EE]">
+                  Telefono
+                </span>
+                <a
+                  href="tel:+393492574658"
+                  className="font-medium text-white transition-opacity hover:opacity-85"
+                >
+                  +39 349 257 4658
+                </a>
+              </p>
+
+              <p>
+                <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#F7F4EE]/70">
+                  Posta Elettronica
+                </span>
+                <a
+                  href="mailto:info@studiolegalecasale.it"
+                  className="text-[#F7F4EE] transition-colors hover:text-white"
+                >
+                  info@studiolegalecasale.it
+                </a>
+              </p>
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar: Note Legali & Contatti Rapidi */}
-        <div className="pt-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8 text-xs font-light text-white">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-slate-300">
-              <a
-                href="avvalfonsoattardi@gmail.com"
-                className="hover:text-white transition-colors"
-              >
-                avvalfonsoattardi@gmail.com
-              </a>
-              <span className="text-[#781826]">|</span>
-              <a
-                href="mailto:avv.alfonsoattardi@pec.it"
-                className="hover:text-white transition-colors"
-              >
-                avv.alfonsoattardi@pec.it
-              </a>
-            </div>
+        {/* Barra inferiore note legali e copyright */}
+        <div className="flex flex-col items-start justify-between gap-4 pt-6 font-mono text-[11px] text-[#F7F4EE] sm:flex-row sm:items-center">
+          <p>
+            © {annoCorrente} Studio Legale Casale — Avv. Alessandra Casale.
+            Tutti i diritti riservati.
+          </p>
 
-            <div className="flex flex-wrap items-center gap-x-4 text-[10px] font-mono tracking-widest text-slate-500 uppercase">
-              <span>Studio Legale Attardi © {new Date().getFullYear()}</span>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-5 border-t border-slate-800/70 pt-5 lg:max-w-md lg:items-end">
-            <div className="max-w-md border-l-2 border-[#566b8f] pl-4 text-left">
-              <p className="mb-1.5 text-[9px] font-mono font-semibold uppercase tracking-[0.2em] text-slate-300">
-                Nota legale
-              </p>
-              <p className="text-[11px] leading-relaxed text-slate-400">
-                I contenuti del sito hanno scopo informativo e non costituiscono
-                consulenza legale.
-              </p>
-            </div>
+          <div className="flex flex-wrap items-center gap-5">
             <Link
-              href="/privacy"
-              className="group inline-flex items-center gap-2 text-[10px] font-mono font-semibold uppercase tracking-[0.18em] text-slate-300 transition-colors hover:text-white"
+              href="/privacy-policy"
+              className="transition-colors hover:text-white"
             >
               Privacy Policy
-              <span
-                aria-hidden="true"
-                className="text-[#8da2c4] transition-transform group-hover:translate-x-1"
-              >
-                →
-              </span>
+            </Link>
+            <Link
+              href="/note-legali"
+              className="transition-colors hover:text-white"
+            >
+              Note Legali
             </Link>
           </div>
         </div>

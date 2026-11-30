@@ -49,7 +49,7 @@ export default function SiteLayout({
       <main className="min-h-screen shadow-2xl">
         <PageTransition>{children}</PageTransition>
       </main>
-      {/*  <Footer /> */}
+      <Footer />
     </>
   );
 }
