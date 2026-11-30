@@ -109,7 +109,7 @@ export default function AreeDiAttivitaHome() {
           ))}
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-6 border-t border-neutral-900/15 pt-8 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-6 pt-8 sm:flex-row sm:items-center">
           <p className="max-w-2xl text-sm leading-[1.75] text-neutral-600 sm:text-[15px]">
             Consulta il dettaglio delle fasi del procedimento penale, della
             responsabilità sanitaria e delle collaborazioni specialistiche.

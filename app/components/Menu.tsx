@@ -86,7 +86,7 @@ const Menu: React.FC<MenuProps> = ({ onNavigate, onClose }) => {
         initial="initial"
         animate="enter"
         exit="exit"
-        className="relative z-10 flex h-dvh w-full flex-col bg-[#F7F4EE] text-[#121010] sm:h-auto sm:max-h-[88vh] sm:min-h-[560px] sm:w-full sm:max-w-6xl sm:overflow-hidden sm:rounded-3xl sm:border sm:border-[#121010]/15 sm:bg-[#F7F4EE]/[0.97] sm:shadow-[0_35px_90px_-20px_rgba(18,16,16,0.5)] lg:min-h-[620px]"
+        className="relative z-10 flex h-dvh w-full flex-col bg-white text-[#121010] sm:h-auto sm:max-h-[88vh] sm:min-h-[560px] sm:w-full sm:max-w-6xl sm:overflow-hidden sm:rounded-3xl sm:border sm:border-[#121010]/15 sm:bg-white/[0.97] sm:shadow-[0_35px_90px_-20px_rgba(18,16,16,0.5)] lg:min-h-[620px]"
       >
         {/* Grana carta cotone */}
         <div
@@ -110,7 +110,7 @@ const Menu: React.FC<MenuProps> = ({ onNavigate, onClose }) => {
               </div>
 
               <div className="flex items-center gap-3 sm:gap-4">
-                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#121010]/45 sm:text-[11px]">
+                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#121010] sm:text-[11px]">
                   Salerno
                 </span>
 
@@ -161,7 +161,7 @@ const Menu: React.FC<MenuProps> = ({ onNavigate, onClose }) => {
               ))}
             </div>
 
-            <div className="hidden items-center justify-between pt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#121010]/45 sm:flex">
+            <div className="hidden items-center justify-between pt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#121010] sm:flex">
               <span>Diritto Penale e Processuale</span>
               <span>Ricevimento su appuntamento</span>
             </div>
@@ -173,26 +173,40 @@ const Menu: React.FC<MenuProps> = ({ onNavigate, onClose }) => {
             className="relative flex flex-row items-center justify-between gap-4 bg-[#A62436] px-6 py-7 text-[#F7F4EE] sm:h-full sm:flex-col sm:items-start sm:justify-between sm:border-l sm:border-[#121010]/10 sm:px-10 sm:py-12 lg:px-12 lg:py-14"
           >
             <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#F7F4EE]/75 sm:text-[11px]">
-                Studio Legale
-              </p>
-              <h2 className="mt-1 font-serif text-2xl font-light tracking-tight text-[#F7F4EE] sm:mt-4 sm:text-4xl lg:text-5xl">
+              <div className="flex items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  className="h-px w-6 bg-[#F7F4EE]/45 sm:w-8"
+                />
+                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.28em] text-[#F7F4EE]/80 sm:text-[11px]">
+                  Studio Legale
+                </p>
+              </div>
+
+              <h2 className="mt-2 font-serif text-3xl font-light tracking-[-0.01em] text-[#F7F4EE] sm:mt-3.5 sm:text-4xl lg:text-5xl">
                 Casale
               </h2>
-              <div className="mt-3 hidden h-px w-12 bg-[#F7F4EE]/30 sm:block" />
-              <p className="mt-1 text-xs text-[#F7F4EE]/80 sm:mt-4 sm:text-base">
-                Avvocato Penalista
-              </p>
+
+              <div
+                aria-hidden="true"
+                className="mt-3 h-px w-12 bg-gradient-to-r from-[#F7F4EE]/50 to-transparent sm:mt-4 sm:w-16"
+              />
             </div>
 
             <div className="flex shrink-0 flex-col items-end gap-3 sm:w-full sm:items-start">
               <a
                 href="tel:+393492574658"
                 onClick={onClose}
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#F7F4EE] px-4 py-2.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#A62436] shadow-sm transition-all duration-300 hover:bg-white hover:shadow-md sm:w-full sm:justify-between sm:px-6 sm:py-4 sm:text-xs"
+                className="group inline-flex items-center gap-3 rounded-full border border-neutral-200 bg-white py-2 pl-4 pr-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#781826] shadow-sm transition-all duration-300 ease-out hover:border-[#A62436]/40 hover:bg-[#FAF8F7] hover:shadow-md active:scale-[0.98] sm:w-full sm:justify-between sm:py-2.5 sm:pl-6 sm:pr-2.5 sm:text-xs"
               >
                 <span>Contatta lo studio</span>
-                <span aria-hidden="true">→</span>
+
+                <span
+                  aria-hidden="true"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#A62436] text-white transition-transform duration-300 ease-out group-hover:translate-x-0.5 sm:h-8 sm:w-8"
+                >
+                  →
+                </span>
               </a>
             </div>
           </motion.aside>

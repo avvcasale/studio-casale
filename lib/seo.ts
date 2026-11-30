@@ -46,8 +46,8 @@ const normalizeImage = (image?: OgImageDescriptor) => {
 export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: DEFAULT_TITLE,
-    template: `%s | ${SITE_SHORT_TITLE}`,
+    default: "Fiorista Salerno | Consegna Fiori a Domicilio | La Primavera ",
+    template: "%s | La Primavera ",
   },
   description: DEFAULT_DESCRIPTION,
   authors: [{ name: "Studio legale Casale", url: SITE_URL }],

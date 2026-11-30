@@ -57,15 +57,21 @@ export default function Hero() {
               variants={fadeIn}
               className="font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[4.85rem] font-normal tracking-[-0.015em] leading-[1.04] text-white drop-shadow-[0_3px_18px_rgba(0,0,0,0.95)]"
             >
-              <span className="italic font-medium text-[0.66em] mr-2 sm:mr-3 text-[#F7F2EA]">
+              <span className="italic font-medium text-[0.66em] text-[#F7F2EA]">
                 Studio Legale Casale
               </span>
-              {/*  <span className="font-medium">Casale</span> */}
             </m.h1>
 
             <m.p
               variants={fadeIn}
-              className="mt-2.5 sm:mt-4 font-sans text-[11px] sm:text-sm md:text-[15px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)]"
+              className="mt-2 font-serif italic text-lg sm:text-2xl md:text-[1.65rem] font-normal tracking-normal text-[#F7F4EE] drop-shadow-[0_2px_14px_rgba(0,0,0,0.98)]"
+            >
+              Avv. Alessandra Casale
+            </m.p>
+
+            <m.p
+              variants={fadeIn}
+              className="mt-2.5 sm:mt-3.5 font-sans text-[11px] sm:text-sm md:text-[15px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.22em] text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)]"
             >
               STUDIO PENALISTICO CON RETE DI COLLABORAZIONI DEDICATE
             </m.p>

@@ -83,9 +83,13 @@ export interface NavItem {
 
 export const nav: NavItem[] = [
   { title: "Home", href: "/", id: 1 },
-  { title: "Lo studio", href: "/lo-studio", id: 2 },
-  { title: "Il professionista", href: "/il-professionista", id: 3 },
-  { title: "Aree di attività", href: "/aree-di-attivita", id: 4 },
+  { title: "Il professionista", href: "/il-professionista", id: 2 },
+  { title: "Aree di attività", href: "/aree-di-attivita", id: 3 },
+  {
+    title: "Tutela dei Diritti delle Donne",
+    href: "/tutela-dei-diritti-delle-donne",
+    id: 4,
+  },
   { title: "Approfondimenti", href: "/approfondimenti", id: 5 },
   { title: "Contatti", href: "/contatti", id: 6 },
 ];
