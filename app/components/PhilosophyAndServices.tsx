@@ -66,7 +66,7 @@ export default function PhilosophyAndServices() {
               {valoriStudio.map((valore) => (
                 <div
                   key={valore.numero}
-                  className="group grid grid-cols-1 gap-2 border-b border-neutral-900/15 py-5 sm:grid-cols-[150px_1fr] sm:gap-5 sm:py-8"
+                  className="group grid grid-cols-1 gap-2 border-b border-neutral-900/15 py-5 sm:grid-cols-[150px_1fr] sm:gap-5 sm:py-8 last:border-b-0"
                 >
                   <h3 className="font-serif text-xl leading-tight text-neutral-950 sm:text-[1.35rem]">
                     {valore.parola}

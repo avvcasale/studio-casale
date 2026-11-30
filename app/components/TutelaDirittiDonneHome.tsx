@@ -44,7 +44,7 @@ export default function TutelaDirittiDonneHome() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Box cremisi a sinistra */}
           <aside className="rounded-sm border border-[#121010]/15 bg-[#A62436] p-6 text-[#fcfcfc] sm:p-8 lg:sticky lg:top-28 lg:col-span-5">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-[#fcfcfc]/90">
+            <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-[#fcfcfc]">
               Non sei sola: chiedi aiuto
             </p>
 
@@ -52,7 +52,7 @@ export default function TutelaDirittiDonneHome() {
               1522 – Numero nazionale antiviolenza e stalking
             </h3>
 
-            <p className="mt-4 text-sm font-light leading-relaxed text-[#fcfcfc]/95 sm:text-base">
+            <p className="mt-4 text-sm  leading-relaxed text-[#fcfcfc]/95 sm:text-base">
               Servizio pubblico gratuito attivo 24 ore su 24, tutti i giorni
               dell&apos;anno, tramite telefono o chat sul sito ufficiale.
             </p>
