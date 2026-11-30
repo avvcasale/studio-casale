@@ -1,7 +1,7 @@
 "use client";
-import { useRef, useState } from "react";
-import { AnimatePresence } from "framer-motion";
-import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { usePathname, useRouter } from "next/navigation";
 import Menu from "./Menu";
 import MenuSvg from "./MenuSvg";
 import Link from "next/link";
@@ -9,9 +9,18 @@ import Logo from "./Logo";
 
 const NavBar = () => {
   const router = useRouter();
+  const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState(false);
   const [isNavigating, setIsNavigating] = useState(false);
   const pendingNavigation = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!pendingNavigation.current) return;
+
+    pendingNavigation.current = null;
+    setOpenMenu(false);
+    setIsNavigating(false);
+  }, [pathname]);
 
   const handleClick = () => {
     if (isNavigating) return;
@@ -20,17 +29,16 @@ const NavBar = () => {
 
   const handleNavigate = (href: string) => {
     if (pendingNavigation.current) return;
-    pendingNavigation.current = href;
-    setIsNavigating(true);
-    setOpenMenu(false);
-  };
 
-  const handleMenuExitComplete = () => {
-    const href = pendingNavigation.current;
-    if (!href) return;
-    pendingNavigation.current = null;
+    const destination = new URL(href, window.location.href);
+    if (destination.pathname === pathname) {
+      setOpenMenu(false);
+      return;
+    }
+
+    pendingNavigation.current = destination.pathname;
+    setIsNavigating(true);
     router.push(href);
-    setIsNavigating(false);
   };
 
   return (
@@ -66,7 +74,20 @@ const NavBar = () => {
       </nav>
 
       {/* Fuori dalla nav così fixed è sempre relativo al viewport */}
-      <AnimatePresence mode="wait" onExitComplete={handleMenuExitComplete}>
+      <AnimatePresence initial={false}>
+        {isNavigating && (
+          <motion.div
+            aria-hidden="true"
+            className="fixed inset-0 z-[1001] bg-[#121010]/75 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+          />
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
         {openMenu && (
           <Menu
             onNavigate={handleNavigate}

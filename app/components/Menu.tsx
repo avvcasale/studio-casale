@@ -9,40 +9,38 @@ import MenuSvg from "./MenuSvg";
 const emptySubscribe = () => () => {};
 
 export const menuSlide: Variants = {
-  initial: { opacity: 0, y: 12 },
+  initial: { opacity: 0, y: 8 },
   enter: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.42,
+      duration: 0.24,
       ease: [0.22, 1, 0.36, 1],
       when: "beforeChildren",
-      staggerChildren: 0.05,
+      staggerChildren: 0.025,
     },
   },
   exit: {
     opacity: 0,
-    y: 10,
+    y: 6,
     transition: {
-      duration: 0.25,
+      duration: 0.16,
       ease: [0.22, 1, 0.36, 1],
-      staggerChildren: 0.03,
-      staggerDirection: -1,
     },
   },
 };
 
 export const itemSlide: Variants = {
-  initial: { y: 12, opacity: 0 },
+  initial: { y: 8, opacity: 0 },
   enter: {
     y: 0,
     opacity: 1,
-    transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] },
   },
   exit: {
-    y: 6,
+    y: 4,
     opacity: 0,
-    transition: { duration: 0.2, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.14, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -59,7 +57,7 @@ const Menu: React.FC<MenuProps> = ({ onNavigate, onClose }) => {
   );
 
   useEffect(() => {
-    const originalStyle = window.getComputedStyle(document.body).overflow;
+    const originalStyle = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = originalStyle;
@@ -75,9 +73,10 @@ const Menu: React.FC<MenuProps> = ({ onNavigate, onClose }) => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
+        transition={{ duration: 0.18 }}
         onClick={onClose}
         aria-hidden="true"
-        className="fixed inset-0 z-0 hidden bg-[#121010]/60 backdrop-blur-sm sm:block"
+        className="fixed inset-0 z-0 hidden bg-[#121010]/65 sm:block"
       />
 
       <motion.nav
@@ -86,7 +85,7 @@ const Menu: React.FC<MenuProps> = ({ onNavigate, onClose }) => {
         initial="initial"
         animate="enter"
         exit="exit"
-        className="relative z-10 flex h-dvh w-full flex-col bg-white text-[#121010] sm:h-auto sm:max-h-[88vh] sm:min-h-[560px] sm:w-full sm:max-w-6xl sm:overflow-hidden sm:rounded-3xl sm:border sm:border-[#121010]/15 sm:bg-white/[0.97] sm:shadow-[0_35px_90px_-20px_rgba(18,16,16,0.5)] lg:min-h-[620px]"
+        className="relative z-10 flex h-dvh w-full flex-col bg-white text-[#121010] will-change-transform sm:h-auto sm:max-h-[88vh] sm:min-h-[560px] sm:w-full sm:max-w-6xl sm:overflow-hidden sm:rounded-3xl sm:border sm:border-[#121010]/15 sm:bg-white sm:shadow-[0_35px_90px_-20px_rgba(18,16,16,0.5)] lg:min-h-[620px]"
       >
         {/* Grana carta cotone */}
         <div
@@ -119,7 +118,7 @@ const Menu: React.FC<MenuProps> = ({ onNavigate, onClose }) => {
                   type="button"
                   onClick={onClose}
                   aria-label="Chiudi menu"
-                  className="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#121010]/15 bg-[#121010]/5 p-2 text-[#121010] transition-colors duration-300 hover:border-[#A62436] hover:bg-[#A62436]/10 hover:text-[#A62436] focus:outline-none"
+                  className="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#121010]/15 bg-[#121010]/5 p-2 text-[#121010] transition-colors duration-200 hover:border-[#A62436] hover:bg-[#A62436]/10 hover:text-[#A62436] focus:outline-none"
                 >
                   <MenuSvg openNavigation={true} />
                 </button>
@@ -131,7 +130,7 @@ const Menu: React.FC<MenuProps> = ({ onNavigate, onClose }) => {
                 <motion.div
                   key={item.id}
                   variants={itemSlide}
-                  className="group border-b border-[#121010]/10 transition-colors duration-300 hover:border-[#A62436]"
+                  className="group border-b border-[#121010]/10 transition-colors duration-200 hover:border-[#A62436]"
                 >
                   <Link
                     href={item.href}
@@ -139,20 +138,20 @@ const Menu: React.FC<MenuProps> = ({ onNavigate, onClose }) => {
                       event.preventDefault();
                       onNavigate(item.href);
                     }}
-                    className="flex min-h-[64px] items-center justify-between gap-4 py-2 text-[#121010] transition-colors duration-300 hover:text-[#A62436] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A62436] sm:min-h-[82px] lg:min-h-[88px]"
+                    className="flex min-h-[64px] items-center justify-between gap-4 py-2 text-[#121010] transition-colors duration-200 hover:text-[#A62436] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A62436] sm:min-h-[82px] lg:min-h-[88px]"
                   >
                     <div className="flex items-baseline gap-4">
                       <span className="font-mono text-[10px] tracking-wider text-[#A62436]/75 transition-colors group-hover:text-[#A62436] sm:text-[11px]">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <span className="font-serif text-[1.35rem] font-light leading-tight tracking-tight transition-transform duration-300 group-hover:translate-x-1.5 sm:text-[1.65rem] lg:text-[1.8rem]">
+                      <span className="font-serif text-[1.35rem] font-light leading-tight tracking-tight transition-transform duration-200 group-hover:translate-x-1.5 sm:text-[1.65rem] lg:text-[1.8rem]">
                         {item.title}
                       </span>
                     </div>
 
                     <span
                       aria-hidden="true"
-                      className="font-mono text-xs text-[#121010]/30 transition-all duration-300 group-hover:translate-x-1 group-hover:text-[#A62436] sm:text-sm"
+                      className="font-mono text-xs text-[#121010]/30 transition-all duration-200 group-hover:translate-x-1 group-hover:text-[#A62436] sm:text-sm"
                     >
                       →
                     </span>
@@ -197,13 +196,13 @@ const Menu: React.FC<MenuProps> = ({ onNavigate, onClose }) => {
               <a
                 href="tel:+393492574658"
                 onClick={onClose}
-                className="group inline-flex items-center gap-3 rounded-full border border-neutral-200 bg-white py-2 pl-4 pr-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#781826] shadow-sm transition-all duration-300 ease-out hover:border-[#A62436]/40 hover:bg-[#FAF8F7] hover:shadow-md active:scale-[0.98] sm:w-full sm:justify-between sm:py-2.5 sm:pl-6 sm:pr-2.5 sm:text-xs"
+                className="group inline-flex items-center gap-3 rounded-full border border-neutral-200 bg-white py-2 pl-4 pr-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#781826] shadow-sm transition-all duration-200 ease-out hover:border-[#A62436]/40 hover:bg-[#FAF8F7] hover:shadow-md active:scale-[0.98] sm:w-full sm:justify-between sm:py-2.5 sm:pl-6 sm:pr-2.5 sm:text-xs"
               >
                 <span>Contatta lo studio</span>
 
                 <span
                   aria-hidden="true"
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#A62436] text-white transition-transform duration-300 ease-out group-hover:translate-x-0.5 sm:h-8 sm:w-8"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#A62436] text-white transition-transform duration-200 ease-out group-hover:translate-x-0.5 sm:h-8 sm:w-8"
                 >
                   →
                 </span>
