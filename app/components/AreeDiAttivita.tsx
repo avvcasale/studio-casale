@@ -105,7 +105,7 @@ const AreeDiAttivita = () => {
   return (
     <div className="space-y-20 md:space-y-24">
       <article className="space-y-8">
-        <div className="border-b border-neutral-200 pb-6 md:pb-8">
+        <div className="pb-6 md:pb-8">
           <h2 className="font-serif text-3xl font-light tracking-tight text-[#121010] md:text-4xl">
             Diritto Penale
           </h2>
