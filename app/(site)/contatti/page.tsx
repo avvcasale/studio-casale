@@ -24,7 +24,7 @@ function page() {
           <h2 className="font-serif text-3xl font-light tracking-tight text-neutral-950 sm:text-4xl">
             Ricevimento su appuntamento nel Foro di Salerno
           </h2>
-          <p className="mt-4 text-sm leading-[1.75] text-neutral-600 sm:text-[15px]">
+          <p className="mt-4 max-w-4xl text-base font-light leading-relaxed text-neutral-700 md:text-lg">
             Per fissare un colloquio conoscitivo, richiedere una consulenza o
             avere informazioni sulle modalità di assistenza, puoi contattare
             direttamente lo studio tramite i recapiti indicati.
@@ -34,8 +34,8 @@ function page() {
         <div className="grid grid-cols-1 gap-10 border-t border-neutral-900/15 pt-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
           {/* Colonna recapiti diretti */}
           <div className="divide-y divide-neutral-900/15 border-b border-neutral-900/15">
-            <div className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-[160px_1fr] sm:gap-6 sm:py-7">
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-500">
+            <div className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-[160px_1fr] sm:gap-6 sm:py- items-center">
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A62436]">
                 Telefono
               </span>
               <div>
@@ -51,8 +51,8 @@ function page() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-[160px_1fr] sm:gap-6 sm:py-7">
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-500">
+            <div className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-[160px_1fr] sm:gap-6 sm:py-7 items-center">
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A62436]">
                 Posta Elettronica
               </span>
               <div>
@@ -69,8 +69,8 @@ function page() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-[160px_1fr] sm:gap-6 sm:py-7">
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-500">
+            <div className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-[160px_1fr] sm:gap-6 sm:py-7 items-center">
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A62436]">
                 Sede
               </span>
               <div>
@@ -84,13 +84,13 @@ function page() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-[160px_1fr] sm:gap-6 sm:py-7">
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-500">
+            <div className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-[160px_1fr] sm:gap-6 sm:py-7 items-center">
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A62436]">
                 Orari
               </span>
               <div className="space-y-1 text-sm text-neutral-700">
                 <p>Lunedì – Venerdì: 09:00 – 13:00 / 15:30 – 19:30</p>
-                <p className="text-neutral-500">Sabato e domenica: chiuso</p>
+                <p className="text-[#A62436]">Sabato e domenica: chiuso</p>
               </div>
             </div>
           </div>
@@ -109,7 +109,7 @@ function page() {
                 Riservatezza e primo inquadramento
               </h3>
 
-              <p className="mt-3 text-sm leading-[1.75] text-neutral-600">
+              <p className="mt-3 text-sm leading-[1.75] text-neutral-600 text-justify">
                 Ogni richiesta viene esaminata con attenzione e riservatezza.
                 Durante il primo contatto telefonico o via email è possibile
                 verificare la disponibilità per un appuntamento in studio o da
@@ -126,7 +126,7 @@ function page() {
                 <span aria-hidden="true">→</span>
               </a>
 
-              <p className="mt-3 text-xs leading-relaxed text-neutral-500">
+              <p className="mt-3 text-xs leading-relaxed text-[#A62436]">
                 L&apos;invio di un messaggio o di una telefonata non costituisce
                 di per sé conferimento di incarico professionale.
               </p>
