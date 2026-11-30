@@ -68,7 +68,7 @@ export default function TutelaDirittiDonneHome() {
             </div>
 
             <div className="mt-6 space-y-3 border-t border-white/20 pt-5 text-sm font-light leading-relaxed text-[#fcfcfc]/95">
-              <p className="border-l-2 border-white pl-4 font-normal text-[#fcfcfc]">
+              <p className="border-l-2 border-white pl-4 font-normal text-[#fcfcfc] text-justify ">
                 Supporto psicologico integrato e valutazione del gratuito
                 patrocinio anche senza limiti di reddito nei casi previsti dalla
                 legge.

@@ -85,7 +85,7 @@ export default function AreeDiAttivitaHome() {
                   </h3>
                 </div>
 
-                <p className="text-sm leading-[1.75] text-neutral-700 sm:text-[15px]">
+                <p className="text-sm leading-[1.75] text-neutral-700 sm:text-[15px] text-justify ">
                   {area.descrizione}
                 </p>
 
