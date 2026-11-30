@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
 import Menu from "./Menu";
 import MenuSvg from "./MenuSvg";
@@ -24,13 +23,13 @@ const NavBar = () => {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 z-50 w-full border-b border-white/10 bg-[#0a0a0a]/45 px-6 py-3.5 text-[#fafafa] backdrop-blur-md transition-colors duration-200">
+      <nav className="fixed top-0 left-0 z-50 w-full border-b border-white/10 bg-[#0a0a0a]/45 px-6 py-3.5 text-[#fafafa] backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between">
           <Link
             href="/"
-            className="group flex items-center gap-4 focus:outline-none"
+            className="flex items-center gap-4 focus:outline-none"
           >
-            <div className="relative overflow-hidden p-1 transition-transform duration-200 group-hover:scale-105">
+            <div className="relative overflow-hidden p-1">
               <Logo />
             </div>
           </Link>
@@ -40,7 +39,7 @@ const NavBar = () => {
             onClick={handleToggleMenu}
             aria-label={openMenu ? "Chiudi menu" : "Apri menu"}
             aria-expanded={openMenu}
-            className={`relative z-[1010] cursor-pointer rounded-full border p-2.5 transition-colors duration-200 focus:outline-none ${
+            className={`relative z-[1010] cursor-pointer rounded-full border p-2.5 focus:outline-none ${
               openMenu
                 ? "border-[#121010]/20 bg-[#121010]/5 hover:bg-[#121010]/10"
                 : "border-white/10 bg-white/5 hover:bg-white/10"
@@ -51,13 +50,7 @@ const NavBar = () => {
         </div>
       </nav>
 
-      <AnimatePresence>
-        {openMenu && (
-          <Menu
-            onClose={() => setOpenMenu(false)}
-          />
-        )}
-      </AnimatePresence>
+      <Menu open={openMenu} onClose={() => setOpenMenu(false)} />
     </>
   );
 };
