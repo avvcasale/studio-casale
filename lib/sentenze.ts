@@ -3,7 +3,7 @@ import "server-only";
 import { cache } from "react";
 import { db } from "@/db";
 import { sentenze } from "@/db/schema";
-import { desc, eq } from "drizzle-orm";
+import { count, desc, eq } from "drizzle-orm";
 
 export async function getSentenzePubbliche() {
   return db
@@ -19,6 +19,30 @@ export async function getSentenzePubbliche() {
     })
     .from(sentenze)
     .orderBy(desc(sentenze.date), desc(sentenze.createdAt));
+}
+
+export async function getSentenzePubblichePage(page: number, pageSize: number) {
+  const [countResult, entries] = await Promise.all([
+    db.select({ total: count() }).from(sentenze),
+    db
+      .select({
+        id: sentenze.id,
+        title: sentenze.title,
+        slug: sentenze.slug,
+        referendum: sentenze.referendum,
+        category: sentenze.category,
+        date: sentenze.date,
+        highlight: sentenze.highlight,
+        updatedAt: sentenze.updatedAt,
+      })
+      .from(sentenze)
+      .orderBy(desc(sentenze.date), desc(sentenze.createdAt))
+      .limit(pageSize)
+      .offset((page - 1) * pageSize),
+  ]);
+  const [{ total }] = countResult;
+
+  return { entries, total };
 }
 
 export const getSentenzaPubblicaBySlug = cache(async (slug: string) => {
