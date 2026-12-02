@@ -50,7 +50,7 @@ export default async function ApprofondimentiPage({
             <h2 className="font-serif text-3xl font-light tracking-tight text-neutral-950 sm:text-4xl">
               Sentenze e analisi
             </h2>
-            <p className="mt-4 max-w-4xl text-base font-light leading-relaxed text-neutral-700 md:text-lg">
+            <p className="mt-4 max-w-4xl text-base font-light leading-relaxed text-neutral-700 md:text-lg text-justify">
               Una selezione ragionata dei principali orientamenti
               giurisprudenziali, analisi di sentenze rilevanti e approfondimenti
               sulle più recenti novità normative.
@@ -78,7 +78,10 @@ export default async function ApprofondimentiPage({
                     <span className="break-all font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A62436] sm:text-xs">
                       {entry.category}
                     </span>
-                    <span aria-hidden="true" className="h-px w-5 bg-neutral-300" />
+                    <span
+                      aria-hidden="true"
+                      className="h-px w-5 bg-neutral-300"
+                    />
                     <time
                       dateTime={entry.date}
                       className="shrink-0 font-mono text-[11px] font-medium text-neutral-600 sm:text-xs"
@@ -100,7 +103,7 @@ export default async function ApprofondimentiPage({
                   </h2>
 
                   {/* Abstract / Highlight */}
-                  <p className="mt-3 line-clamp-4 max-w-4xl break-words text-base font-light leading-relaxed text-neutral-700 sm:mt-4">
+                  <p className="mt-3 line-clamp-4 max-w-4xl break-words text-base font-light leading-relaxed text-neutral-700 sm:mt-4 text-justify">
                     {entry.highlight}
                   </p>
 
@@ -126,7 +129,9 @@ export default async function ApprofondimentiPage({
           >
             <Link
               href={
-                page > 2 ? `/approfondimenti?page=${page - 1}` : "/approfondimenti"
+                page > 2
+                  ? `/approfondimenti?page=${page - 1}`
+                  : "/approfondimenti"
               }
               aria-disabled={page === 1}
               tabIndex={page === 1 ? -1 : undefined}
