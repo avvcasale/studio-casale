@@ -45,7 +45,7 @@ export default async function SentenzaPage({ params }: Props) {
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Article Main Body (8 Cols) */}
           <article className="min-w-0 lg:col-span-8">
-            <h1 className="break-words font-serif text-3xl font-light leading-[1.12] tracking-tight text-[#121010] sm:text-4xl md:text-5xl">
+            <h1 className="break-words font-serif text-3xl font-light leading-[1.12] tracking-tight text-[#121010] sm:text-4xl md:text-5xl text-justify">
               {sentenza.title}
             </h1>
 
@@ -56,7 +56,7 @@ export default async function SentenzaPage({ params }: Props) {
                   SENTENZA
                 </h2>
                 <div className="rounded-sm border-l-2 border-[#A62436] bg-[#A62436]/[0.04] p-6">
-                  <p className="break-words text-base font-light leading-relaxed text-neutral-700 md:text-lg">
+                  <p className="break-words text-base font-light leading-relaxed text-neutral-700 md:text-lg text-justify">
                     {sentenza.highlight}
                   </p>
                 </div>
@@ -68,7 +68,7 @@ export default async function SentenzaPage({ params }: Props) {
               <h2 className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#A62436]">
                 COMMENTO
               </h2>
-              <div className="break-words text-base font-light leading-relaxed text-neutral-700 md:text-lg">
+              <div className="break-words text-base font-light leading-relaxed text-neutral-700 md:text-lg text-justify">
                 <PortableTextContent value={sentenza.comment} />
               </div>
             </section>
