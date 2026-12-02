@@ -37,26 +37,26 @@ export default async function SentenzaPage({ params }: Props) {
   if (!sentenza) notFound();
 
   return (
-    <main className="min-h-screen bg-white text-neutral-900">
+    <main className="min-h-screen bg-white text-[#121010]">
       <SimplePageHeader title="Approfondimenti" />
 
-      <div className="mx-auto max-w-7xl px-6 py-8 md:px-12">
+      <div className="mx-auto max-w-6xl px-6 py-16 md:px-0">
         {/* Main Grid: Content + Sidebar */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Article Main Body (8 Cols) */}
-          <article className="lg:col-span-8 min-w-0">
-            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl font-medium leading-[1.18] text-neutral-900 tracking-tight break-words">
+          <article className="min-w-0 lg:col-span-8">
+            <h1 className="break-words font-serif text-3xl font-light leading-[1.12] tracking-tight text-[#121010] sm:text-4xl md:text-5xl">
               {sentenza.title}
             </h1>
 
             {/* Key Highlight / Abstract */}
             {sentenza.highlight && (
               <section className="mt-8">
-                <h2 className="mb-3 text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#566b8f]">
+                <h2 className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#A62436]">
                   SENTENZA
                 </h2>
-                <div className="p-6 bg-neutral-50 border-l-2 border-[#566b8f] rounded-r-sm">
-                  <p className="text-base md:text-lg font-light leading-relaxed text-neutral-700 break-words">
+                <div className="rounded-sm border-l-2 border-[#A62436] bg-[#A62436]/[0.04] p-6">
+                  <p className="break-words text-base font-light leading-relaxed text-neutral-700 md:text-lg">
                     {sentenza.highlight}
                   </p>
                 </div>
@@ -65,16 +65,16 @@ export default async function SentenzaPage({ params }: Props) {
 
             {/* Body Text */}
             <section className="mt-10">
-              <h2 className="mb-3 text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#566b8f]">
+              <h2 className="mb-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#A62436]">
                 COMMENTO
               </h2>
-              <div className="text-base md:text-lg font-light leading-relaxed text-neutral-800 break-words">
+              <div className="break-words text-base font-light leading-relaxed text-neutral-700 md:text-lg">
                 <PortableTextContent value={sentenza.comment} />
               </div>
             </section>
 
             {/* Disclaimer */}
-            <p className="mt-16 pt-6 border-t border-neutral-100 text-xs font-light text-neutral-800 leading-relaxed">
+            <p className="mt-16 border-t border-neutral-900/15 pt-6 text-xs font-light leading-relaxed text-neutral-600">
               Le informazioni contenute in questa pagina hanno finalità
               esclusivamente informative e non costituiscono in alcun modo
               parere o consulenza legale per casi specifici.
@@ -84,7 +84,7 @@ export default async function SentenzaPage({ params }: Props) {
             <div className="flex flex-row-reverse pt-10">
               <Link
                 href="/approfondimenti"
-                className="group inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-neutral-700 hover:text-[#566b8f] transition-colors"
+                className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-neutral-700 transition-colors hover:text-[#A62436]"
               >
                 <span className="transition-transform duration-200 group-hover:-translate-x-1">
                   ←
@@ -95,40 +95,40 @@ export default async function SentenzaPage({ params }: Props) {
           </article>
 
           {/* Sidebar Info Card (4 Cols) */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-28">
-            <div className="p-6 bg-neutral-50/80 border border-neutral-200/80 rounded-sm space-y-6">
-              <h3 className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#566b8f]">
+          <aside className="lg:sticky lg:top-28 lg:col-span-4">
+            <div className="space-y-6 rounded-sm border border-neutral-900/15 bg-white p-6">
+              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#A62436]">
                 Dettagli Provvedimento
               </h3>
 
-              <div className="space-y-4 text-xs font-mono">
+              <div className="space-y-4 font-mono text-xs">
                 <div>
-                  <span className="block text-neutral-400 uppercase tracking-wider text-[10px]">
+                  <span className="block text-[10px] uppercase tracking-wider text-neutral-500">
                     Materia / Categoria
                   </span>
-                  <span className="font-medium text-neutral-800 text-sm">
+                  <span className="text-sm font-medium text-neutral-800">
                     {sentenza.category}
                   </span>
                 </div>
 
-                <div className="pt-3 border-t border-neutral-200/60">
-                  <span className="block text-neutral-400 uppercase tracking-wider text-[10px]">
+                <div className="border-t border-neutral-900/10 pt-3">
+                  <span className="block text-[10px] uppercase tracking-wider text-neutral-500">
                     Data Pubblicazione
                   </span>
                   <time
                     dateTime={sentenza.date}
-                    className="font-medium text-neutral-800 text-sm block"
+                    className="block text-sm font-medium text-neutral-800"
                   >
                     {formatDate(sentenza.date)}
                   </time>
                 </div>
 
                 {sentenza.referendum && (
-                  <div className="pt-3 border-t border-neutral-200/60">
-                    <span className="block text-neutral-400 uppercase tracking-wider text-[10px]">
+                  <div className="border-t border-neutral-900/10 pt-3">
+                    <span className="block text-[10px] uppercase tracking-wider text-neutral-500">
                       Riferimento / Sentenza
                     </span>
-                    <span className="font-medium text-neutral-800 text-sm break-words">
+                    <span className="break-words text-sm font-medium text-neutral-800">
                       {sentenza.referendum}
                     </span>
                   </div>
@@ -136,14 +136,14 @@ export default async function SentenzaPage({ params }: Props) {
               </div>
 
               {/* Action Box */}
-              <div className="pt-4 border-t border-neutral-200/80 space-y-3">
-                <p className="text-xs font-sans text-neutral-500 leading-relaxed">
+              <div className="space-y-3 border-t border-neutral-900/10 pt-4">
+                <p className="font-sans text-xs leading-relaxed text-neutral-600">
                   Hai bisogno di chiarimenti su questo indirizzo
                   giurisprudenziale?
                 </p>
                 <Link
                   href="/contatti"
-                  className="block w-full py-2.5 text-center bg-[#090a0f] text-white text-xs font-mono uppercase tracking-wider rounded-sm hover:bg-[#566b8f] transition-colors"
+                  className="block w-full rounded-sm bg-[#A62436] py-2.5 text-center font-mono text-xs uppercase tracking-wider text-white transition-colors hover:bg-[#8F1D2D]"
                 >
                   Richiedi un parere →
                 </Link>
@@ -159,7 +159,7 @@ export default async function SentenzaPage({ params }: Props) {
 function PortableTextContent({ value }: { value: unknown }) {
   if (typeof value === "string") {
     return (
-      <div className="space-y-6 whitespace-pre-wrap leading-relaxed text-neutral-700 break-words">
+      <div className="break-words whitespace-pre-wrap leading-relaxed text-neutral-700">
         {value}
       </div>
     );
@@ -196,7 +196,7 @@ function PortableTextContent({ value }: { value: unknown }) {
             return (
               <h2
                 key={index}
-                className="pt-6 font-serif text-2xl md:text-3xl text-neutral-900 tracking-tight font-medium break-words"
+                className="break-words pt-6 font-serif text-2xl font-light tracking-tight text-[#121010] md:text-3xl"
               >
                 {text}
               </h2>
@@ -207,7 +207,7 @@ function PortableTextContent({ value }: { value: unknown }) {
             return (
               <h3
                 key={index}
-                className="pt-4 font-serif text-xl md:text-2xl text-neutral-900 tracking-tight font-medium break-words"
+                className="break-words pt-4 font-serif text-xl font-light tracking-tight text-[#121010] md:text-2xl"
               >
                 {text}
               </h3>
@@ -217,7 +217,7 @@ function PortableTextContent({ value }: { value: unknown }) {
           return (
             <p
               key={index}
-              className="whitespace-pre-wrap leading-relaxed text-neutral-700 break-words"
+              className="break-words whitespace-pre-wrap leading-relaxed text-neutral-700"
             >
               {text}
             </p>
@@ -232,7 +232,7 @@ function PortableTextContent({ value }: { value: unknown }) {
 
 function JsonFallback({ value }: { value: unknown }) {
   return (
-    <pre className="overflow-x-auto whitespace-pre-wrap break-words rounded bg-neutral-50 p-4 font-mono text-xs text-neutral-600 border border-neutral-200">
+    <pre className="overflow-x-auto whitespace-pre-wrap break-words rounded-sm border border-neutral-200 bg-neutral-50 p-4 font-mono text-xs text-neutral-600">
       {JSON.stringify(value, null, 2)}
     </pre>
   );

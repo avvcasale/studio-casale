@@ -35,7 +35,7 @@ export default function PhilosophyAndServices() {
               Lo studio
             </span>
             <h2 className="max-w-md font-serif text-3xl leading-[1.12] tracking-tight sm:text-4xl md:text-[3.25rem]">
-              Assistenza legale fondata sull&apos;ascolto
+              Assistenza legale
             </h2>
 
             <div className="mt-9 space-y-5 text-justify text-[15px] leading-[1.85] text-neutral-700 sm:text-base">

@@ -35,9 +35,9 @@ export default function SentenzaForm({
       {state.error ? (
         <div
           role="alert"
-          className="flex items-center gap-3 rounded-xl border border-red-200 bg-red-50/80 p-4 text-xs font-medium text-red-900 shadow-sm"
+          className="flex items-center gap-3 rounded-sm border border-red-200 bg-red-50/80 p-4 text-xs font-medium text-red-900 shadow-sm"
         >
-          <span className="flex h-2 w-2 shrink-0 rounded-full bg-red-500" />
+          <span className="flex h-2 w-2 shrink-0 rounded-full bg-red-600" />
           <span>{state.error}</span>
         </div>
       ) : null}
@@ -45,7 +45,7 @@ export default function SentenzaForm({
       {/* Sezione 1: Metadati Principali */}
       <div className="space-y-5">
         <div className="border-b border-stone-100 pb-3">
-          <h2 className="text-xs font-semibold uppercase tracking-widest text-stone-900">
+          <h2 className="text-xs font-semibold uppercase tracking-widest text-[#121010]">
             1. Informazioni generali
           </h2>
           <p className="text-[11px] text-stone-400">
@@ -125,7 +125,7 @@ export default function SentenzaForm({
             rows={3}
             defaultValue={values?.highlight ?? sentenza?.highlight}
             placeholder="Riassumi il principio di diritto o l'esito principale..."
-            className="w-full rounded-xl border border-stone-200 bg-stone-50/30 px-4 py-3 text-sm text-stone-900 placeholder:text-stone-300 outline-none transition duration-200 focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/5"
+            className="w-full rounded-sm border border-stone-200 bg-stone-50/30 px-4 py-3 text-sm text-stone-900 placeholder:text-stone-300 outline-none transition duration-200 focus:border-[#A62436] focus:bg-white focus:ring-4 focus:ring-[#A62436]/10"
           />
         </div>
       </div>
@@ -153,7 +153,7 @@ export default function SentenzaForm({
                 ? formatComment(sentenza.comment)
                 : portableTextExample)
             }
-            className="w-full rounded-xl border border-stone-200 bg-stone-50/30 p-4 font-mono text-xs leading-relaxed text-stone-800 placeholder:text-stone-300 outline-none transition duration-200 focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/5"
+            className="w-full rounded-sm border border-stone-200 bg-stone-50/30 p-4 font-mono text-xs leading-relaxed text-stone-800 placeholder:text-stone-300 outline-none transition duration-200 focus:border-[#A62436] focus:bg-white focus:ring-4 focus:ring-[#A62436]/10"
           />
         </div>
       </div>
@@ -161,12 +161,12 @@ export default function SentenzaForm({
       {/* Pulsante di Salvataggio sticky / in evidenza */}
       <div className="flex items-center justify-between border-t border-stone-100 pt-6">
         <p className="text-xs text-stone-400">
-          I campi contrassegnati con <span className="text-blue-600">*</span> sono obbligatori.
+          I campi contrassegnati con           <span className="text-[#A62436]">*</span> sono obbligatori.
         </p>
         <button
           type="submit"
           disabled={isPending}
-          className="inline-flex items-center gap-2 rounded-xl bg-stone-950 px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-white shadow-sm transition-all duration-200 hover:bg-blue-600 hover:shadow-blue-600/20 active:scale-[0.98] disabled:cursor-wait disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-sm bg-[#A62436] px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-white shadow-sm transition-all duration-200 hover:bg-[#8F1D2D] hover:shadow-[#A62436]/20 active:scale-[0.98] disabled:cursor-wait disabled:opacity-50"
         >
           {isPending ? (
             <>
@@ -176,7 +176,7 @@ export default function SentenzaForm({
           ) : (
             <>
               <span>{submitLabel}</span>
-              <span className="text-stone-400">→</span>
+              <span className="text-white/70">→</span>
             </>
           )}
         </button>
@@ -239,7 +239,7 @@ function Field({
         htmlFor={name}
         className="block text-xs font-medium text-stone-700"
       >
-        {label} {required ? <span className="text-blue-600">*</span> : null}
+        {label} {required ? <span className="text-[#A62436]">*</span> : null}
       </label>
       <input
         id={name}
@@ -250,7 +250,7 @@ function Field({
         minLength={minLength}
         defaultValue={defaultValue}
         placeholder={placeholder}
-        className="w-full rounded-xl border border-stone-200 bg-stone-50/30 px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-300 outline-none transition duration-200 focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/5"
+        className="w-full rounded-sm border border-stone-200 bg-stone-50/30 px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-300 outline-none transition duration-200 focus:border-[#A62436] focus:bg-white focus:ring-4 focus:ring-[#A62436]/10"
       />
       {hint ? <p className="text-[10px] text-stone-400">{hint}</p> : null}
     </div>

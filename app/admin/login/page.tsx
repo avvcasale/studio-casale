@@ -5,7 +5,7 @@ import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
   title: "Accesso amministratore",
-  description: "Accesso riservato al pannello dello Studio Legale Attardi.",
+  description: "Accesso riservato al pannello dello Studio Legale Casale.",
   path: "/admin/login",
   noIndex: true,
 });
@@ -35,20 +35,20 @@ export default async function AdminLoginPage({
   const { error } = await searchParams;
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center bg-[#0a0a0a] px-6 py-16 overflow-hidden">
+    <main className="relative flex min-h-screen items-center justify-center bg-white px-6 py-16 overflow-hidden">
       {/* Background Subtle Glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-blue-200/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="pointer-events-none absolute left-1/2 top-1/4 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#A62436]/10 blur-3xl" />
 
-      <section className="relative z-10 w-full max-w-md rounded-2xl border border-white/10 bg-[#121212]/80 backdrop-blur-xl p-8 md:p-10 shadow-2xl">
+      <section className="relative z-10 w-full max-w-md rounded-sm border border-[#F7F4EE]/15 bg-[#1a1717]/90 p-8 shadow-2xl backdrop-blur-xl md:p-10">
         {/* Header */}
         <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-blue-200" />
-            <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-stone-400">
-              Studio Legale Attardi
+            <span className="h-1.5 w-1.5 rounded-full bg-[#A62436]" />
+            <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#F7F4EE]/65">
+              Studio Legale Casale
             </p>
           </div>
-          <h1 className="font-serif text-2xl md:text-3xl font-light tracking-wide text-stone-100">
+          <h1 className="font-serif text-2xl font-light tracking-wide text-[#F7F4EE] md:text-3xl">
             Accesso Riservato
           </h1>
         </div>
@@ -58,7 +58,7 @@ export default async function AdminLoginPage({
           {error === "credentials" && (
             <p
               role="alert"
-              className="rounded-lg border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-200"
+              className="rounded-sm border border-red-400/30 bg-red-400/10 px-4 py-3 text-sm text-red-200"
             >
               Email o password non corretti. Riprova.
             </p>
@@ -66,7 +66,7 @@ export default async function AdminLoginPage({
           <div className="space-y-2">
             <label
               htmlFor="email"
-              className="block text-xs uppercase tracking-wider font-medium text-stone-400"
+              className="block text-xs font-medium uppercase tracking-wider text-[#F7F4EE]/65"
             >
               Email
             </label>
@@ -76,15 +76,15 @@ export default async function AdminLoginPage({
               type="email"
               autoComplete="username"
               required
-              placeholder="nome@attardilex.it"
-              className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm text-stone-100 placeholder-stone-600 outline-none transition-all duration-300 focus:border-blue-200/50 focus:bg-white/[0.07] focus:ring-1 focus:ring-blue-200/30"
+              placeholder="casale@admin.com"
+              className="w-full rounded-sm border border-white/15 bg-white/5 px-4 py-3 text-sm text-[#F7F4EE] placeholder:text-stone-500 outline-none transition-all duration-300 focus:border-[#A62436] focus:bg-white/[0.07] focus:ring-1 focus:ring-[#A62436]/40"
             />
           </div>
 
           <div className="space-y-2">
             <label
               htmlFor="password"
-              className="block text-xs uppercase tracking-wider font-medium text-stone-400"
+              className="block text-xs font-medium uppercase tracking-wider text-[#F7F4EE]/65"
             >
               Password
             </label>
@@ -95,21 +95,21 @@ export default async function AdminLoginPage({
               autoComplete="current-password"
               required
               placeholder="••••••••"
-              className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm text-stone-100 placeholder-stone-600 outline-none transition-all duration-300 focus:border-blue-200/50 focus:bg-white/[0.07] focus:ring-1 focus:ring-blue-200/30"
+              className="w-full rounded-sm border border-white/15 bg-white/5 px-4 py-3 text-sm text-[#F7F4EE] placeholder:text-stone-500 outline-none transition-all duration-300 focus:border-[#A62436] focus:bg-white/[0.07] focus:ring-1 focus:ring-[#A62436]/40"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-blue-200/90 hover:bg-blue-200 text-stone-950 px-4 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300 hover:shadow-lg hover:shadow-blue-200/10 cursor-pointer active:scale-[0.99]"
+            className="w-full cursor-pointer rounded-sm bg-[#A62436] px-4 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#F7F4EE] transition-all duration-300 hover:bg-[#8F1D2D] hover:shadow-lg hover:shadow-[#A62436]/20 active:scale-[0.99]"
           >
             Accedi al Pannello
           </button>
         </form>
 
         {/* Footer info */}
-        <div className="mt-8 border-t border-white/5 pt-4 text-center">
-          <p className="text-[11px] text-stone-500 font-light">
+        <div className="mt-8 border-t border-white/10 pt-4 text-center">
+          <p className="text-[11px] font-light text-[#F7F4EE]/45">
             Sistema di gestione ad uso esclusivo del personale autorizzato.
           </p>
         </div>

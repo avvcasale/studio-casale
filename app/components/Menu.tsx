@@ -172,7 +172,7 @@ const Menu: React.FC<MenuProps> = ({ open, onClose }) => {
                   aria-hidden="true"
                   className="h-px w-6 bg-[#F7F4EE]/45 sm:w-8"
                 />
-                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.28em] text-[#F7F4EE]/80 sm:text-[11px]">
+                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.28em] text-[#F7F4EE] sm:text-[11px]">
                   Studio Legale
                 </p>
               </div>

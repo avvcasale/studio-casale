@@ -23,7 +23,7 @@ export default async function EditSentenzaPage({ params }: Props) {
   if (!sentenza) notFound();
 
   return (
-    <main className="min-h-screen bg-white text-stone-900 px-6 py-12 md:px-12 lg:px-20">
+    <main className="min-h-screen bg-white px-6 py-12 text-[#121010] md:px-12 lg:px-20">
       <div className="mx-auto max-w-7xl">
 
         {/* Layout Asimmetrico a Due Colonne */}
@@ -35,7 +35,7 @@ export default async function EditSentenzaPage({ params }: Props) {
             {/* Pulsante Torna Indietro */}
             <Link
               href="/admin"
-              className="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-stone-500 hover:text-blue-600 font-medium transition-colors duration-200 group"
+              className="group inline-flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-stone-600 transition-colors duration-200 hover:text-[#A62436]"
             >
               <span className="transition-transform duration-200 group-hover:-translate-x-1">←</span> Torna alle sentenze
             </Link>
@@ -43,32 +43,32 @@ export default async function EditSentenzaPage({ params }: Props) {
             {/* Header / Titolo Sezione */}
             <div className="space-y-3 pt-2">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-blue-600" />
-                <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-stone-400">
-                  Studio Legale Attardi
+                <span className="h-2 w-2 rounded-full bg-[#A62436]" />
+                <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-stone-500">
+                  Studio Legale Casale
                 </p>
               </div>
-              <h1 className="font-serif text-3xl md:text-4xl font-normal tracking-tight text-stone-950">
+              <h1 className="font-serif text-3xl font-light tracking-tight text-[#121010] md:text-4xl">
                 Modifica Sentenza
               </h1>
-              <p className="text-xs text-stone-500 leading-relaxed font-normal pt-1">
+              <p className="pt-1 text-sm font-light leading-relaxed text-neutral-700">
                 Aggiorna i dettagli o il testo del commento per questa sentenza. Le modifiche saranno applicate immediatamente alla banca dati.
               </p>
             </div>
 
             {/* Box Informativo con Metadati Correnti */}
-            <div className="hidden lg:block rounded-2xl border border-stone-200/80 bg-white p-6 shadow-sm space-y-3">
-              <p className="text-xs font-semibold uppercase tracking-wider text-stone-800">
+            <div className="hidden space-y-3 rounded-sm border border-neutral-900/15 bg-white p-6 shadow-sm lg:block">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#A62436]">
                 Scheda Provvedimento
               </p>
-              <div className="space-y-2 text-xs text-stone-500">
+              <div className="space-y-2 text-xs text-neutral-600">
                 <div>
-                  <span className="block text-[10px] text-stone-400 uppercase tracking-wide">ID Unico</span>
-                  <span className="font-mono text-stone-700">{sentenza.id}</span>
+                  <span className="block text-[10px] uppercase tracking-wide text-neutral-400">ID Unico</span>
+                  <span className="font-mono text-neutral-700">{sentenza.id}</span>
                 </div>
                 <div>
-                  <span className="block text-[10px] text-stone-400 uppercase tracking-wide">Materia</span>
-                  <span className="font-medium text-stone-800">{sentenza.category}</span>
+                  <span className="block text-[10px] uppercase tracking-wide text-neutral-400">Materia</span>
+                  <span className="font-medium text-neutral-800">{sentenza.category}</span>
                 </div>
               </div>
             </div>
@@ -76,7 +76,7 @@ export default async function EditSentenzaPage({ params }: Props) {
           </aside>
 
           {/* Colonna di Destra: Form Principale */}
-          <section className="lg:col-span-8 rounded-2xl border border-stone-200/80 bg-white p-6 md:p-10 shadow-sm">
+          <section className="rounded-sm border border-neutral-900/15 bg-white p-6 shadow-sm lg:col-span-8 md:p-10">
             <SentenzaForm
               action={updateSentenza.bind(null, sentenza.id)}
               sentenza={sentenza}
