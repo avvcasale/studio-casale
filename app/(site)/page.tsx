@@ -5,6 +5,7 @@ import { ModernizedImageText } from "../components/ModernizedImageText";
 import PhilosophyAndServices from "../components/PhilosophyAndServices";
 import { createPageMetadata } from "@/lib/seo";
 import TutelaDirittiDonneHome from "../components/TutelaDirittiDonneHome";
+import HomeApprofondimentiSection from "../components/HomeApprofondimentiSection";
 
 const homeTitle = "Studio Legale a Salerno | Studio legale Casale";
 
@@ -36,6 +37,7 @@ export default function Home() {
     <>
       <Hero />
       <PhilosophyAndServices />
+      <HomeApprofondimentiSection />
       <AreeDiAttivitaHome />
       <TutelaDirittiDonneHome />
       {/* <ModernizedImageText /> */}

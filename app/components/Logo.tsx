@@ -18,13 +18,14 @@ const Logo: React.FC<LogoProps> = ({ className = "", height = "40" }) => {
         {/* Monogramma "AC" - Bordeaux #6b2737 */}
         <g
           fill="#6b2737"
-          fontFamily="Playfair Display, Georgia, serif"
-          fontWeight="300"
+          fontFamily="var(--font-lora), Georgia, serif"
+          fontWeight="200"
+          fontStyle="italic"
         >
           {/* Lettera A */}
           <text
             x="15"
-            y="58"
+            y="64"
             fontSize="68"
             letterSpacing="-2"
             className="select-none"
@@ -34,7 +35,7 @@ const Logo: React.FC<LogoProps> = ({ className = "", height = "40" }) => {
           {/* Lettera C */}
           <text
             x="58"
-            y="58"
+            y="64"
             fontSize="68"
             letterSpacing="-2"
             className="select-none"
@@ -56,7 +57,8 @@ const Logo: React.FC<LogoProps> = ({ className = "", height = "40" }) => {
         {/* Testo "STUDIO LEGALE CASALE" - Grigio Antracite #404040 */}
         <text
           x="145"
-          y="46"
+          y="40"
+          dominantBaseline="middle"
           fill="#fafafa"
           fontFamily="'Cinzel', 'Playfair Display SC', Georgia, serif"
           fontSize="17.5"

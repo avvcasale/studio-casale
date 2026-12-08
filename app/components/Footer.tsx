@@ -4,12 +4,53 @@ import Link from "next/link";
 import { nav } from "@/lib/data";
 import ArrowLink from "./ArrowLink";
 
+type ContactDetail =
+  | {
+      label: string;
+      value: string;
+      labelClassName: string;
+      kind: "text";
+    }
+  | {
+      label: string;
+      value: string;
+      href: string;
+      labelClassName: string;
+      linkClassName: string;
+      kind: "link";
+    };
+
+const contactDetails: ContactDetail[] = [
+  {
+    label: "Sede",
+    value: "Salerno — Ricevimento su appuntamento",
+    labelClassName: "text-[#F7F4EE]",
+    kind: "text",
+  },
+  {
+    label: "Telefono",
+    value: "+39 349 257 4658",
+    href: "tel:+393492574658",
+    labelClassName: "text-[#F7F4EE]",
+    linkClassName: "font-medium text-white transition-opacity hover:opacity-85",
+    kind: "link",
+  },
+  {
+    label: "Posta Elettronica",
+    value: "info@studiolegalecasale.it",
+    href: "mailto:info@studiolegalecasale.it",
+    labelClassName: "text-[#F7F4EE]/70",
+    linkClassName: "text-[#F7F4EE] transition-colors hover:text-white",
+    kind: "link",
+  },
+];
+
 export default function Footer() {
   const annoCorrente = new Date().getFullYear();
 
   return (
     <footer className="relative z-20 border-t border-white/10 bg-[#A62436] px-6 pt-16 pb-10 text-[#F7F4EE] md:px-16 md:pt-20 md:pb-12">
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 gap-10 border-b border-white/15 pb-12 md:grid-cols-12 md:gap-8 md:pb-14">
           {/* Colonna 1: Identità dello studio */}
           <div className="space-y-4 md:col-span-5">
@@ -69,36 +110,22 @@ export default function Footer() {
             </p>
 
             <div className="space-y-3 text-sm font-normal text-[#F7F4EE]">
-              <p>
-                <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#F7F4EE]">
-                  Sede
-                </span>
-                Salerno — Ricevimento su appuntamento
-              </p>
-
-              <p>
-                <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#F7F4EE]">
-                  Telefono
-                </span>
-                <a
-                  href="tel:+393492574658"
-                  className="font-medium text-white transition-opacity hover:opacity-85"
-                >
-                  +39 349 257 4658
-                </a>
-              </p>
-
-              <p>
-                <span className="block font-mono text-[10px] uppercase tracking-[0.2em] text-[#F7F4EE]/70">
-                  Posta Elettronica
-                </span>
-                <a
-                  href="mailto:info@studiolegalecasale.it"
-                  className="text-[#F7F4EE] transition-colors hover:text-white"
-                >
-                  info@studiolegalecasale.it
-                </a>
-              </p>
+              {contactDetails.map((detail) => (
+                <p key={detail.label}>
+                  <span
+                    className={`mb-1 block font-mono text-[10px] uppercase tracking-[0.2em] ${detail.labelClassName}`}
+                  >
+                    {detail.label}
+                  </span>
+                  {detail.kind === "link" ? (
+                    <a href={detail.href} className={detail.linkClassName}>
+                      {detail.value}
+                    </a>
+                  ) : (
+                    detail.value
+                  )}
+                </p>
+              ))}
             </div>
           </div>
         </div>
