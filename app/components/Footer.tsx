@@ -79,6 +79,7 @@ export default function Footer() {
               <ArrowLink
                 linkName="Richiedi una consulenza"
                 linkUrl="/contatti"
+                variant="onCrimson"
               />
             </div>
           </div>
@@ -139,7 +140,7 @@ export default function Footer() {
 
           <div className="flex flex-wrap items-center gap-5">
             <Link
-              href="/privacy-policy"
+              href="/privacy"
               className="transition-colors hover:text-white"
             >
               Privacy Policy

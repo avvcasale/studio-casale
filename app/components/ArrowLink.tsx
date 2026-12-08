@@ -1,20 +1,36 @@
 import Link from "next/link";
 
+type ArrowLinkVariant = "onLight" | "onCrimson";
+
 interface ArrowLinkProps {
   linkName: string;
   linkUrl: string;
+  variant?: ArrowLinkVariant;
+  className?: string;
 }
 
-export default function ArrowLink({ linkName, linkUrl }: ArrowLinkProps) {
+const variantStyles: Record<ArrowLinkVariant, string> = {
+  onLight:
+    "border-[#A62436] bg-[#A62436] text-white hover:border-[#A62436] hover:bg-white hover:text-[#A62436]",
+  onCrimson:
+    "border-white bg-white text-[#A62436] hover:border-white hover:bg-transparent hover:text-white",
+};
+
+export default function ArrowLink({
+  linkName,
+  linkUrl,
+  variant = "onLight",
+  className = "",
+}: ArrowLinkProps) {
   return (
     <Link
       href={linkUrl}
-      className="group w-full sm:w-auto justify-center inline-flex items-center gap-3.5 border border-[#A62436] bg-[#A62436] px-6 sm:px-9 py-4 font-sans text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-white shadow-lg transition-all duration-300 hover:bg-white hover:border-white hover:text-[#A62436]"
+      className={`group inline-flex w-full items-center justify-center gap-3.5 border px-6 py-3.5 font-mono text-xs font-semibold uppercase tracking-[0.2em] transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A62436] sm:w-auto sm:px-8 ${variantStyles[variant]} ${className}`}
     >
       <span>{linkName}</span>
       <span
         aria-hidden="true"
-        className="inline-block transition-transform duration-300 group-hover:translate-x-1.5"
+        className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1.5"
       >
         →
       </span>

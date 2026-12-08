@@ -4,7 +4,7 @@ import { createPageMetadata } from "@/lib/seo";
 export const metadata = createPageMetadata({
   title: "Informativa sulla privacy",
   description:
-    "Informativa sul trattamento dei dati personali da parte dello Studio Legale Studio legale Casale, ai sensi del Regolamento generale sulla protezione dei dati.",
+    "Informativa sul trattamento dei dati personali da parte dello Studio Legale Casale, ai sensi del Regolamento generale sulla protezione dei dati (GDPR).",
   path: "/privacy",
 });
 

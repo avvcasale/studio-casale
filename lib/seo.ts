@@ -46,8 +46,8 @@ const normalizeImage = (image?: OgImageDescriptor) => {
 export const rootMetadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Fiorista Salerno | Consegna Fiori a Domicilio | La Primavera ",
-    template: "%s | La Primavera ",
+    default: `${DEFAULT_TITLE} | ${SITE_NAME}`,
+    template: `%s | ${SITE_NAME}`,
   },
   description: DEFAULT_DESCRIPTION,
   authors: [{ name: "Studio legale Casale", url: SITE_URL }],
@@ -69,11 +69,13 @@ export const rootMetadata: Metadata = {
     statusBarStyle: "default",
   },
   icons: {
-    icon: [
-      { url: "/favicon.ico" },
-      { url: "/icon.png", type: "image/png", sizes: "192x192" },
-    ],
-    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    icon: [{ url: "/favicon.ico" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [normalizeImage().url],
   },
   robots: {
     index: true,

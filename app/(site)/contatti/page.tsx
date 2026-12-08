@@ -3,7 +3,7 @@ import SimplePageHeader from "../../components/SimplePageHeader";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "Studio legale Casale: contatti",
+  title: "Contatti",
   description:
     "Contatta lo studio legale Casale per informazioni sui servizi giuridici offerti nel Foro di Salerno.",
   path: "/contatti",

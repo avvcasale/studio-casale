@@ -4,9 +4,9 @@ import { createPageMetadata } from "@/lib/seo";
 import TutelaDirittiDonne from "@/app/components/TutelaDirittiDonne";
 
 export const metadata = createPageMetadata({
-  title: "Studio legale Casale: profilo professionale",
+  title: "Tutela dei diritti delle donne",
   description:
-    "Scopri il profilo dell'Avvocata Alessandra Casale, la sua formazione e il suo approccio alla professione forense nel Foro di Salerno.",
+    "Ascolto, consulenza e tutela legale per le donne che vivono situazioni di violenza, controllo o stalking, con informazioni sugli strumenti di protezione.",
   path: "/tutela-dei-diritti-delle-donne",
 });
 

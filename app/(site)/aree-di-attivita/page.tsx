@@ -4,9 +4,9 @@ import { createPageMetadata } from "@/lib/seo";
 import AreeDiAttivita from "@/app/components/AreeDiAttivita";
 
 export const metadata = createPageMetadata({
-  title: "Studio legale Casale: profilo professionale",
+  title: "Aree di attività legali a Salerno",
   description:
-    "Scopri il profilo dell'Avvocata Alessandra Casale, la sua formazione e il suo approccio alla professione forense nel Foro di Salerno.",
+    "Consulenza e assistenza legale a Salerno in diritto penale, responsabilità sanitaria e altri ambiti, con collaborazioni specialistiche.",
   path: "/aree-di-attivita",
 });
 

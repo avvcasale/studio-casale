@@ -4,7 +4,7 @@ import StudioInDepth from "../../components/StudioInDepth";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "Studio legale Casale: profilo professionale",
+  title: "Il professionista",
   description:
     "Scopri il profilo dell'Avvocata Alessandra Casale, la sua formazione e il suo approccio alla professione forense nel Foro di Salerno.",
   path: "/il-professionista",

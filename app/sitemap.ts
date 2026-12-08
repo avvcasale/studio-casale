@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-import { expertises } from "@/lib/data";
 import { getSentenzePubbliche } from "@/lib/sentenze";
 import { getCanonical } from "@/lib/seo";
 
@@ -14,14 +13,14 @@ const publicPages: MetadataRoute.Sitemap = [
     priority: 0.7,
   },
   {
-    url: getCanonical("/servizi-per-i-clienti"),
+    url: getCanonical("/aree-di-attivita"),
     changeFrequency: "monthly",
     priority: 0.8,
   },
   {
-    url: getCanonical("/servizi-per-le-aziende"),
+    url: getCanonical("/tutela-dei-diritti-delle-donne"),
     changeFrequency: "monthly",
-    priority: 0.8,
+    priority: 0.7,
   },
   {
     url: getCanonical("/approfondimenti"),
@@ -38,11 +37,6 @@ const publicPages: MetadataRoute.Sitemap = [
     changeFrequency: "yearly",
     priority: 0.2,
   },
-  ...expertises.map((expertise) => ({
-    url: getCanonical(expertise.url),
-    changeFrequency: "monthly" as const,
-    priority: 0.7,
-  })),
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
