@@ -92,10 +92,7 @@ export default function TutelaDirittiDonneHome() {
                   className="rounded-sm border border-neutral-900/15 bg-white p-5 sm:p-6"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs font-semibold tracking-[0.2em] text-[#A62436]">
-                      {pilastro.numero}
-                    </span>
-                    <h3 className="font-serif text-xl font-normal text-[#121010]">
+                    <h3 className="font-serif text-xl font-normal text-[#A62436]">
                       {pilastro.titolo}
                     </h3>
                   </div>

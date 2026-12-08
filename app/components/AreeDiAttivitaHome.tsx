@@ -98,13 +98,6 @@ export default function AreeDiAttivitaHome() {
                   ))}
                 </ul>
               </div>
-
-              <span
-                aria-hidden="true"
-                className="pointer-events-none select-none font-serif text-7xl font-light leading-none text-[#A62436]/15 md:text-8xl absolute bottom-1 right-4 z-0"
-              >
-                {area.numero}
-              </span>
             </article>
           ))}
         </div>
