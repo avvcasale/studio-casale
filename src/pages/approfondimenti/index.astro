@@ -1,0 +1,128 @@
+---
+import { env } from "cloudflare:workers";
+import Link from "@/components/Link.astro";
+import SimplePageHeader from "@/components/SimplePageHeader";
+import SmallTitleSection from "@/components/SmallTitleSection";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import { createDb } from "@/db";
+import { PUBLIC_PAGE_SIZE, parsePageNumber } from "@/lib/pagination";
+import { createPageMetadata } from "@/lib/seo";
+import { getSentenzePubblichePage } from "@/lib/sentenze";
+
+const page = parsePageNumber(Astro.url.searchParams.get("page") ?? undefined);
+const { entries, total } = await getSentenzePubblichePage(
+  createDb(env.DB),
+  page,
+  PUBLIC_PAGE_SIZE,
+);
+const totalPages = Math.ceil(total / PUBLIC_PAGE_SIZE);
+const lastPage = Math.max(totalPages, 1);
+if (page > lastPage) {
+  return Astro.redirect(
+    lastPage === 1 ? "/approfondimenti" : `/approfondimenti?page=${lastPage}`,
+  );
+}
+
+const metadata = createPageMetadata({
+  title: "Approfondimenti e sentenze",
+  description:
+    "Approfondimenti giuridici e analisi di sentenze a cura dello Studio Legale Casale, avvocato a Salerno.",
+  path: "/approfondimenti",
+});
+
+function formatDate(value: string) {
+  return new Intl.DateTimeFormat("it-IT", {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(new Date(`${value}T00:00:00Z`));
+}
+---
+
+<SiteLayout metadata={metadata}>
+  <main class="min-h-screen overflow-x-hidden bg-white text-neutral-950">
+    <SimplePageHeader title="Approfondimenti" />
+    <section class="mx-auto max-w-6xl px-6 py-16 md:px-0">
+      <div class="mb-12 max-w-5xl">
+        <div class="mb-3">
+          <SmallTitleSection smallTitleSection="Orientamenti e attualità giuridica" />
+        </div>
+        <div class="max-w-3xl">
+          <h2 class="font-serif text-3xl font-light tracking-tight text-neutral-950 sm:text-4xl">
+            Sentenze e analisi
+          </h2>
+          <p class="mt-4 max-w-4xl text-justify text-base font-light leading-relaxed text-neutral-700 md:text-lg">
+            Una selezione ragionata dei principali orientamenti giurisprudenziali,
+            analisi di sentenze rilevanti e approfondimenti sulle più recenti
+            novità normative.
+          </p>
+        </div>
+      </div>
+
+      {entries.length === 0 ? (
+        <div class="my-12 max-w-5xl rounded-sm border border-neutral-900/15 bg-white p-8 text-center sm:p-12">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-neutral-700 sm:text-sm">
+            Gli approfondimenti saranno pubblicati a breve.
+          </p>
+        </div>
+      ) : (
+        <div class="max-w-5xl divide-y divide-neutral-900/15 border-y border-neutral-900/15">
+          {entries.map((entry) => (
+            <article>
+              <Link
+                href={`/approfondimenti/${entry.slug}`}
+                class="group block py-8 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A62436] sm:py-10"
+              >
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span class="break-all font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#A62436] sm:text-xs">
+                    {entry.category}
+                  </span>
+                  <span aria-hidden="true" class="h-px w-5 bg-neutral-300"></span>
+                  <time datetime={entry.date} class="shrink-0 font-mono text-[11px] font-medium text-neutral-600 sm:text-xs">
+                    {formatDate(entry.date)}
+                  </time>
+                </div>
+                {entry.referendum && (
+                  <p class="mt-4 break-words font-mono text-[11px] uppercase tracking-wider text-neutral-500 sm:text-xs">
+                    Ref. {entry.referendum}
+                  </p>
+                )}
+                <h2 class="mt-3 break-words font-serif text-2xl font-light leading-snug text-[#121010] transition-colors group-hover:text-[#A62436] [hyphens:auto] sm:text-3xl">
+                  {entry.title}
+                </h2>
+                <p class="mt-3 line-clamp-4 max-w-4xl break-words text-justify text-base font-light leading-relaxed text-neutral-700 sm:mt-4">
+                  {entry.highlight}
+                </p>
+                <span class="mt-5 inline-flex items-center gap-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-neutral-800 transition-colors group-hover:text-[#A62436] sm:tracking-[0.2em]">
+                  <span>Leggi la sentenza</span>
+                  <span aria-hidden="true" class="text-[#A62436] transition-transform duration-300 group-hover:translate-x-1.5">→</span>
+                </span>
+              </Link>
+            </article>
+          ))}
+        </div>
+      )}
+
+      {totalPages > 1 && (
+        <nav aria-label="Paginazione approfondimenti" class="mt-12 flex max-w-5xl items-center justify-between gap-4 text-sm text-neutral-700">
+          <Link
+            href={page > 2 ? `/approfondimenti?page=${page - 1}` : "/approfondimenti"}
+            aria-disabled={page === 1}
+            tabindex={page === 1 ? -1 : undefined}
+            class={`rounded-sm border border-neutral-900/15 px-4 py-2 transition-colors hover:border-[#A62436]/50 hover:bg-[#A62436]/5 hover:text-[#A62436] ${page === 1 ? "pointer-events-none opacity-40" : ""}`}
+          >
+            ← Precedenti
+          </Link>
+          <span aria-current="page">Pagina {page} di {totalPages}</span>
+          <Link
+            href={`/approfondimenti?page=${page + 1}`}
+            aria-disabled={page === totalPages}
+            tabindex={page === totalPages ? -1 : undefined}
+            class={`rounded-sm border border-neutral-900/15 px-4 py-2 transition-colors hover:border-[#A62436]/50 hover:bg-[#A62436]/5 hover:text-[#A62436] ${page === totalPages ? "pointer-events-none opacity-40" : ""}`}
+          >
+            Successivi →
+          </Link>
+        </nav>
+      )}
+    </section>
+  </main>
+</SiteLayout>

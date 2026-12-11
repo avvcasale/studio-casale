@@ -1,1 +1,0 @@
-CREATE INDEX "admin_login_attempts_expires_at_idx" ON "admin_login_attempts" USING btree ("expires_at");

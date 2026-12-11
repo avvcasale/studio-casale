@@ -1,0 +1,28 @@
+---
+import SimplePageHeader from "@/components/SimplePageHeader";
+import SmallTitleSection from "@/components/SmallTitleSection";
+import StudioInDepth from "@/components/StudioInDepth";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import { createPageMetadata } from "@/lib/seo";
+
+const metadata = createPageMetadata({
+  title: "Il professionista",
+  description:
+    "Scopri il profilo dell'Avvocata Alessandra Casale, la sua formazione e il suo approccio alla professione forense nel Foro di Salerno.",
+  path: "/il-professionista",
+});
+---
+
+<SiteLayout metadata={metadata}>
+  <section class="min-h-screen bg-[#fcfcfc]">
+    <SimplePageHeader title="Il Professionista" />
+    <div class="mx-auto max-w-6xl px-6 py-16 md:px-0">
+      <div class="mb-3 max-w-5xl">
+        <div class="flex items-center gap-4">
+          <SmallTitleSection smallTitleSection="Profilo Professionale" />
+        </div>
+      </div>
+      <StudioInDepth />
+    </div>
+  </section>
+</SiteLayout>

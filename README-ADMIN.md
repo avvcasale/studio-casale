@@ -1,44 +1,62 @@
-# Drizzle, Neon e pannello admin
+# Gestione amministrativa
 
-## Variabili d'ambiente
+## Configurazione locale
 
-Crea `.env.local` (non committarlo) a partire da `.env.example` e valorizza:
+Copiare `.dev.vars.example` in `.dev.vars` e impostare:
 
-- `DATABASE_URL`: connection string Neon, preferibilmente pooled per l'applicazione.
-- `AUTH_SECRET`: segreto casuale per firmare la sessione JWT. Genera con `openssl rand -base64 32`.
-- `ADMIN_EMAIL`: email dell'unico amministratore autorizzato all'accesso.
-- `ADMIN_NAME` e `ADMIN_PASSWORD`: usate solo per il seed iniziale; password minima 12 caratteri.
+- `AUTH_SECRET`: segreto casuale di almeno 32 byte, usato per firmare le
+  sessioni. Generare con `openssl rand -base64 32`.
+- `ADMIN_EMAIL`: email autorizzata per il login.
+- `ADMIN_NAME` e `ADMIN_PASSWORD`: usati soltanto per creare il primo account;
+  la password deve avere almeno 12 caratteri.
+- `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_D1_DATABASE_ID` e
+  `CLOUDFLARE_API_TOKEN`: necessari solo per il comando di seed amministratore.
+  Il token deve avere permessi Cloudflare D1 in scrittura.
 
-## Database
-
-Dopo aver impostato `DATABASE_URL`:
+Applicare lo schema al database locale o remoto:
 
 ```bash
-npm run db:generate
-npm run db:migrate
+npm run db:migrate:local
+# oppure, dopo aver configurato wrangler.jsonc:
+npm run db:migrate:remote
 ```
 
-`npm run db:push` è disponibile per prototipazione locale; per ambienti condivisi è preferibile generare e versionare migrazioni.
+Creare l'amministratore nel database D1 locale:
 
-Prima di distribuire il rate limit del login o modifiche allo schema, applica le migrazioni al database usato in produzione (`DATABASE_URL` Production) con `npm run db:migrate`. Le migrazioni non vengono eseguite automaticamente dal build Vercel.
+```bash
+npm run db:seed-admin:local
+```
 
-Il login blocca temporaneamente gli ulteriori tentativi provenienti dallo stesso IP dopo 10 accessi in 15 minuti. Per applicare il limite in modo condiviso fra istanze serverless, il deploy richiede la tabella `admin_login_attempts` creata dalla migrazione versionata. Gli indirizzi IP sono memorizzati solo come digest HMAC, non in chiaro.
-
-## Primo amministratore
-
-La tabella `admins` non abilita registrazioni pubbliche. Inserisci `ADMIN_NAME`, `ADMIN_EMAIL` e `ADMIN_PASSWORD` in `.env.local` (la password deve avere almeno 12 caratteri), poi crea l'account una sola volta:
+Per creare l'amministratore nel database D1 remoto, impostare anche
+`CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_D1_DATABASE_ID` e
+`CLOUDFLARE_API_TOKEN`, quindi eseguire:
 
 ```bash
 npm run db:seed-admin
 ```
 
-Lo script salva nel database soltanto un hash bcrypt e si rifiuta di duplicare un'email già esistente. Rimuovi `ADMIN_PASSWORD` da `.env.local` dopo il seed; mantieni `ADMIN_EMAIL` e `AUTH_SECRET` per il funzionamento dell'app.
+Lo script si rifiuta di duplicare l'email e salva esclusivamente un hash bcrypt
+della password. Rimuovere `ADMIN_PASSWORD` e `CLOUDFLARE_API_TOKEN` da `.dev.vars`
+dopo il seed.
 
-## Pannello
+## Produzione
+
+Impostare i segreti con Wrangler, senza inserirli in `wrangler.jsonc` o nel
+repository:
+
+```bash
+npx wrangler secret put AUTH_SECRET
+npx wrangler secret put ADMIN_EMAIL
+```
+
+Il login usa un cookie di sessione firmato HMAC, `HttpOnly`, `SameSite=Lax` e
+protetto da HTTPS in produzione. Dopo 10 tentativi falliti in 15 minuti,
+l'indirizzo IP viene temporaneamente bloccato; D1 conserva solo il digest HMAC
+dell'indirizzo, non l'IP in chiaro.
 
 - Login: `/admin/login`
-- CRUD delle sentenze: `/admin`
-- La sessione Auth.js usa JWT.
-- `proxy.ts` fa il controllo rapido del JWT; pagina e Server Actions ripetono il controllo admin lato server.
-- L'elenco admin è paginato a 20 sentenze per pagina.
-- Il campo `comment` viene salvato come JSONB e nel form viene editato come JSON valido (compatibile con la rappresentazione JSON di Portable Text).
+- Gestione e paginazione sentenze: `/admin`
+- Creazione e modifica: `/admin/sentenze/...`
+
+Le operazioni amministrative verificano la sessione e l'origine delle richieste
+POST lato server.

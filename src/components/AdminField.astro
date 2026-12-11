@@ -1,0 +1,43 @@
+---
+interface Props {
+  label: string;
+  name: string;
+  type?: "text" | "date";
+  required?: boolean;
+  maxlength?: number;
+  minlength?: number;
+  value?: string;
+  hint?: string;
+  placeholder?: string;
+}
+
+const {
+  label,
+  name,
+  type = "text",
+  required = false,
+  maxlength,
+  minlength,
+  value,
+  hint,
+  placeholder,
+} = Astro.props;
+---
+
+<div class="space-y-1.5">
+  <label for={name} class="block text-xs font-medium text-stone-700">
+    {label} {required && <span class="text-[#A62436]">*</span>}
+  </label>
+  <input
+    id={name}
+    name={name}
+    type={type}
+    required={required}
+    maxlength={maxlength}
+    minlength={minlength}
+    value={value}
+    placeholder={placeholder}
+    class="w-full rounded-sm border border-stone-200 bg-stone-50/30 px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-300 outline-none transition duration-200 focus:border-[#A62436] focus:bg-white focus:ring-4 focus:ring-[#A62436]/10"
+  />
+  {hint && <p class="text-[10px] text-stone-400">{hint}</p>}
+</div>

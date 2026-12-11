@@ -1,0 +1,14 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import type { PageMetadata } from "@/lib/seo";
+
+interface Props {
+  metadata: PageMetadata;
+}
+
+const { metadata } = Astro.props;
+---
+
+<BaseLayout metadata={metadata}>
+  <slot />
+</BaseLayout>

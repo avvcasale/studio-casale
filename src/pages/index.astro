@@ -1,0 +1,28 @@
+---
+import { env } from "cloudflare:workers";
+import AreeDiAttivitaHome from "@/components/AreeDiAttivitaHome";
+import Hero from "@/components/Hero";
+import HomeApprofondimentiSection from "@/components/HomeApprofondimentiSection";
+import PhilosophyAndServices from "@/components/PhilosophyAndServices";
+import TutelaDirittiDonneHome from "@/components/TutelaDirittiDonneHome";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import { createDb } from "@/db";
+import { getSentenzePubblichePage } from "@/lib/sentenze";
+import { createPageMetadata } from "@/lib/seo";
+
+const metadata = createPageMetadata({
+  title: "Studio Legale a Salerno | Studio Legale Casale",
+  description:
+    "Consulenza e assistenza legale per privati e imprese a Salerno. Diritto penale, civile, del lavoro, tributario e previdenziale.",
+  path: "/",
+});
+const { entries } = await getSentenzePubblichePage(createDb(env.DB), 1, 3);
+---
+
+<SiteLayout metadata={metadata}>
+  <Hero client:load />
+  <PhilosophyAndServices />
+  <HomeApprofondimentiSection entries={entries} />
+  <AreeDiAttivitaHome />
+  <TutelaDirittiDonneHome />
+</SiteLayout>

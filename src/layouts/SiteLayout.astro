@@ -1,0 +1,47 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Footer from "@/components/Footer";
+import NavBar from "@/components/NavBar";
+import { SITE_URL } from "@/lib/seo";
+import type { PageMetadata } from "@/lib/seo";
+
+interface Props {
+  metadata?: PageMetadata;
+}
+
+const { metadata } = Astro.props;
+const structuredData = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "@id": `${SITE_URL}/#studio-legale`,
+  name: "Studio Legale Casale",
+  url: SITE_URL,
+  image: `${SITE_URL}/logo.jpeg`,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Corso Vittorio Emanuele, 74",
+    addressLocality: "Salerno",
+    addressRegion: "Campania",
+    postalCode: "84123",
+    addressCountry: "IT",
+  },
+  areaServed: {
+    "@type": "AdministrativeArea",
+    name: "Provincia di Salerno",
+  },
+  provider: {
+    "@type": "Person",
+    name: "Studio legale Casale",
+    jobTitle: "Avvocato",
+  },
+}).replace(/</g, "\\u003c");
+---
+
+<BaseLayout metadata={metadata}>
+  <script type="application/ld+json" set:html={structuredData}></script>
+  <NavBar client:load />
+  <main class="min-h-screen shadow-2xl page-transition">
+    <slot />
+  </main>
+  <Footer />
+</BaseLayout>

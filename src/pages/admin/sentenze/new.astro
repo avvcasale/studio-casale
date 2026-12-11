@@ -1,0 +1,71 @@
+---
+import { env } from "cloudflare:workers";
+import Link from "@/components/Link.astro";
+import SentenzaForm from "@/components/SentenzaForm.astro";
+import AdminLayout from "@/layouts/AdminLayout.astro";
+import {
+  ADMIN_SESSION_COOKIE,
+  requireAuthSecret,
+  verifyAdminSession,
+} from "@/lib/admin-session";
+import { createPageMetadata } from "@/lib/seo";
+
+const metadata = createPageMetadata({
+  title: "Nuova sentenza",
+  description: "Inserisci una nuova sentenza.",
+  path: "/admin/sentenze/new",
+  noIndex: true,
+});
+const authSecret = requireAuthSecret(env.AUTH_SECRET);
+const session = await verifyAdminSession(
+  Astro.cookies.get(ADMIN_SESSION_COOKIE)?.value,
+  authSecret,
+);
+if (!session) return Astro.redirect("/admin/login");
+
+const errorCode = Astro.url.searchParams.get("error");
+const error =
+  errorCode === "invalid"
+    ? "Controlla i dati inseriti e riprova."
+    : errorCode === "slug"
+      ? "Questo slug è già utilizzato. Scegline uno diverso."
+      : errorCode === "save"
+        ? "Non è stato possibile salvare la sentenza. Riprova."
+        : undefined;
+---
+
+<AdminLayout metadata={metadata}>
+  <main class="min-h-screen bg-white px-6 py-12 text-[#121010] md:px-16 lg:px-24">
+    <div class="mx-auto max-w-7xl">
+      <div class="grid items-start gap-12 lg:grid-cols-12">
+        <aside class="space-y-6 lg:sticky lg:top-12 lg:col-span-4">
+          <Link href="/admin" class="group inline-flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-stone-700 transition-colors hover:text-[#A62436]">
+            <span class="transition-transform group-hover:-translate-x-1">←</span> Torna alle sentenze
+          </Link>
+          <div class="space-y-3 pt-2">
+            <div class="flex items-center gap-2">
+              <span class="h-2 w-2 rounded-full bg-[#A62436]"></span>
+              <p class="text-[10px] font-semibold uppercase tracking-[0.3em] text-stone-600">Studio Legale Casale</p>
+            </div>
+            <h1 class="font-serif text-3xl font-light tracking-tight md:text-4xl">Nuova Sentenza</h1>
+            <p class="pt-1 text-sm font-light leading-relaxed text-neutral-700">
+              Compila i dettagli e le note per aggiungere un nuovo documento
+              alla banca dati. Il testo verrà salvato secondo lo standard editoriale.
+            </p>
+          </div>
+          <div class="hidden space-y-2 rounded-sm border border-neutral-900/15 bg-white p-5 shadow-sm lg:block">
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#A62436]">Note di Redazione</p>
+            <p class="text-xs leading-relaxed text-neutral-600">
+              Assicurati che lo <span class="font-mono text-neutral-800">slug</span>
+              sia unico e che il testo del commento contenga le righe vuote per
+              dividere correttamente i paragrafi.
+            </p>
+          </div>
+        </aside>
+        <section class="rounded-sm border border-neutral-900/15 bg-white p-6 shadow-sm md:p-10 lg:col-span-8">
+          <SentenzaForm action="/api/admin/sentenze/create" submitLabel="Salva sentenza" error={error} />
+        </section>
+      </div>
+    </div>
+  </main>
+</AdminLayout>

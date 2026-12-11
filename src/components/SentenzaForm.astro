@@ -1,0 +1,93 @@
+---
+import { sentenze } from "@/db/schema";
+import AdminField from "@/components/AdminField.astro";
+
+type Sentenza = typeof sentenze.$inferSelect;
+
+interface Props {
+  action: string;
+  submitLabel: string;
+  sentenza?: Sentenza;
+  error?: string;
+}
+
+const { action, submitLabel, sentenza, error } = Astro.props;
+const commentValue = sentenza ? formatComment(sentenza.comment) : "";
+
+function formatComment(comment: unknown) {
+  if (typeof comment === "string") return comment;
+  if (!Array.isArray(comment)) return JSON.stringify(comment, null, 2);
+
+  return comment
+    .map((block) => {
+      if (!block || typeof block !== "object" || !("children" in block)) {
+        return "";
+      }
+      const children = block.children;
+      if (!Array.isArray(children)) return "";
+      return children
+        .map((child) =>
+          child &&
+          typeof child === "object" &&
+          "text" in child &&
+          typeof child.text === "string"
+            ? child.text
+            : "",
+        )
+        .join("");
+    })
+    .filter(Boolean)
+    .join("\n\n");
+}
+---
+
+<form action={action} method="post" class="space-y-10">
+  {error && (
+    <p role="alert" class="rounded-sm border border-red-200 bg-red-50 p-4 text-sm text-red-900">
+      {error}
+    </p>
+  )}
+
+  <div class="space-y-5">
+    <div class="border-b border-stone-100 pb-3">
+      <h2 class="text-xs font-semibold uppercase tracking-widest text-[#121010]">1. Informazioni generali</h2>
+      <p class="text-[11px] text-stone-400">Dati identificativi della sentenza per la classificazione e la ricerca.</p>
+    </div>
+    <div class="grid gap-5 md:grid-cols-2">
+      <AdminField label="Titolo" name="title" required maxlength={160} minlength={5} value={sentenza?.title} placeholder="es. Sentenza TAR Lazio n. 1234/2026" />
+      <AdminField label="Slug URL" name="slug" required maxlength={96} value={sentenza?.slug} hint="esempio-sentenza-2026" placeholder="esempio-sentenza-2026" />
+      <AdminField label="Riferimento / Organo" name="referendum" required maxlength={120} value={sentenza?.referendum} placeholder="es. Cassazione Civile, Sez. V" />
+      <AdminField label="Materia" name="category" required maxlength={80} value={sentenza?.category} placeholder="es. Diritto Amministrativo" />
+      <AdminField label="Data di pubblicazione" name="date" type="date" required value={sentenza?.date} />
+    </div>
+  </div>
+
+  <div class="space-y-5">
+    <div class="border-b border-stone-100 pb-3">
+      <h2 class="text-xs font-semibold uppercase tracking-widest text-stone-900">2. Sintesi della decisione</h2>
+      <p class="text-[11px] text-stone-400">Breve abstract che apparirà nelle anteprime e nelle schede riassuntive.</p>
+    </div>
+    <div class="space-y-2">
+      <label for="highlight" class="flex items-center justify-between text-xs font-medium text-stone-700">
+        <span>Sommario / Massima</span>
+        <span class="text-[10px] text-stone-400">max 1000 caratteri</span>
+      </label>
+      <textarea id="highlight" name="highlight" required maxlength="1000" rows="3" placeholder="Riassumi il principio di diritto o l'esito principale..." class="w-full rounded-sm border border-stone-200 bg-stone-50/30 px-4 py-3 text-sm text-stone-900 placeholder:text-stone-300 outline-none transition duration-200 focus:border-[#A62436] focus:bg-white focus:ring-4 focus:ring-[#A62436]/10">{sentenza?.highlight}</textarea>
+    </div>
+  </div>
+
+  <div class="space-y-5">
+    <div class="border-b border-stone-100 pb-3">
+      <h2 class="text-xs font-semibold uppercase tracking-widest text-stone-900">3. Testo del commento</h2>
+      <p class="text-[11px] text-stone-400">Analisi approfondita. Formattazione automatica in paragrafi con righe vuote.</p>
+    </div>
+    <textarea id="comment" name="comment" rows="10" spellcheck="false" class="w-full rounded-sm border border-stone-200 bg-stone-50/30 p-4 font-mono text-xs leading-relaxed text-stone-800 placeholder:text-stone-300 outline-none transition duration-200 focus:border-[#A62436] focus:bg-white focus:ring-4 focus:ring-[#A62436]/10">{commentValue}</textarea>
+  </div>
+
+  <div class="flex items-center justify-between border-t border-stone-100 pt-6">
+    <p class="text-xs text-stone-400">I campi contrassegnati con <span class="text-[#A62436]">*</span> sono obbligatori.</p>
+    <button type="submit" class="inline-flex items-center gap-2 rounded-sm bg-[#A62436] px-7 py-3.5 text-xs font-semibold uppercase tracking-wider text-white shadow-sm transition-all duration-200 hover:bg-[#8F1D2D]">
+      <span>{submitLabel}</span><span class="text-white/70">→</span>
+    </button>
+  </div>
+</form>

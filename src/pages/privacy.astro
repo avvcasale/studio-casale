@@ -1,0 +1,74 @@
+---
+import ArrowLink from "@/components/ArrowLink";
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import { createPageMetadata } from "@/lib/seo";
+
+const metadata = createPageMetadata({
+  title: "Informativa sulla privacy",
+  description:
+    "Informativa sul trattamento dei dati personali da parte dello Studio Legale Casale, ai sensi del Regolamento generale sulla protezione dei dati (GDPR).",
+  path: "/privacy",
+});
+---
+
+<SiteLayout metadata={metadata}>
+  <main class="min-h-screen bg-[#fcfcfc] px-6 pb-16 pt-24 md:pb-24 md:pt-36">
+    <div class="mx-auto max-w-3xl">
+      <div class="mb-12 border-b border-neutral-400 pb-8 md:mb-16">
+        <span class="mb-3 block text-[10px] font-bold uppercase tracking-[0.2em] text-black">Note Legali</span>
+        <h1 class="font-serif text-3xl font-light tracking-tight text-[#1a1a1a] md:text-5xl">
+          Informativa sulla Privacy
+        </h1>
+        <p class="mt-4 text-xs font-light uppercase tracking-wider text-neutral-800">
+          Ai sensi degli artt. 13-14 del Regolamento Europeo (GDPR)
+        </p>
+      </div>
+
+      <div class="space-y-6 text-base font-light leading-relaxed text-neutral-800 md:text-lg">
+        <p>
+          I dati personali da Lei inseriti sono trattati dallo
+          <strong class="font-medium text-black"> Studio Legale Studio legale Casale</strong>,
+          con sede in Corso Vittorio Emanuele, 74, in qualità di Titolare del
+          trattamento, per finalità connesse alla fornitura dei servizi da Lei
+          richiesti.
+        </p>
+        <p>
+          A titolo esemplificativo, il trattamento viene effettuato per:
+          richiedere informazioni, ottenere preventivi, scambiare documenti o
+          pianificare sessioni di consulenza. Nel primo caso, la base giuridica
+          del trattamento è l’esecuzione di un accordo; nel secondo caso è il
+          consenso espresso.
+        </p>
+        <blockquote class="my-6 border-l-2 border-neutral-900 pl-4 text-base italic text-neutral-800">
+          I trattamenti avverranno con modalità elettroniche e verranno messi a
+          disposizione di terze parti (Responsabili Esterni del trattamento)
+          nell’ambito dell’Unione Europea o in Paesi extra UE, regolarmente
+          contrattualizzate e che offrono adeguate garanzie di sicurezza.
+        </blockquote>
+        <p>
+          Tali Responsabili Esterni, il cui elenco è disponibile dietro
+          esplicita richiesta, appartengono a categorie di soggetti che
+          supportano il Titolare nell’erogazione dei servizi offerti tramite il
+          presente sito (quali sviluppatori software, gestori di siti web e
+          infrastrutture di comunicazione).
+        </p>
+        <p>
+          Le informazioni inserite nei moduli di contatto (compreso il Suo
+          indirizzo email) potranno essere comunicate a società terze che
+          agiscono in qualità di Responsabili esterni per supportare
+          l’evasione della Sua richiesta. Nel caso di richiesta di cancellazione
+          dei dati, La informiamo che potrebbe non essere più possibile
+          continuare a fornirLe il servizio richiestoci.
+        </p>
+        <p class="border-t border-neutral-400 pt-4 text-sm text-neutral-800 md:text-base">
+          La informiamo, infine, che potrà proporre reclamo all’Autorità Garante
+          per la Protezione dei Dati Personali, qualora ritenesse siano stati
+          violati i Suoi diritti.
+        </p>
+      </div>
+      <div class="mt-16 flex justify-start border-t border-neutral-200 pt-6">
+        <ArrowLink linkName="Torna alla Home" linkUrl="/" />
+      </div>
+    </div>
+  </main>
+</SiteLayout>

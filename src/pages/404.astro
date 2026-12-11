@@ -1,0 +1,22 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Link from "@/components/Link.astro";
+import { createPageMetadata } from "@/lib/seo";
+
+const metadata = createPageMetadata({
+  title: "Pagina non trovata",
+  description: "La pagina richiesta non è disponibile.",
+  path: "/",
+  noIndex: true,
+});
+---
+
+<BaseLayout metadata={metadata}>
+  <main class="flex min-h-screen flex-col items-center justify-center bg-white px-6 text-center text-[#121010]">
+    <p class="font-mono text-xs uppercase tracking-[0.2em] text-[#A62436]">Errore 404</p>
+    <h1 class="mt-4 font-serif text-4xl font-light">Pagina non trovata</h1>
+    <Link href="/" class="mt-8 rounded-sm bg-[#A62436] px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white">
+      Torna alla Home
+    </Link>
+  </main>
+</BaseLayout>
