@@ -5,7 +5,6 @@ export const StudioInDepth = () => {
   return (
     <section className="w-full bg-[#fcfcfc] text-[#1a1a1a]">
       <div className="mx-auto max-w-6xl">
-        {/* Header stile ModernizedImageText */}
         <div className="mb-6 text-left md:mb-10">
           <h1 className="font-serif text-2xl font-light leading-[1.45] tracking-tight text-[#121010] md:text-[2.1rem]">
             Sono l&apos;Avvocata Alessandra Casale, esercito la professione
