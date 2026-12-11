@@ -37,9 +37,13 @@ npx wrangler secret put RESEND_API_KEY
 
 Comandi per Cloudflare Workers:
 
-- Build: `npm run cf:build`
+- Build (include il packaging OpenNext): `npm run build`
 - Deploy: `npm run deploy`
 - Preview locale della build Cloudflare: `npm run preview`
+
+Se Cloudflare separa build e deploy, usa `npm run build` come build command e
+`opennextjs-cloudflare deploy` come deploy command. `npm run deploy` esegue
+entrambi in sequenza.
 
 Il deploy non applica automaticamente le migrazioni D1.
 

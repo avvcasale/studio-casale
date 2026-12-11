@@ -1,7 +1,5 @@
 import AreeDiAttivitaHome from "../components/AreeDiAttivitaHome";
-import { CollaboratorsAndNews } from "../components/CollaboratorsAndNews";
 import Hero from "../components/Hero";
-import { ModernizedImageText } from "../components/ModernizedImageText";
 import PhilosophyAndServices from "../components/PhilosophyAndServices";
 import { createPageMetadata } from "@/lib/seo";
 import TutelaDirittiDonneHome from "../components/TutelaDirittiDonneHome";
@@ -42,7 +40,6 @@ export default function Home() {
       <HomeApprofondimentiSection />
       <AreeDiAttivitaHome />
       <TutelaDirittiDonneHome />
-      {/* <ModernizedImageText /> */}
     </>
   );
 }
