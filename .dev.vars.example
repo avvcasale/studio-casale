@@ -1,7 +1,0 @@
-AUTH_SECRET=replace-with-a-random-secret-at-least-32-characters
-ADMIN_EMAIL=admin@example.com
-ADMIN_NAME=Studio Legale Casale
-ADMIN_PASSWORD=replace-with-a-password-of-at-least-12-characters
-CLOUDFLARE_ACCOUNT_ID=replace-with-cloudflare-account-id
-CLOUDFLARE_D1_DATABASE_ID=replace-with-d1-database-id
-CLOUDFLARE_API_TOKEN=replace-with-a-d1-edit-api-token

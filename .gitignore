@@ -14,12 +14,9 @@
 # testing
 /coverage
 
-# Astro and Wrangler
-/.astro/
-/dist/
+# next.js
+/.next/
 /out/
-/.wrangler/
-/worker-configuration.d.ts
 
 # production
 /build
@@ -36,8 +33,10 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
-.dev.vars*
-!.dev.vars.example
+
+# vercel
+.vercel
 
 # typescript
 *.tsbuildinfo
+next-env.d.ts

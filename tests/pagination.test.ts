@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ADMIN_PAGE_SIZE, parsePageNumber } from "../src/lib/pagination";
+import { ADMIN_PAGE_SIZE, parsePageNumber } from "../lib/pagination";
 
 test("uses a bounded default page size", () => {
   assert.equal(ADMIN_PAGE_SIZE, 20);

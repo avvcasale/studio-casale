@@ -7,7 +7,7 @@ import {
   getClientIp,
   getRetryAfterSeconds,
   hashClientIp,
-} from "../src/lib/admin-login-policy";
+} from "../lib/admin-login-policy";
 
 test("applies the documented attempt and time windows", () => {
   assert.equal(ADMIN_LOGIN_MAX_ATTEMPTS, 10);
@@ -15,9 +15,9 @@ test("applies the documented attempt and time windows", () => {
   assert.equal(ADMIN_LOGIN_LOCK_MS, 15 * 60 * 1000);
 });
 
-test("uses Cloudflare's forwarded client IP when available", () => {
+test("uses Vercel's forwarded client IP when available", () => {
   const headers = new Headers({
-    "cf-connecting-ip": "203.0.113.8",
+    "x-vercel-forwarded-for": "203.0.113.8",
     "x-forwarded-for": "198.51.100.4",
   });
 
@@ -36,15 +36,12 @@ test("validates forwarded IP addresses and falls back safely", () => {
   assert.equal(getClientIp(new Headers()), "unknown");
 });
 
-test("hashes client addresses with a keyed digest", async () => {
-  const hash = await hashClientIp("203.0.113.8", "test-secret");
+test("hashes client addresses with a keyed digest", () => {
+  const hash = hashClientIp("203.0.113.8", "test-secret");
 
   assert.match(hash, /^[a-f0-9]{64}$/);
   assert.notEqual(hash, "203.0.113.8");
-  assert.notEqual(
-    hash,
-    await hashClientIp("203.0.113.8", "another-secret"),
-  );
+  assert.notEqual(hash, hashClientIp("203.0.113.8", "another-secret"));
 });
 
 test("calculates retry delay and allows expired or missing locks", () => {
