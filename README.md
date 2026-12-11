@@ -1,56 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Studio Legale Casale
 
-## Getting Started
+Sito realizzato con Next.js e distribuito su Cloudflare Workers tramite
+OpenNext. Il database applicativo è Cloudflare D1.
 
-First, run the development server:
+## Sviluppo locale
 
 ```bash
+npm ci
+cp .dev.vars.example .dev.vars
+npm run cf:typegen
+npm run db:migrate:local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Il sito è disponibile su [http://localhost:3000](http://localhost:3000).
+Completa `.dev.vars` con i valori locali necessari; non committare questo file.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Cloudflare
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Il progetto è già configurato per il database D1 `studio-casale`. Per verificare
+le migrazioni locali e applicarle al database Cloudflare:
 
-## SEO
+```bash
+npm run db:migrate:local
+npm run db:migrate:remote
+```
 
-- `lib/seo.ts` defines the canonical public domain, shared page metadata, Open Graph and Twitter metadata. Keep `SITE_URL` set to the primary production domain, not a Vercel preview URL.
-- The root metadata emits Google's site verification tag with the token configured in `lib/seo.ts`.
-- Public pages declare their canonical URL using the shared metadata helper. The site also publishes `/robots.txt`, `/sitemap.xml` and `/manifest.webmanifest`.
-- The sitemap includes published legal insights from the database, so `DATABASE_URL` must be configured in the production environment.
-- After deployment, verify the domain in Google Search Console and submit `https://avvocatoattardi.com/sitemap.xml`.
+Accedi prima a Wrangler con `npx wrangler login`. Configura i segreti di
+produzione da terminale, senza inserirli nel repository:
 
-## Checks
+```bash
+npx wrangler secret put AUTH_SECRET
+npx wrangler secret put ADMIN_EMAIL
+npx wrangler secret put RESEND_API_KEY
+```
 
-Run `npm test` to execute unit tests and `npm run lint` to check code style.
+Comandi per Cloudflare Workers:
 
-## Contact form
+- Build: `npm run cf:build`
+- Deploy: `npm run deploy`
+- Preview locale della build Cloudflare: `npm run preview`
 
-The `/contatti` form sends messages through Resend. Configure `RESEND_API_KEY`,
-in the deployment environment. The sender and recipient addresses are set in
-`app/(site)/contatti/actions.ts`; Resend requires the sender domain to be
-verified. The API key must remain server-side and must not use a `NEXT_PUBLIC_`
-prefix.
+Il deploy non applica automaticamente le migrazioni D1.
 
-## Learn More
+## SEO e contatti
 
-To learn more about Next.js, take a look at the following resources:
+- `lib/seo.ts` definisce il dominio canonico e i metadati condivisi. Quando
+  scegli il dominio, imposta `SITE_URL` sia durante la build Cloudflare sia
+  nelle variabili del Worker; il fallback `https://example.com` è solo
+  provvisorio e non va usato in produzione.
+- La sitemap include gli approfondimenti pubblicati in D1.
+- Il form contatti usa Resend; `RESEND_API_KEY` deve restare un segreto server-side.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Verifiche
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm test
+npm run lint
+```

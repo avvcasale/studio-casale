@@ -1,64 +1,53 @@
+import { desc } from "drizzle-orm";
 import {
-  date,
   index,
   integer,
-  jsonb,
-  pgEnum,
-  pgTable,
+  sqliteTable,
   text,
-  timestamp,
-  uuid,
-  varchar,
-} from "drizzle-orm/pg-core";
+} from "drizzle-orm/sqlite-core";
 
-export const adminRole = pgEnum("admin_role", ["admin"]);
-
-export const admins = pgTable("admins", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  name: varchar("name", { length: 120 }).notNull(),
-  email: varchar("email", { length: 254 }).notNull().unique(),
+export const admins = sqliteTable("admins", {
+  id: text("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull().unique(),
   passwordHash: text("password_hash").notNull(),
-  role: adminRole("role").notNull().default("admin"),
-  createdAt: timestamp("created_at", { withTimezone: true })
-    .defaultNow()
-    .notNull(),
-  updatedAt: timestamp("updated_at", { withTimezone: true })
-    .defaultNow()
-    .notNull(),
+  role: text("role", { enum: ["admin"] }).notNull().default("admin"),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
 });
 
-export const adminLoginAttempts = pgTable(
+export const adminLoginAttempts = sqliteTable(
   "admin_login_attempts",
   {
-    keyHash: varchar("key_hash", { length: 64 }).primaryKey(),
+    keyHash: text("key_hash").primaryKey(),
     attempts: integer("attempts").notNull().default(0),
-    windowStartedAt: timestamp("window_started_at", { withTimezone: true })
-      .notNull()
-      .defaultNow(),
-    blockedUntil: timestamp("blocked_until", { withTimezone: true }),
-    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    windowStartedAt: integer("window_started_at", {
+      mode: "timestamp_ms",
+    }).notNull(),
+    blockedUntil: integer("blocked_until", { mode: "timestamp_ms" }),
+    expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
   },
   (table) => [index("admin_login_attempts_expires_at_idx").on(table.expiresAt)],
 );
 
-export const sentenze = pgTable("sentenze", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  title: varchar("title", { length: 160 }).notNull(),
-  slug: varchar("slug", { length: 96 }).notNull().unique(),
-  referendum: varchar("referendum", { length: 120 }).notNull(),
-  category: varchar("category", { length: 80 }).notNull(),
-  date: date("date", { mode: "string" }).notNull(),
-  highlight: text("highlight").notNull(),
-  comment: jsonb("comment").notNull(),
-  createdAt: timestamp("created_at", { withTimezone: true })
-    .defaultNow()
-    .notNull(),
-  updatedAt: timestamp("updated_at", { withTimezone: true })
-    .defaultNow()
-    .notNull(),
-}, (table) => [
-  index("sentenze_date_created_at_idx").on(
-    table.date.desc(),
-    table.createdAt.desc(),
-  ),
-]);
+export const sentenze = sqliteTable(
+  "sentenze",
+  {
+    id: text("id").primaryKey(),
+    title: text("title").notNull(),
+    slug: text("slug").notNull().unique(),
+    referendum: text("referendum").notNull(),
+    category: text("category").notNull(),
+    date: text("date").notNull(),
+    highlight: text("highlight").notNull(),
+    comment: text("comment", { mode: "json" }).$type<unknown>().notNull(),
+    createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+    updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
+  },
+  (table) => [
+    index("sentenze_date_created_at_idx").on(
+      desc(table.date),
+      desc(table.createdAt),
+    ),
+  ],
+);

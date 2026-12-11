@@ -7,9 +7,12 @@ export const ADMIN_LOGIN_LOCK_MS = 15 * 60 * 1000;
 export const ADMIN_LOGIN_RECORD_TTL_MS = 24 * 60 * 60 * 1000;
 
 export function getClientIp(headers: Headers): string {
-  const forwarded =
-    headers.get("x-vercel-forwarded-for") ?? headers.get("x-forwarded-for");
+  const cloudflareClientIp = headers.get("cf-connecting-ip")?.trim();
+  if (cloudflareClientIp && isIP(cloudflareClientIp) !== 0) {
+    return cloudflareClientIp;
+  }
 
+  const forwarded = headers.get("x-forwarded-for");
   if (!forwarded) return "unknown";
 
   const candidates = forwarded.split(",").map((value) => value.trim());

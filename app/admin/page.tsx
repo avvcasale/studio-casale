@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { auth, signOut } from "@/auth";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { sentenze } from "@/db/schema";
 import { count, desc } from "drizzle-orm";
 import { redirect } from "next/navigation";
@@ -21,6 +21,7 @@ export default async function AdminPage({ searchParams }: AdminPageProps) {
   }
 
   const page = parsePageNumber((await searchParams).page);
+  const db = getDb();
   const [countResult, entries] = await Promise.all([
     db.select({ total: count() }).from(sentenze),
     db

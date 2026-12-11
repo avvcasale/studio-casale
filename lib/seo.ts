@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://studio-casale.vercel.app";
+const configuredSiteUrl = process.env.SITE_URL?.trim();
+export const SITE_URL = configuredSiteUrl
+  ? new URL(configuredSiteUrl).origin
+  : "https://example.com";
 export const DEFAULT_TITLE = "Studio Legale a Salerno";
 export const SITE_NAME = "Studio Legale Casale";
 export const SITE_SHORT_TITLE = "Studio Legale Casale";

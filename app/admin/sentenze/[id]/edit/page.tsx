@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { sentenze } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { updateSentenza } from "@/app/admin/actions";
@@ -19,6 +19,7 @@ export default async function EditSentenzaPage({ params }: Props) {
     notFound();
   }
 
+  const db = getDb();
   const [sentenza] = await db.select().from(sentenze).where(eq(sentenze.id, id)).limit(1);
   if (!sentenza) notFound();
 

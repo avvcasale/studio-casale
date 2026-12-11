@@ -1,7 +1,7 @@
 
 import { compare } from "bcryptjs";
 import { eq } from "drizzle-orm";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { admins } from "@/db/schema";
 
 if (typeof window !== "undefined") {
@@ -9,6 +9,7 @@ if (typeof window !== "undefined") {
 }
 
 export async function authenticateAdmin(email: string, password: string) {
+  const db = getDb();
   const normalizedEmail = email.trim().toLowerCase();
   const configuredAdminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
 

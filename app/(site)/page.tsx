@@ -9,6 +9,8 @@ import HomeApprofondimentiSection from "../components/HomeApprofondimentiSection
 
 const homeTitle = "Studio Legale a Salerno | Studio legale Casale";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   ...createPageMetadata({
     title: homeTitle,

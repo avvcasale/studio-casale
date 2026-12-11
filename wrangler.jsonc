@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "studio-casale",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-11",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "studio-casale"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "studio-casale",
+      "database_id": "4aea64e6-9d96-43b8-9976-935df3097ac9",
+      "migrations_dir": "db/migrations"
+    }
+  ],
+  "vars": {
+    "AUTH_TRUST_HOST": "true"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

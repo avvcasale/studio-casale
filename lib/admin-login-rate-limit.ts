@@ -1,7 +1,7 @@
 import "server-only";
 
 import { eq, lt, sql } from "drizzle-orm";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { adminLoginAttempts } from "@/db/schema";
 import {
   ADMIN_LOGIN_LOCK_MS,
@@ -12,6 +12,7 @@ import {
 } from "@/lib/admin-login-policy";
 
 export async function reserveAdminLoginAttempt(keyHash: string) {
+  const db = getDb();
   const now = new Date();
   const windowCutoff = new Date(now.getTime() - ADMIN_LOGIN_WINDOW_MS);
   const lockUntil = new Date(now.getTime() + ADMIN_LOGIN_LOCK_MS);
@@ -78,6 +79,7 @@ export async function reserveAdminLoginAttempt(keyHash: string) {
 }
 
 export async function clearAdminLoginAttempts(keyHash: string) {
+  const db = getDb();
   await db
     .delete(adminLoginAttempts)
     .where(eq(adminLoginAttempts.keyHash, keyHash));

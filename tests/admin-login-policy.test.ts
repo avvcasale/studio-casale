@@ -15,9 +15,9 @@ test("applies the documented attempt and time windows", () => {
   assert.equal(ADMIN_LOGIN_LOCK_MS, 15 * 60 * 1000);
 });
 
-test("uses Vercel's forwarded client IP when available", () => {
+test("prefers Cloudflare's verified client IP", () => {
   const headers = new Headers({
-    "x-vercel-forwarded-for": "203.0.113.8",
+    "cf-connecting-ip": "203.0.113.8",
     "x-forwarded-for": "198.51.100.4",
   });
 
@@ -32,6 +32,15 @@ test("validates forwarded IP addresses and falls back safely", () => {
   assert.equal(
     getClientIp(new Headers({ "x-forwarded-for": "not-an-ip" })),
     "unknown",
+  );
+  assert.equal(
+    getClientIp(
+      new Headers({
+        "cf-connecting-ip": "not-an-ip",
+        "x-forwarded-for": "198.51.100.7",
+      }),
+    ),
+    "198.51.100.7",
   );
   assert.equal(getClientIp(new Headers()), "unknown");
 });

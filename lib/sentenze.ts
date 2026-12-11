@@ -1,11 +1,12 @@
 import "server-only";
 
 import { cache } from "react";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { sentenze } from "@/db/schema";
 import { count, desc, eq } from "drizzle-orm";
 
 export async function getSentenzePubbliche() {
+  const db = getDb();
   return db
     .select({
       id: sentenze.id,
@@ -22,6 +23,7 @@ export async function getSentenzePubbliche() {
 }
 
 export async function getSentenzePubblichePage(page: number, pageSize: number) {
+  const db = getDb();
   const [countResult, entries] = await Promise.all([
     db.select({ total: count() }).from(sentenze),
     db
@@ -46,6 +48,7 @@ export async function getSentenzePubblichePage(page: number, pageSize: number) {
 }
 
 export const getSentenzaPubblicaBySlug = cache(async (slug: string) => {
+  const db = getDb();
   const [sentenza] = await db
     .select()
     .from(sentenze)

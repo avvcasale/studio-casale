@@ -1,44 +1,61 @@
-# Drizzle, Neon e pannello admin
+# Database D1 e pannello admin
 
-## Variabili d'ambiente
+## Configurazione
 
-Crea `.env.local` (non committarlo) a partire da `.env.example` e valorizza:
+Copia `.dev.vars.example` in `.dev.vars` per lo sviluppo locale e valorizza:
 
-- `DATABASE_URL`: connection string Neon, preferibilmente pooled per l'applicazione.
-- `AUTH_SECRET`: segreto casuale per firmare la sessione JWT. Genera con `openssl rand -base64 32`.
-- `ADMIN_EMAIL`: email dell'unico amministratore autorizzato all'accesso.
-- `ADMIN_NAME` e `ADMIN_PASSWORD`: usate solo per il seed iniziale; password minima 12 caratteri.
+- `AUTH_SECRET`: segreto casuale per la sessione JWT (almeno 32 caratteri).
+- `AUTH_TRUST_HOST=true`: necessario dietro il proxy Cloudflare.
+- `SITE_URL`: URL canonico; imposta il dominio di produzione nella build e tra
+  le variabili del Worker prima della pubblicazione.
+- `ADMIN_EMAIL`: email autorizzata al login.
+- `ADMIN_NAME` e `ADMIN_PASSWORD`: usati solo per creare l'admin; password
+  minima di 12 caratteri.
+- `RESEND_API_KEY`: chiave server-side per il form contatti.
 
-## Database
+Non aggiungere segreti al file `wrangler.jsonc` o al repository. In produzione,
+configura `AUTH_SECRET`, `ADMIN_EMAIL` e `RESEND_API_KEY` con `wrangler secret`.
 
-Dopo aver impostato `DATABASE_URL`:
+## Migrazioni
+
+Il binding D1 `DB` è configurato in `wrangler.jsonc`. Applica le migrazioni
+locali prima di avviare l'app:
 
 ```bash
-npm run db:generate
-npm run db:migrate
+npm run db:migrate:local
+npm run dev
 ```
 
-`npm run db:push` è disponibile per prototipazione locale; per ambienti condivisi è preferibile generare e versionare migrazioni.
+Per il database Cloudflare:
 
-Prima di distribuire il rate limit del login o modifiche allo schema, applica le migrazioni al database usato in produzione (`DATABASE_URL` Production) con `npm run db:migrate`. Le migrazioni non vengono eseguite automaticamente dal build Vercel.
+```bash
+npx wrangler login
+npm run db:migrate:remote
+```
 
-Il login blocca temporaneamente gli ulteriori tentativi provenienti dallo stesso IP dopo 10 accessi in 15 minuti. Per applicare il limite in modo condiviso fra istanze serverless, il deploy richiede la tabella `admin_login_attempts` creata dalla migrazione versionata. Gli indirizzi IP sono memorizzati solo come digest HMAC, non in chiaro.
+Le migrazioni versionate in `db/migrations` vengono applicate esplicitamente;
+non vengono eseguite dal build o dal deploy.
 
 ## Primo amministratore
 
-La tabella `admins` non abilita registrazioni pubbliche. Inserisci `ADMIN_NAME`, `ADMIN_EMAIL` e `ADMIN_PASSWORD` in `.env.local` (la password deve avere almeno 12 caratteri), poi crea l'account una sola volta:
+Inserisci `ADMIN_NAME`, `ADMIN_EMAIL` e `ADMIN_PASSWORD` nel file `.dev.vars` o
+`.env.local`, quindi esegui una sola volta il comando corrispondente:
 
 ```bash
-npm run db:seed-admin
+npm run db:seed-admin:local
+npm run db:seed-admin:remote
 ```
 
-Lo script salva nel database soltanto un hash bcrypt e si rifiuta di duplicare un'email già esistente. Rimuovi `ADMIN_PASSWORD` da `.env.local` dopo il seed; mantieni `ADMIN_EMAIL` e `AUTH_SECRET` per il funzionamento dell'app.
+Il seed salva solo un hash bcrypt. In produzione, esegui il seed remoto da una
+macchina fidata dopo aver configurato Wrangler. Rimuovi `ADMIN_PASSWORD` dopo
+aver creato l'account.
 
 ## Pannello
 
 - Login: `/admin/login`
-- CRUD delle sentenze: `/admin`
-- La sessione Auth.js usa JWT.
-- `proxy.ts` fa il controllo rapido del JWT; pagina e Server Actions ripetono il controllo admin lato server.
-- L'elenco admin è paginato a 20 sentenze per pagina.
-- Il campo `comment` viene salvato come JSONB e nel form viene editato come JSON valido (compatibile con la rappresentazione JSON di Portable Text).
+- Gestione sentenze: `/admin`
+- Auth.js usa sessioni JWT.
+- `proxy.ts` controlla il JWT; pagina e Server Actions verificano nuovamente il
+  ruolo admin lato server.
+- I tentativi di login sono limitati per IP; viene memorizzato solo un digest
+  HMAC dell'indirizzo.

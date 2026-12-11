@@ -5,17 +5,19 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build --webpack",
-    "start": "next start",
+    "cf:build": "opennextjs-cloudflare build",
+    "preview": "npm run cf:build && opennextjs-cloudflare preview",
+    "deploy": "npm run cf:build && opennextjs-cloudflare deploy",
     "lint": "eslint",
     "test": "tsx --test tests/*.test.ts",
-    "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate",
-    "db:push": "drizzle-kit push",
-    "db:studio": "drizzle-kit studio",
-    "db:seed-admin": "tsx scripts/create-admin.ts"
+    "cf:typegen": "wrangler types",
+    "db:migrate:local": "wrangler d1 migrations apply studio-casale --local",
+    "db:migrate:remote": "wrangler d1 migrations apply studio-casale --remote",
+    "db:seed-admin:local": "tsx scripts/create-admin.ts --local",
+    "db:seed-admin:remote": "tsx scripts/create-admin.ts --remote"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^1.1.0",
+    "@opennextjs/cloudflare": "^1.21.0",
     "@portabletext/react": "^8.0.1",
     "bcryptjs": "^3.0.3",
     "drizzle-orm": "^0.45.3",
@@ -35,11 +37,11 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "dotenv": "^16.4.7",
-    "drizzle-kit": "^0.31.11",
     "eslint": "^9",
     "eslint-config-next": "16.4.0",
     "tailwindcss": "^4",
     "tsx": "^4.20.6",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.173.1"
   }
 }

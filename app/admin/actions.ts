@@ -1,7 +1,7 @@
 "use server";
 
 import { auth } from "@/auth";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { sentenze } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
@@ -105,13 +105,20 @@ export async function createSentenza(
   const parsed = parseSentenza(formData);
   if (parsed.error || !parsed.data) return { error: parsed.error ?? "Dati non validi.", values: parsed.values };
 
+  const db = getDb();
+  const now = new Date();
   try {
-    await db.insert(sentenze).values(parsed.data);
+    await db.insert(sentenze).values({
+      ...parsed.data,
+      id: crypto.randomUUID(),
+      createdAt: now,
+      updatedAt: now,
+    });
   } catch (error) {
     if (isUniqueViolation(error)) {
       return { error: "Questo slug è già utilizzato. Scegline uno diverso.", values: parsed.values };
     }
-    return { error: "Non è stato possibile salvare la sentenza. Riprova." , values: parsed.values };
+    throw error;
   }
 
   revalidatePath("/admin");
@@ -128,6 +135,7 @@ export async function updateSentenza(
   const parsed = parseSentenza(formData);
   if (parsed.error || !parsed.data) return { error: parsed.error ?? "Dati non validi.", values: parsed.values };
 
+  const db = getDb();
   try {
     const [updated] = await db
       .update(sentenze)
@@ -140,7 +148,7 @@ export async function updateSentenza(
     if (isUniqueViolation(error)) {
       return { error: "Questo slug è già utilizzato. Scegline uno diverso.", values: parsed.values };
     }
-    return { error: "Non è stato possibile aggiornare la sentenza. Riprova.", values: parsed.values };
+    throw error;
   }
 
   revalidatePath("/admin");
@@ -151,16 +159,13 @@ export async function updateSentenza(
 
 export async function deleteSentenza(id: string) {
   if (!(await requireAdmin())) return;
+  const db = getDb();
   await db.delete(sentenze).where(eq(sentenze.id, id));
   revalidatePath("/admin");
   revalidatePath("/approfondimenti");
 }
 
 function isUniqueViolation(error: unknown) {
-  return (
-    error !== null &&
-    typeof error === "object" &&
-    "code" in error &&
-    error.code === "23505"
-  );
+  return error instanceof Error &&
+    /UNIQUE constraint failed:\s*sentenze\.slug/i.test(error.message);
 }
