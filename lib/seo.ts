@@ -71,9 +71,6 @@ export const rootMetadata: Metadata = {
     title: "Studio Legale Casale",
     statusBarStyle: "default",
   },
-  icons: {
-    icon: [{ url: "/favicon.ico" }],
-  },
   twitter: {
     card: "summary_large_image",
     title: DEFAULT_TITLE,

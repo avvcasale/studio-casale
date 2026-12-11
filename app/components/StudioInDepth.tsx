@@ -1,5 +1,4 @@
 import Image from "next/image";
-import ArrowLink from "./ArrowLink";
 
 export const StudioInDepth = () => {
   return (
