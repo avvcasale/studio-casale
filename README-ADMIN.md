@@ -6,8 +6,9 @@ Copia `.dev.vars.example` in `.dev.vars` per lo sviluppo locale e valorizza:
 
 - `AUTH_SECRET`: segreto casuale per la sessione JWT (almeno 32 caratteri).
 - `AUTH_TRUST_HOST=true`: necessario dietro il proxy Cloudflare.
-- `SITE_URL`: URL canonico; imposta il dominio di produzione nella build e tra
-  le variabili del Worker prima della pubblicazione.
+- `SITE_URL`: URL canonico; ora è configurato sul Worker `workers.dev`. Quando
+  colleghi un dominio personalizzato, aggiorna la variabile nel Worker e nella
+  build.
 - `ADMIN_EMAIL`: email autorizzata al login.
 - `ADMIN_NAME` e `ADMIN_PASSWORD`: usati solo per creare l'admin; password
   minima di 12 caratteri.
