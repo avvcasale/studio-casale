@@ -25,3 +25,18 @@ body {
   color: var(--foreground);
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
+
+@keyframes site-menu-link-enter {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-menu-link-enter {
+    animation: site-menu-link-enter 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}

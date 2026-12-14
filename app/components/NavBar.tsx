@@ -31,9 +31,11 @@ const NavBar = () => {
           {!openMenu && (
             <button
               type="button"
+              id="site-menu-trigger"
               onClick={() => setOpenMenu(true)}
               aria-label="Apri menu"
               aria-expanded={openMenu}
+              aria-controls="site-navigation"
               className="cursor-pointer rounded-full border border-white/10 bg-white/5 p-2.5 hover:bg-white/10 focus:outline-none"
             >
               <MenuSvg openNavigation={false} />

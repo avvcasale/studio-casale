@@ -1,10 +1,10 @@
 "use client";
-import React, { useEffect, useState, useSyncExternalStore } from "react";
+
+import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import { usePathname } from "next/navigation";
-import { nav } from "@/lib/data";
+import { Mail, Phone } from "lucide-react";
 import Link from "next/link";
-import MenuSvg from "./MenuSvg";
+import { nav } from "@/lib/data";
 
 const emptySubscribe = () => () => {};
 
@@ -13,202 +13,149 @@ type MenuProps = {
   onClose: () => void;
 };
 
-const Menu: React.FC<MenuProps> = ({ open, onClose }) => {
-  const pathname = usePathname();
-  const [navigatingHref, setNavigatingHref] = useState<string | null>(null);
-  const [prevOpen, setPrevOpen] = useState(open);
-  const [prevPathname, setPrevPathname] = useState(pathname);
-
-  if (prevOpen !== open || prevPathname !== pathname) {
-    setPrevOpen(open);
-    setPrevPathname(pathname);
-    if (!open || prevPathname !== pathname) {
-      setNavigatingHref(null);
-    }
-  }
-
+export default function Menu({ open, onClose }: MenuProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(false);
   const isClient = useSyncExternalStore(
     emptySubscribe,
     () => true,
     () => false,
   );
 
-  useEffect(() => {
-    if (!open) return;
+  useLayoutEffect(() => {
+    if (!open) {
+      if (wasOpen.current) document.getElementById("site-menu-trigger")?.focus();
+      wasOpen.current = false;
+      return;
+    }
 
-    const prevBodyOverflow = document.body.style.overflow;
-    const prevHtmlOverflow = document.documentElement.style.overflow;
-
+    wasOpen.current = true;
+    const bodyOverflow = document.body.style.overflow;
+    const htmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
+    dialogRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
         onClose();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+      const focusable = Array.from(
+        dialogRef.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? [],
+      );
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) return;
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
 
-    window.addEventListener("keydown", handleKeyDown);
-
+    document.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = prevBodyOverflow;
-      document.documentElement.style.overflow = prevHtmlOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = bodyOverflow;
+      document.documentElement.style.overflow = htmlOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, [open, onClose]);
 
-  if (!isClient || !open) return null;
+  if (!isClient) return null;
 
   return createPortal(
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Menu di navigazione"
-      className="fixed inset-0 z-[1000] block sm:grid sm:place-items-center sm:p-8 lg:p-12"
-    >
-      {/* Backdrop su desktop (cliccabile per chiudere) */}
-      <div
+    <>
+      <button
+        type="button"
+        aria-label="Chiudi il menu cliccando sullo sfondo"
+        aria-hidden={!open}
+        tabIndex={-1}
+        inert={!open}
         onClick={onClose}
-        aria-hidden="true"
-        className="fixed inset-0 z-0 hidden bg-[#121010]/65 transition-opacity duration-200 ease-out motion-reduce:transition-none sm:block"
+        className={`fixed inset-y-0 left-0 z-[1000] hidden w-1/2 cursor-default bg-[#121010]/40 transition-opacity duration-700 motion-reduce:transition-none md:block ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
       />
-
-      <div className="relative z-10 flex h-dvh w-full flex-col bg-white text-[#121010] transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none sm:h-auto sm:max-h-[88vh] sm:min-h-[560px] sm:w-full sm:max-w-6xl sm:overflow-hidden sm:rounded-3xl sm:border sm:border-[#121010]/15 sm:bg-white sm:shadow-[0_35px_90px_-20px_rgba(18,16,16,0.5)] lg:min-h-[620px]">
-        {/* Grana carta cotone */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-0 opacity-[0.055]"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperNoise)'/%3E%3C/svg%3E")`,
-          }}
-        />
-
-        {/* Contenitore interno */}
-        <div className="relative z-10 flex h-full w-full flex-1 flex-col justify-between overflow-y-auto sm:grid sm:grid-cols-[minmax(0,1fr)_320px] lg:grid-cols-[minmax(0,1fr)_360px]">
-          {/* Colonna sinistra (Link di navigazione) */}
-          <div className="flex flex-1 flex-col justify-between px-6 pt-6 pb-6 sm:px-12 sm:py-12 lg:px-14 lg:py-14">
-            <div className="flex items-center justify-between border-b border-[#121010]/15 pb-4 sm:pb-5">
-              <div className="flex items-center gap-2.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#A62436]" />
-                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.26em] text-[#121010]/70 sm:text-[11px]">
-                  Menu
-                </p>
-              </div>
-
-              <div className="flex items-center gap-3 sm:gap-4">
-                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#121010] sm:text-[11px]">
-                  Salerno
-                </span>
-
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label="Chiudi menu"
-                  className="inline-flex cursor-pointer items-center justify-center rounded-full border border-[#121010]/15 bg-[#121010]/5 p-2 text-[#121010] hover:border-[#A62436] hover:bg-[#A62436]/10 hover:text-[#A62436] focus:outline-none"
-                >
-                  <MenuSvg openNavigation={true} />
-                </button>
-              </div>
-            </div>
-
-            <nav
-              aria-label="Navigazione principale"
-              className="my-auto grid grid-cols-1 py-4 sm:grid-cols-2 sm:gap-x-12 sm:py-8"
+      <div
+        ref={dialogRef}
+        id="site-navigation"
+        role="dialog"
+        aria-modal={open || undefined}
+        aria-hidden={!open}
+        aria-label="Menu di navigazione"
+        inert={!open}
+        className={`fixed inset-y-0 right-0 z-[1001] h-dvh w-full overflow-y-auto bg-[#A62436]/95 text-[#F7F4EE] backdrop-blur-sm transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:transition-none md:w-1/2 ${
+          open ? "translate-x-0" : "pointer-events-none translate-x-full"
+        }`}
+      >
+        <div className="relative flex min-h-dvh flex-col pb-5">
+          <div className="sticky top-0 z-10 flex h-[4.8rem] shrink-0 items-center px-6 sm:px-10 md:px-12">
+            <Link
+              href="/"
+              onNavigate={onClose}
+              className="max-w-[calc(100%-5rem)] font-serif text-[11px] uppercase tracking-[0.16em] sm:text-sm md:text-base"
             >
-              {nav.map((item, index) => {
-                const isSelected = navigatingHref === item.href;
-                const isDimmed = navigatingHref !== null && !isSelected;
-
-                return (
-                  <div
-                    key={item.id}
-                    className="group border-b border-[#121010]/10 hover:border-[#A62436]"
-                  >
-                    <Link
-                      href={item.href}
-                      onClick={() => {
-                        if (item.href === pathname) {
-                          onClose();
-                        } else {
-                          setNavigatingHref(item.href);
-                        }
-                      }}
-                      className={`flex min-h-[64px] items-center justify-between gap-4 py-2 text-[#121010] transition-opacity hover:text-[#A62436] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A62436] sm:min-h-[82px] lg:min-h-[88px] ${
-                        isDimmed ? "opacity-40" : "opacity-100"
-                      }`}
-                    >
-                      <div className="flex items-baseline gap-4">
-                        <span className="font-mono text-[10px] tracking-wider text-[#A62436]/75 group-hover:text-[#A62436] sm:text-[11px]">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        <span className="font-serif text-[1.35rem] font-light leading-tight tracking-tight sm:text-[1.65rem] lg:text-[1.8rem]">
-                          {item.title}
-                        </span>
-                      </div>
-
-                      <span
-                        aria-hidden="true"
-                        className="font-mono text-xs text-[#121010]/30 group-hover:text-[#A62436] sm:text-sm"
-                      >
-                        {isSelected ? "..." : "→"}
-                      </span>
-                    </Link>
-                  </div>
-                );
-              })}
-            </nav>
-
-            <div className="hidden items-center justify-between pt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#121010] sm:flex">
-              <span>Diritto Penale e Processuale</span>
-              <span>Ricevimento su appuntamento</span>
-            </div>
+              Avv. Alessandra Casale
+            </Link>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Chiudi menu"
+              className="absolute right-[max(1.5rem,calc((100vw-80rem)/2))] cursor-pointer rounded-full border border-white/10 bg-white/5 p-2.5 hover:bg-white/10 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#F7F4EE]"
+            >
+              <span className="relative flex h-6 w-6 items-center justify-center" aria-hidden="true">
+                <span className="absolute h-px w-5 rotate-45 bg-[#F7F4EE]" />
+                <span className="absolute h-px w-5 -rotate-45 bg-[#F7F4EE]" />
+              </span>
+            </button>
           </div>
 
-          {/* Quinta bordeaux piena */}
-          <aside className="relative flex flex-row items-center justify-between gap-4 bg-[#A62436] px-6 py-7 text-[#F7F4EE] sm:h-full sm:flex-col sm:items-start sm:justify-between sm:border-l sm:border-[#121010]/10 sm:px-10 sm:py-12 lg:px-12 lg:py-14">
-            <div className="min-w-0">
-              <div className="flex items-center gap-3">
-                <span
-                  aria-hidden="true"
-                  className="h-px w-6 bg-[#F7F4EE]/45 sm:w-8"
-                />
-                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.28em] text-[#F7F4EE] sm:text-[11px]">
-                  Studio Legale
-                </p>
+          <nav aria-label="Navigazione principale" className="my-auto flex flex-col gap-3 px-6 py-12 sm:px-10 md:gap-4 md:px-12">
+            {nav.map((item, index) => (
+              <div key={item.id} className="overflow-hidden">
+                <Link
+                  href={item.href}
+                  onNavigate={onClose}
+                  className={`block w-fit font-serif text-[clamp(1.7rem,5.2vh,2.7rem)] leading-[1.05] tracking-[-0.035em] transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#F7F4EE] md:text-[clamp(2rem,3.3vw,3.4rem)] ${open ? "site-menu-link-enter" : ""}`}
+                  style={{ animationDelay: `${0.18 + index * 0.08}s` }}
+                >
+                  {item.title}
+                </Link>
               </div>
+            ))}
+          </nav>
 
-              <h2 className="mt-2 font-serif text-3xl font-light tracking-[-0.01em] text-[#F7F4EE] sm:mt-3.5 sm:text-4xl lg:text-5xl">
-                Casale
-              </h2>
-
-              <div
-                aria-hidden="true"
-                className="mt-3 h-px w-12 bg-gradient-to-r from-[#F7F4EE]/50 to-transparent sm:mt-4 sm:w-16"
-              />
-            </div>
-
-            <div className="flex shrink-0 flex-col items-end gap-3 sm:w-full sm:items-start">
+          <div className="mx-6 grid grid-cols-2 items-end gap-5 border-t border-[#F7F4EE]/20 pt-4 font-mono text-[9px] uppercase tracking-[0.14em] sm:mx-10 sm:text-[10px] md:mx-12">
+            <div className="flex items-center gap-3">
               <a
                 href="tel:+393492574658"
-                onClick={onClose}
-                className="group inline-flex items-center gap-3 rounded-full border border-neutral-200 bg-white py-2 pl-4 pr-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#A62436] shadow-sm hover:border-[#A62436]/40 hover:bg-[#FAF8F7] hover:shadow-md sm:w-full sm:justify-between sm:py-2.5 sm:pl-6 sm:pr-2.5 sm:text-xs"
+                className="inline-flex items-center gap-2 rounded-2xl border border-white bg-white px-3 py-1.5 text-[#A62436] transition-colors hover:bg-transparent hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                <span>Contatta lo studio</span>
-
-                <span
-                  aria-hidden="true"
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#A62436] text-white sm:h-8 sm:w-8"
-                >
-                  →
-                </span>
+                <Phone className="h-3 w-3" aria-hidden="true" />
+                Chiamaci
+              </a>
+              <a
+                href="mailto:info@studiolegalecasale.it"
+                aria-label="Invia una email allo studio"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-2xl border border-white bg-white text-[#A62436] transition-colors hover:bg-transparent hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <Mail className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
-          </aside>
+            <div className="text-right leading-relaxed text-[#F7F4EE]/80">
+              <p>Salerno</p>
+              <p>Su appuntamento</p>
+            </div>
+          </div>
         </div>
       </div>
-    </div>,
+    </>,
     document.body,
   );
-};
-
-export default Menu;
+}
