@@ -40,7 +40,7 @@ export default async function ApprofondimentiPage({
     <main className="min-h-screen overflow-x-hidden bg-white text-neutral-950">
       <SimplePageHeader title="Approfondimenti" />
 
-      <section className="mx-auto max-w-6xl px-6 py-16 md:px-0">
+      <section className="mx-auto max-w-7xl px-6 py-16 md:px-16">
         {/* Intro Section */}
         <div className="mb-12 max-w-5xl">
           <div className="mb-3">

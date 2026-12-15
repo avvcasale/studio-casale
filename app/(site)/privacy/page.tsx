@@ -10,12 +10,12 @@ export const metadata = createPageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <main className="bg-[#fcfcfc] min-h-screen pt-24 md:pt-36 pb-16 md:pb-24 px-6">
+    <main className="bg-[#fcfcfc] min-h-screen pt-24 md:pt-36 pb-16 md:pb-24 px-6 md:px-16">
       <div className="max-w-3xl mx-auto">
         {/* Intestazione della pagina */}
         <div className="mb-12 md:mb-16 border-b border-neutral-400 pb-8">
           <span className="text-black tracking-[0.2em] uppercase text-[10px] font-bold block mb-3">
-            Note Legali
+            Privacy
           </span>
           <h1 className="text-3xl md:text-5xl font-serif font-light text-[#1a1a1a] tracking-tight">
             Informativa sulla Privacy

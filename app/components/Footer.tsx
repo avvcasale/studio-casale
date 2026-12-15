@@ -131,7 +131,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Barra inferiore note legali e copyright */}
+        {/* Barra inferiore privacy e copyright */}
         <div className="flex flex-col items-start justify-between gap-4 pt-6 font-mono text-[11px] text-[#F7F4EE] sm:flex-row sm:items-center">
           <p>
             © {annoCorrente} Studio Legale Casale — Avv. Alessandra Casale.
@@ -145,13 +145,6 @@ export default function Footer() {
               className="transition-colors hover:text-white"
             >
               Privacy Policy
-            </Link>
-            <Link
-              href="/note-legali"
-              prefetch={false}
-              className="transition-colors hover:text-white"
-            >
-              Note Legali
             </Link>
           </div>
         </div>

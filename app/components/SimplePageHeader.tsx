@@ -20,7 +20,7 @@ export default function SimplePageHeader({ title }: Props) {
         className="pointer-events-none absolute -top-24 left-1/2 z-0 h-[280px] w-[680px] -translate-x-1/2 rounded-full bg-[#A62436]/18 blur-[120px]"
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-6 md:px-0">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-16">
         <div className="inline-block">
           <h1 className="font-serif text-4xl font-light leading-[1.06] tracking-tight text-[#F7F4EE] sm:text-5xl md:text-6xl">
             {title}

@@ -14,7 +14,7 @@ function page() {
   return (
     <main className="bg-white min-h-screen">
       <SimplePageHeader title="Aree di Attività" />
-      <section className="mx-auto max-w-6xl px-6 py-16 md:px-0">
+      <section className="mx-auto max-w-7xl px-6 py-16 md:px-16">
         <div className="mb-3 max-w-5xl">
           <div className="flex items-center gap-4">
             <SmallTitleSection smallTitleSection="Area Principale" />

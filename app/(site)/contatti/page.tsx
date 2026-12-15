@@ -13,7 +13,7 @@ function page() {
   return (
     <main className="min-h-screen bg-[#fcfcfc] text-neutral-950">
       <SimplePageHeader title="Contatti" />
-      <section className="mx-auto max-w-6xl px-6 py-16 md:px-0">
+      <section className="mx-auto max-w-7xl px-6 py-16 md:px-16">
         <div className="mb-3 max-w-5xl">
           <div className="flex items-center gap-4">
             <SmallTitleSection smallTitleSection="Recapiti e Ricevimento" />

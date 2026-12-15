@@ -40,7 +40,7 @@ export default async function SentenzaPage({ params }: Props) {
     <main className="min-h-screen bg-white text-[#121010]">
       <SimplePageHeader title="Approfondimenti" />
 
-      <div className="mx-auto max-w-6xl px-6 py-16 md:px-0">
+      <div className="mx-auto max-w-7xl px-6 py-16 md:px-16">
         {/* Main Grid: Content + Sidebar */}
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Article Main Body (8 Cols) */}
