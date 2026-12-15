@@ -37,7 +37,7 @@ export default function Home() {
     <>
       <Hero />
       <PhilosophyAndServices />
-      <HomeApprofondimentiSection />
+      {/* <HomeApprofondimentiSection /> */}
       <AreeDiAttivitaHome />
       <TutelaDirittiDonneHome />
     </>
