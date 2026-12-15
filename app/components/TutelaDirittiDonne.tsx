@@ -175,12 +175,12 @@ export default function TutelaDirittiDonne() {
                 </ul>
               </div>
 
-              <span
+              {/*   <span
                 aria-hidden="true"
                 className="pointer-events-none select-none font-serif text-6xl font-light leading-none text-[#A62436]/15 sm:text-7xl md:text-8xl absolute right-4 bottom-1 z-0"
               >
                 {categoria.numero}
-              </span>
+              </span> */}
             </div>
           ))}
         </div>

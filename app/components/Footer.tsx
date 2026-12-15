@@ -24,14 +24,14 @@ const contactDetails: ContactDetail[] = [
   {
     label: "Sede",
     value: "Salerno — Ricevimento su appuntamento",
-    labelClassName: "text-[#F7F4EE]",
+    labelClassName: "text-[#F7F4EE] font-semibold",
     kind: "text",
   },
   {
     label: "Telefono",
     value: "+39 349 257 4658",
     href: "tel:+393492574658",
-    labelClassName: "text-[#F7F4EE]",
+    labelClassName: "text-[#F7F4EE] font-semibold",
     linkClassName: "font-medium text-white transition-opacity hover:opacity-85",
     kind: "link",
   },
@@ -39,9 +39,15 @@ const contactDetails: ContactDetail[] = [
     label: "Posta Elettronica",
     value: "info@studiolegalecasale.it",
     href: "mailto:info@studiolegalecasale.it",
-    labelClassName: "text-[#F7F4EE]/70",
+    labelClassName: "text-[#F7F4EE] font-semibold",
     linkClassName: "text-[#F7F4EE] transition-colors hover:text-white",
     kind: "link",
+  },
+  {
+    label: "P. IVA",
+    value: "[numero]",
+    labelClassName: "text-[#F7F4EE] font-semibold",
+    kind: "text",
   },
 ];
 
@@ -51,23 +57,13 @@ export default function Footer() {
   return (
     <footer className="relative z-20 border-t border-white/10 bg-[#A62436] px-6 pt-16 pb-10 text-[#F7F4EE] md:px-16 md:pt-20 md:pb-12">
       <div className="mx-auto max-w-7xl">
-        <div className="grid grid-cols-1 gap-10 border-b border-white/15 pb-12 md:grid-cols-12 md:gap-8 md:pb-14">
+        <div className="grid grid-cols-1 gap-10 border-b border-white/75 pb-12 md:grid-cols-12 md:gap-8 md:pb-14">
           {/* Colonna 1: Identità dello studio */}
           <div className="space-y-4 md:col-span-5">
-            <div className="flex items-center gap-3">
-              <span aria-hidden="true" className="h-px w-7 bg-[#F7F4EE]/50" />
-              <span className="font-mono text-[10px] font-medium uppercase tracking-[0.26em] text-[#F7F4EE]">
-                Studio Legale
-              </span>
-            </div>
-
             <div>
               <h2 className="font-serif text-3xl font-light tracking-tight text-[#F7F4EE] sm:text-4xl">
-                Casale
-              </h2>
-              <p className="mt-1 font-serif italic text-base text-[#F7F4EE]">
                 Avv. Alessandra Casale
-              </p>
+              </h2>
             </div>
 
             <p className="max-w-sm text-sm font-normal leading-relaxed text-[#F7F4EE]">

@@ -152,14 +152,6 @@ const AreeDiAttivita = () => {
                   ))}
                 </ul>
               </div>
-
-              {/* Numero molto grande in basso */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none select-none font-serif text-7xl font-light leading-none text-[#A62436]/15 md:text-8xl absolute right-4 bottom-1 z-0"
-              >
-                {fase.numero}
-              </span>
             </div>
           ))}
         </div>
