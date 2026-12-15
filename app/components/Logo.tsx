@@ -11,7 +11,7 @@ const Logo: React.FC<LogoProps> = ({ className = "", height = "40" }) => {
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 540 80"
-        className="w-auto"
+        className="w-auto max-w-full"
         style={{ height }}
         aria-label="Studio Legale Casale"
       >

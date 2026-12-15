@@ -28,16 +28,16 @@ export const StudioInDepth = () => {
         </div>
 
         {/* SEZIONE AFFIANCATA: Foto a sinistra, testo a destra */}
-        <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-12 md:py-6">
+        <div className="grid grid-cols-1 items-center gap-6 md:py-6 lg:grid-cols-12 lg:gap-12">
           {/* Foto a sinistra (5 colonne) */}
-          <div className="md:col-span-5">
-            <div className="relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden rounded-sm bg-neutral-100 shadow-sm md:max-w-none">
+          <div className="lg:col-span-5">
+            <div className="relative mx-auto aspect-[3/4] w-full max-w-sm overflow-hidden rounded-sm bg-neutral-100 shadow-sm lg:max-w-none">
               <Image
                 src="/casale.jpeg"
                 fill
                 alt="Avvocata iscritta all'Ordine degli Avvocati di Salerno"
                 className="object-cover object-top"
-                sizes="(max-width: 768px) 100vw, 400px"
+                sizes="(max-width: 431px) calc(100vw - 48px), (max-width: 1023px) 384px, 480px"
               />
             </div>
             <p className="mt-3 text-left text-xs tracking-wide text-neutral-500">
@@ -46,7 +46,7 @@ export const StudioInDepth = () => {
           </div>
 
           {/* Testo a destra (7 colonne) */}
-          <div className="space-y-6 hyphens-none text-justify md:col-span-7">
+          <div className="space-y-6 hyphens-none text-justify lg:col-span-7">
             <p className="text-lg font-light leading-relaxed text-neutral-800">
               Mi occupo di assistenza e consulenza legale in diversi ambiti, con
               particolare attenzione al diritto penale, alla tutela della

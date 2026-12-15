@@ -29,15 +29,22 @@ export default function Hero() {
       >
         {/* Immagine più luminosa con sfumatura leggera per preservare la lettura */}
         <div className="absolute inset-0 z-0">
-          <Image
-            src="/hero.webp"
-            fill
-            preload
-            sizes="100vw"
-            quality={60}
-            alt="Studio Legale Casale - Diritto Penale"
-            className="object-cover object-bottom brightness-105 contrast-[1.03]"
-          />
+          <picture className="absolute inset-0">
+            <source
+              type="image/webp"
+              sizes="100vw"
+              srcSet="/hero-640.webp 640w, /hero-960.webp 960w, /hero-1440.webp 1440w, /hero-1920.webp 1920w"
+            />
+            <Image
+              src="/hero-1440.webp"
+              fill
+              unoptimized
+              fetchPriority="high"
+              loading="eager"
+              alt="Studio Legale Casale - Diritto Penale"
+              className="object-cover object-bottom brightness-105 contrast-[1.03]"
+            />
+          </picture>
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-black/55"

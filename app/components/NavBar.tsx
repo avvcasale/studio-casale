@@ -21,10 +21,10 @@ const NavBar = () => {
   return (
     <>
       <header className="fixed top-0 left-0 z-50 w-full border-b border-white/10 bg-[#0a0a0a]/45 px-6 py-3.5 text-[#fafafa] backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between">
-          <Link href="/" className="flex items-center gap-4 focus:outline-none">
-            <div className="relative overflow-hidden p-1">
-              <Logo />
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4">
+          <Link href="/" className="flex min-w-0 items-center focus:outline-none">
+            <div className="relative min-w-0 overflow-hidden p-1">
+              <Logo className="min-w-0" />
             </div>
           </Link>
 
@@ -36,7 +36,7 @@ const NavBar = () => {
               aria-label="Apri menu"
               aria-expanded={openMenu}
               aria-controls="site-navigation"
-              className="cursor-pointer rounded-full border border-white/10 bg-white/5 p-2.5 hover:bg-white/10 focus:outline-none"
+              className="shrink-0 cursor-pointer rounded-full border border-white/10 bg-white/5 p-2.5 hover:bg-white/10 focus:outline-none"
             >
               <MenuSvg openNavigation={false} />
             </button>
