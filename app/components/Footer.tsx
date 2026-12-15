@@ -141,12 +141,14 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-5">
             <Link
               href="/privacy"
+              prefetch={false}
               className="transition-colors hover:text-white"
             >
               Privacy Policy
             </Link>
             <Link
               href="/note-legali"
+              prefetch={false}
               className="transition-colors hover:text-white"
             >
               Note Legali

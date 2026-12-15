@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { LazyMotion, domAnimation, m, type Variants } from "framer-motion";
 
 const assiStudio = [
@@ -35,6 +34,7 @@ export default function Hero() {
             fill
             preload
             sizes="100vw"
+            quality={60}
             alt="Studio Legale Casale - Diritto Penale"
             className="object-cover object-bottom brightness-105 contrast-[1.03]"
           />
@@ -132,26 +132,37 @@ export default function Hero() {
             </m.div>
           </m.div>
 
-          {/* Pulsante centrato in bordeaux */}
           <m.div
             variants={fadeIn}
             initial="hidden"
             animate="visible"
             transition={{ delay: 0.35 }}
-            className="w-full flex justify-center pt-1 sm:pt-2"
+            className="w-full flex flex-col items-center gap-3 pt-1 sm:pt-2"
           >
-            <Link
-              href="#contatti"
-              className="group w-full sm:w-auto justify-center inline-flex items-center gap-3.5 border border-[#A62436] bg-[#A62436] px-6 sm:px-9 py-4 font-sans text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-white shadow-lg transition-all duration-300 hover:bg-white hover:border-white hover:text-[#A62436]"
-            >
-              <span>RICHIEDI UNA CONSULENZA</span>
-              <span
-                aria-hidden="true"
-                className="inline-block transition-transform duration-300 group-hover:translate-x-1.5"
+            <div className="flex w-full flex-col items-stretch justify-center gap-3 sm:flex-row">
+              <a
+                href="tel:+393492574658"
+                aria-label="Richiedi una consulenza telefonica"
+                className="group w-full sm:w-auto justify-center inline-flex items-center gap-3.5 border border-[#A62436] bg-[#A62436] px-6 sm:px-9 py-4 font-sans text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] sm:tracking-[0.2em] text-white shadow-lg transition-all duration-300 hover:bg-white hover:border-white hover:text-[#A62436]"
               >
-                →
-              </span>
-            </Link>
+                <span>RICHIEDI UNA CONSULENZA</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-block transition-transform duration-300 group-hover:translate-x-1.5"
+                >
+                  →
+                </span>
+              </a>
+              <a
+                href="https://wa.me/393492574658?text=Buongiorno%2C%20vorrei%20richiedere%20una%20consulenza."
+                className="inline-flex w-full items-center justify-center border border-white bg-[#121010]/80 px-6 py-4 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-white shadow-lg transition-colors hover:bg-white hover:text-[#121010] sm:w-auto sm:px-9 sm:text-sm sm:tracking-[0.2em]"
+              >
+                Scrivici su WhatsApp
+              </a>
+            </div>
+            <p className="text-center font-sans text-xs text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.98)]">
+              Su WhatsApp, evita di inviare dati sensibili o dettagli sul caso.
+            </p>
           </m.div>
         </div>
       </section>

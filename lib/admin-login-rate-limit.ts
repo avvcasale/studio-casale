@@ -30,26 +30,26 @@ export async function reserveAdminLoginAttempt(keyHash: string) {
       target: adminLoginAttempts.keyHash,
       set: {
         attempts: sql`CASE
-          WHEN ${adminLoginAttempts.blockedUntil} > ${now}
+          WHEN ${adminLoginAttempts.blockedUntil} > ${now.getTime()}
             THEN ${adminLoginAttempts.attempts}
-          WHEN ${adminLoginAttempts.windowStartedAt} <= ${windowCutoff}
+          WHEN ${adminLoginAttempts.windowStartedAt} <= ${windowCutoff.getTime()}
             THEN 1
           ELSE ${adminLoginAttempts.attempts} + 1
         END`,
         windowStartedAt: sql`CASE
-          WHEN ${adminLoginAttempts.blockedUntil} > ${now}
+          WHEN ${adminLoginAttempts.blockedUntil} > ${now.getTime()}
             THEN ${adminLoginAttempts.windowStartedAt}
-          WHEN ${adminLoginAttempts.windowStartedAt} <= ${windowCutoff}
-            THEN ${now}
+          WHEN ${adminLoginAttempts.windowStartedAt} <= ${windowCutoff.getTime()}
+            THEN ${now.getTime()}
           ELSE ${adminLoginAttempts.windowStartedAt}
         END`,
         blockedUntil: sql`CASE
-          WHEN ${adminLoginAttempts.blockedUntil} > ${now}
+          WHEN ${adminLoginAttempts.blockedUntil} > ${now.getTime()}
             THEN ${adminLoginAttempts.blockedUntil}
-          WHEN ${adminLoginAttempts.windowStartedAt} <= ${windowCutoff}
+          WHEN ${adminLoginAttempts.windowStartedAt} <= ${windowCutoff.getTime()}
             THEN NULL
           WHEN ${adminLoginAttempts.attempts} + 1 >= ${ADMIN_LOGIN_MAX_ATTEMPTS}
-            THEN ${lockUntil}
+            THEN ${lockUntil.getTime()}
           ELSE NULL
         END`,
         expiresAt,
