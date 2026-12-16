@@ -29,13 +29,13 @@ export default function TutelaDirittiDonneHome() {
     >
       <div className="mx-auto max-w-7xl">
         {/* Intestazione superiore */}
-        <div className="mb-12 border-b border-neutral-900/15 pb-8 lg:mb-14">
+        <div className="md:mb-12 pb-8">
           <span className="mb-3 block font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[#A62436]">
             Tutela dei diritti delle donne
           </span>
           <h2
             id="tutela-donne-home-heading"
-            className="max-w-3xl font-serif text-3xl leading-[1.12] tracking-tight text-[#121010] sm:text-4xl md:text-[3.25rem]"
+            className="max-w-5xl font-serif text-3xl leading-[1.12] tracking-tight text-[#121010] sm:text-4xl md:text-[3.25rem]"
           >
             La violenza non ha sempre un segno visibile
           </h2>
@@ -67,8 +67,8 @@ export default function TutelaDirittiDonneHome() {
               </p>
             </div>
 
-            <div className="mt-6 space-y-3 border-t border-white/20 pt-5 text-sm font-light leading-relaxed text-[#fcfcfc]/95">
-              <p className="border-l-2 border-white pl-4 font-normal text-[#fcfcfc] text-justify ">
+            <div className="mt-6 space-y-3 text-sm font-light leading-relaxed text-[#fcfcfc]/95">
+              <p className="font-normal text-[#fcfcfc] text-justify ">
                 Supporto psicologico integrato e valutazione del gratuito
                 patrocinio anche senza limiti di reddito nei casi previsti dalla
                 legge.
