@@ -22,7 +22,7 @@ function page() {
 
         <div className="mb-12 max-w-3xl">
           <h2 className="font-serif text-3xl font-light tracking-tight text-neutral-950 sm:text-4xl">
-            Ricevimento su appuntamento nel Foro di Salerno
+            Ricevimento su appuntamento
           </h2>
           <p className="mt-4 max-w-4xl text-base font-light leading-relaxed text-neutral-700 md:text-lg">
             Per fissare un colloquio conoscitivo, richiedere una consulenza o
@@ -66,7 +66,14 @@ function page() {
                   Per inviare una sintesi della questione o documentazione
                   preliminare.
                 </p>
-                <p className="mt-3 text-sm text-neutral-600">PEC</p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-2 py-6 sm:grid-cols-[160px_1fr] sm:gap-6 sm:py-7 items-center">
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#A62436]">
+                PEC
+              </span>
+              <div>
                 <a
                   href="mailto:alessadra.casale@pec.it"
                   className="font-serif text-xl text-neutral-950 transition-colors hover:text-[#A62436]"
@@ -83,10 +90,6 @@ function page() {
               <div>
                 <p className="font-serif text-xl text-neutral-950">
                   Corso Vittorio Emanuele 104, 84123 Salerno (SA)
-                </p>
-                <p className="mt-1 text-sm text-neutral-600">
-                  Foro di Salerno — Ricevimento esclusivamente previo
-                  appuntamento.
                 </p>
                 <p className="mt-4 font-serif text-xl text-neutral-950">
                   Via Capo Teora 1, 83056 Teora (AV)

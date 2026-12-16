@@ -94,7 +94,8 @@ export const StudioInDepth = () => {
                   />
                 </div>
                 <figcaption className="border-l-2 border-[#6b2737]/60 pl-3 text-left text-xs tracking-wide text-neutral-500">
-                  Sede a Salerno, &quot;indirizzo indicativo&quot;
+                  Sede a Salerno, Corso Vittorio Emanuele 104, 84123 Salerno
+                  (SA)
                 </figcaption>
               </figure>
 
@@ -109,7 +110,7 @@ export const StudioInDepth = () => {
                   />
                 </div>
                 <figcaption className="border-l-2 border-[#6b2737]/60 pl-3 text-left text-xs tracking-wide text-neutral-500">
-                  Sede ad Avellino, &quot;indirizzo indicativo&quot;
+                  Sede ad Avellino, Via Capo Teora 1, 83056 Teora (AV)
                 </figcaption>
               </figure>
             </div>
