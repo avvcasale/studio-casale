@@ -15,7 +15,7 @@ export const DEFAULT_OG_IMAGE = {
   height: 847,
   alt: "Logo dello Studio Legale Casale",
 };
-const googleSiteVerification = "EqV6SgGJE-iu42F2C6ZN7BuYnb7QICpMVLaKbrDPt3k";
+const googleSiteVerification = "JXrP6wOJswgsjJIK9mz4w8cEymssk-fKqQUMknINe94";
 
 export const getCanonical = (path: string = "") => `${SITE_URL}${path}`;
 
