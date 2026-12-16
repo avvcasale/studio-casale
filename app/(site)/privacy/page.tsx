@@ -30,11 +30,24 @@ export default function PrivacyPage() {
           <p>
             I dati personali da Lei inseriti sono trattati dallo{" "}
             <strong className="font-medium text-black">
-              Studio Legale Studio legale Casale
+              Studio Legale Casale
             </strong>
-            , con sede in Corso Vittorio Emanuele, 74, in qualità di Titolare
-            del trattamento, per finalità connesse alla fornitura dei servizi da
-            Lei richiesti.
+            , con recapiti in Corso Vittorio Emanuele 104, 84123 Salerno (SA)
+            e in Via Capo Teora 1, 83056 Teora (AV), in qualità di Titolare del
+            trattamento, per finalità connesse alla fornitura dei servizi da Lei
+            richiesti.
+          </p>
+
+          <p>
+            P. IVA: 03168360646. Email:{" "}
+            <a className="underline" href="mailto:alessandra.casale95@gmail.com">
+              alessandra.casale95@gmail.com
+            </a>
+            . PEC:{" "}
+            <a className="underline" href="mailto:alessandra.casale@pec.it">
+              alessandra.casale@pec.it
+            </a>
+            .
           </p>
 
           <p>

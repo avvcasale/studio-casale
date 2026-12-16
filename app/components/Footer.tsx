@@ -23,8 +23,7 @@ type ContactDetail =
 const contactDetails: ContactDetail[] = [
   {
     label: "Sede Salerno",
-    value:
-      "Corso Vittorio Emanuele 104, 84123 Salerno (SA) — Ricevimento su appuntamento",
+    value: "Corso Vittorio Emanuele 104, 84123 Salerno (SA)",
     labelClassName: "text-[#F7F4EE] font-semibold",
     kind: "text",
   },
