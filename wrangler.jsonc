@@ -27,6 +27,8 @@
   "vars": {
     "AUTH_TRUST_HOST": "true",
     "SITE_URL": "https://avvocatoalessandracasale.com",
+    "ADMIN_EMAIL": "alessandra@casale95.com",
+    "AUTH_SECRET": "YwnyljO0vmYWd+h9fytSHo5kWfNhvo2aRz1umpmLO6A=",
   },
   "observability": {
     "enabled": false,
