@@ -8,27 +8,27 @@
   "preview_urls": true,
   "assets": {
     "directory": ".open-next/assets",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
   },
   "services": [
     {
       "binding": "WORKER_SELF_REFERENCE",
-      "service": "studio-casale"
-    }
+      "service": "studio-casale",
+    },
   ],
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "studio-casale",
-      "database_id": "4aea64e6-9d96-43b8-9976-935df3097ac9",
-      "migrations_dir": "db/migrations"
-    }
+      "database_id": "b80aebbf-79f3-4b39-9bf6-af9b185fc949",
+      "migrations_dir": "db/migrations",
+    },
   ],
   "vars": {
     "AUTH_TRUST_HOST": "true",
-    "SITE_URL": "https://studio-casale.panmal1993.workers.dev"
+    "SITE_URL": "https://studio-casale.panmal1993.workers.dev",
   },
   "observability": {
-    "enabled": false
-  }
+    "enabled": false,
+  },
 }
