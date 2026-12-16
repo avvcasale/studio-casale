@@ -23,6 +23,33 @@ export default function Menu({ open, onClose }: MenuProps) {
   );
 
   useLayoutEffect(() => {
+    if (!open) return;
+
+    const scrollY = window.scrollY;
+    const body = document.body;
+    const html = document.documentElement;
+    const previousBodyStyles = {
+      overflow: body.style.overflow,
+      position: body.style.position,
+      top: body.style.top,
+      width: body.style.width,
+    };
+    const htmlOverflow = html.style.overflow;
+
+    body.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.width = "100%";
+    html.style.overflow = "hidden";
+
+    return () => {
+      Object.assign(body.style, previousBodyStyles);
+      html.style.overflow = htmlOverflow;
+      window.scrollTo(window.scrollX, scrollY);
+    };
+  }, [open]);
+
+  useLayoutEffect(() => {
     if (!open) {
       if (wasOpen.current) document.getElementById("site-menu-trigger")?.focus();
       wasOpen.current = false;
@@ -30,10 +57,6 @@ export default function Menu({ open, onClose }: MenuProps) {
     }
 
     wasOpen.current = true;
-    const bodyOverflow = document.body.style.overflow;
-    const htmlOverflow = document.documentElement.style.overflow;
-    document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
     dialogRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -61,8 +84,6 @@ export default function Menu({ open, onClose }: MenuProps) {
 
     document.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.body.style.overflow = bodyOverflow;
-      document.documentElement.style.overflow = htmlOverflow;
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [open, onClose]);
@@ -90,7 +111,7 @@ export default function Menu({ open, onClose }: MenuProps) {
         aria-hidden={!open}
         aria-label="Menu di navigazione"
         inert={!open}
-        className={`fixed inset-y-0 right-0 z-[1001] h-dvh w-full overflow-y-auto bg-[#A62436]/95 text-[#F7F4EE] backdrop-blur-sm transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:transition-none md:w-1/2 ${
+        className={`fixed inset-y-0 right-0 z-[1001] h-dvh w-full overflow-y-auto overscroll-contain bg-[#A62436]/95 text-[#F7F4EE] backdrop-blur-sm transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:transition-none md:w-1/2 ${
           open ? "translate-x-0" : "pointer-events-none translate-x-full"
         }`}
       >
