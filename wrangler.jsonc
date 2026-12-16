@@ -26,7 +26,7 @@
   ],
   "vars": {
     "AUTH_TRUST_HOST": "true",
-    "SITE_URL": "https://studio-casale.panmal1993.workers.dev",
+    "SITE_URL": "https://avvocatoalessandracasale.com",
   },
   "observability": {
     "enabled": false,

@@ -49,10 +49,10 @@ Il deploy non applica automaticamente le migrazioni D1.
 
 ## SEO e contatti
 
-- `lib/seo.ts` definisce il dominio canonico e i metadati condivisi. Quando
-  scegli un dominio personalizzato, aggiorna `SITE_URL` sia durante la build
-  Cloudflare sia nelle variabili del Worker. In questo momento usa l'URL
-  `workers.dev` configurato in `wrangler.jsonc`.
+- `lib/seo.ts` definisce il dominio canonico e i metadati condivisi. `SITE_URL`
+  è configurato per la build in `.env.production` e per il Worker in
+  `wrangler.jsonc`. Variabili d'ambiente o file locali con priorità superiore
+  possono sovrascrivere il valore della build.
 - La sitemap include gli approfondimenti pubblicati in D1.
 - Il form contatti usa Resend; `RESEND_API_KEY` deve restare un segreto server-side.
 

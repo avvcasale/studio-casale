@@ -42,9 +42,7 @@ export default function Hero() {
       <div className="relative z-10 w-full max-w-6xl mx-auto px-5 sm:px-10 md:px-12 my-auto pt-24 sm:pt-28 md:pt-32 pb-8 flex flex-col gap-8 sm:gap-11 md:gap-14">
         {/* Blocco centrale: centralità del diritto penale e identità dello studio */}
         <div className="w-full max-w-4xl mx-auto text-center flex flex-col items-center">
-          <h1
-            className="hero-enter font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[4.85rem] font-normal tracking-[-0.015em] leading-[1.04] text-white drop-shadow-[0_3px_18px_rgba(0,0,0,0.95)]"
-          >
+          <h1 className="hero-enter font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[4.85rem] font-normal tracking-[-0.015em] leading-[1.04] text-white drop-shadow-[0_3px_18px_rgba(0,0,0,0.95)]">
             <span className="italic font-medium text-[0.66em] text-[#F7F2EA]">
               Studio Legale Casale
             </span>
@@ -70,10 +68,9 @@ export default function Hero() {
 
             <p className="hero-enter hero-enter-delay-420 mt-3 w-full text-justify font-sans text-sm leading-relaxed font-medium text-[#FAF7F2] drop-shadow-[0_2px_14px_rgba(0,0,0,0.98)] sm:mt-4 sm:text-base md:text-[17px]">
               Il diritto penale è il centro del nostro lavoro. Ascoltiamo con
-              attenzione, spieghiamo con chiarezza ogni passaggio e ti
-              seguiamo in ogni fase del procedimento. Quando serve, ci
-              affianchiamo a professionisti scelti per gli altri ambiti del
-              diritto.
+              attenzione, spieghiamo con chiarezza ogni passaggio e ti seguiamo
+              in ogni fase del procedimento. Quando serve, ci affianchiamo a
+              professionisti scelti per gli altri ambiti del diritto.
             </p>
           </div>
 
@@ -115,7 +112,7 @@ export default function Hero() {
               href="https://wa.me/393492574658?text=Buongiorno%2C%20vorrei%20richiedere%20una%20consulenza."
               className="inline-flex w-full items-center justify-center border border-white bg-[#121010]/80 px-6 py-4 font-sans text-xs font-semibold uppercase tracking-[0.18em] text-white shadow-lg transition-colors hover:bg-white hover:text-[#121010] sm:w-auto sm:px-9 sm:text-sm sm:tracking-[0.2em]"
             >
-              Scrivici su WhatsApp
+              Scrivi su WhatsApp
             </a>
           </div>
           <p className="text-center font-sans text-xs text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.98)]">
