@@ -52,8 +52,8 @@ const contactDetails: ContactDetail[] = [
   },
   {
     label: "PEC",
-    value: "alessadra.casale@pec.it",
-    href: "mailto:alessadra.casale@pec.it",
+    value: "alessandra.casale@pec.it",
+    href: "mailto:alessandra.casale@pec.it",
     labelClassName: "text-[#F7F4EE] font-semibold",
     linkClassName: "text-[#F7F4EE] transition-colors hover:text-white",
     kind: "link",

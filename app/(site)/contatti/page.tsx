@@ -75,10 +75,10 @@ function page() {
               </span>
               <div>
                 <a
-                  href="mailto:alessadra.casale@pec.it"
+                  href="mailto:alessandra.casale@pec.it"
                   className="font-serif text-xl text-neutral-950 transition-colors hover:text-[#A62436]"
                 >
-                  alessadra.casale@pec.it
+                  alessandra.casale@pec.it
                 </a>
               </div>
             </div>
