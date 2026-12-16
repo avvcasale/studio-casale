@@ -51,7 +51,8 @@ export default function Menu({ open, onClose }: MenuProps) {
 
   useLayoutEffect(() => {
     if (!open) {
-      if (wasOpen.current) document.getElementById("site-menu-trigger")?.focus();
+      if (wasOpen.current)
+        document.getElementById("site-menu-trigger")?.focus();
       wasOpen.current = false;
       return;
     }
@@ -67,7 +68,9 @@ export default function Menu({ open, onClose }: MenuProps) {
 
       if (event.key !== "Tab") return;
       const focusable = Array.from(
-        dialogRef.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? [],
+        dialogRef.current?.querySelectorAll<HTMLElement>(
+          "a[href], button:not([disabled])",
+        ) ?? [],
       );
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
@@ -130,14 +133,20 @@ export default function Menu({ open, onClose }: MenuProps) {
               aria-label="Chiudi menu"
               className="absolute right-[max(1.5rem,calc((100vw-80rem)/2))] cursor-pointer rounded-full border border-white/10 bg-white/5 p-2.5 hover:bg-white/10 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-[#F7F4EE]"
             >
-              <span className="relative flex h-6 w-6 items-center justify-center" aria-hidden="true">
+              <span
+                className="relative flex h-6 w-6 items-center justify-center"
+                aria-hidden="true"
+              >
                 <span className="absolute h-px w-5 rotate-45 bg-[#F7F4EE]" />
                 <span className="absolute h-px w-5 -rotate-45 bg-[#F7F4EE]" />
               </span>
             </button>
           </div>
 
-          <nav aria-label="Navigazione principale" className="my-auto flex flex-col gap-3 px-6 py-12 sm:px-10 md:gap-4 md:px-12">
+          <nav
+            aria-label="Navigazione principale"
+            className="my-auto flex flex-col gap-3 px-6 py-12 sm:px-10 md:gap-4 md:px-12"
+          >
             {nav.map((item, index) => (
               <div key={item.id} className="overflow-hidden">
                 <Link
@@ -162,7 +171,7 @@ export default function Menu({ open, onClose }: MenuProps) {
                 Chiamaci
               </a>
               <a
-                href="mailto:info@studiolegalecasale.it"
+                href="mailto: alessandra.casale95@gmail.com"
                 aria-label="Invia una email allo studio"
                 className="inline-flex h-7 w-7 items-center justify-center rounded-2xl border border-white bg-white text-[#A62436] transition-colors hover:bg-transparent hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >

@@ -45,7 +45,7 @@ export default async function SentenzaPage({ params }: Props) {
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Article Main Body (8 Cols) */}
           <article className="min-w-0 lg:col-span-8">
-            <h1 className="break-words font-serif text-3xl font-light leading-[1.12] tracking-tight text-[#121010] sm:text-4xl md:text-5xl text-justify">
+            <h1 className="break-words font-serif text-3xl font-light leading-[1.12] tracking-tight text-[#121010] sm:text-4xl md:text-5xl">
               {sentenza.title}
             </h1>
 

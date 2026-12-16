@@ -57,15 +57,22 @@ function page() {
               </span>
               <div>
                 <a
-                  href="mailto:info@studiolegalecasale.it"
+                  href="mailto:alessandra.casale95@gmail.com"
                   className="font-serif text-xl text-neutral-950 transition-colors hover:text-[#A62436]"
                 >
-                  info@studiolegalecasale.it
+                  alessandra.casale95@gmail.com
                 </a>
                 <p className="mt-1 text-sm text-neutral-600">
                   Per inviare una sintesi della questione o documentazione
                   preliminare.
                 </p>
+                <p className="mt-3 text-sm text-neutral-600">PEC</p>
+                <a
+                  href="mailto:alessadra.casale@pec.it"
+                  className="font-serif text-xl text-neutral-950 transition-colors hover:text-[#A62436]"
+                >
+                  alessadra.casale@pec.it
+                </a>
               </div>
             </div>
 
@@ -75,11 +82,14 @@ function page() {
               </span>
               <div>
                 <p className="font-serif text-xl text-neutral-950">
-                  Via [Inserire Indirizzo], 84121 Salerno (SA)
+                  Corso Vittorio Emanuele 104, 84123 Salerno (SA)
                 </p>
                 <p className="mt-1 text-sm text-neutral-600">
                   Foro di Salerno — Ricevimento esclusivamente previo
                   appuntamento.
+                </p>
+                <p className="mt-4 font-serif text-xl text-neutral-950">
+                  Via Capo Teora 1, 83056 Teora (AV)
                 </p>
               </div>
             </div>

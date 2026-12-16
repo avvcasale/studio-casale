@@ -22,8 +22,15 @@ type ContactDetail =
 
 const contactDetails: ContactDetail[] = [
   {
-    label: "Sede",
-    value: "Salerno — Ricevimento su appuntamento",
+    label: "Sede Salerno",
+    value:
+      "Corso Vittorio Emanuele 104, 84123 Salerno (SA) — Ricevimento su appuntamento",
+    labelClassName: "text-[#F7F4EE] font-semibold",
+    kind: "text",
+  },
+  {
+    label: "Sede Teora",
+    value: "Via Capo Teora 1, 83056 Teora (AV)",
     labelClassName: "text-[#F7F4EE] font-semibold",
     kind: "text",
   },
@@ -37,15 +44,23 @@ const contactDetails: ContactDetail[] = [
   },
   {
     label: "Posta Elettronica",
-    value: "info@studiolegalecasale.it",
-    href: "mailto:info@studiolegalecasale.it",
+    value: "alessandra.casale95@gmail.com",
+    href: "mailto:alessandra.casale95@gmail.com",
+    labelClassName: "text-[#F7F4EE] font-semibold",
+    linkClassName: "text-[#F7F4EE] transition-colors hover:text-white",
+    kind: "link",
+  },
+  {
+    label: "PEC",
+    value: "alessadra.casale@pec.it",
+    href: "mailto:alessadra.casale@pec.it",
     labelClassName: "text-[#F7F4EE] font-semibold",
     linkClassName: "text-[#F7F4EE] transition-colors hover:text-white",
     kind: "link",
   },
   {
     label: "P. IVA",
-    value: "[numero]",
+    value: "03168360646",
     labelClassName: "text-[#F7F4EE] font-semibold",
     kind: "text",
   },
